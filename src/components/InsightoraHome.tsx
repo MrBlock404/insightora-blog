@@ -1,11 +1,11 @@
-import React, { useMemo, useRef, useState } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import type { ChangeEvent } from 'react';
+import { gsap } from 'gsap';
 import { useGSAP } from '@gsap/react';
-import { ArrowRight, ArrowUpRight, Clock, Cpu, Home, Search, Calculator, Wallet } from 'lucide-react';
+import { ArrowUpRight, Clock, Home, Search, Sparkles, TrendingUp, Wrench, X } from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
 import BlurText from './BlurText/BlurText';
-
-gsap.registerPlugin(useGSAP, ScrollTrigger);
+import SpotlightCard from './SpotlightCard/SpotlightCard';
 
 export interface ArticleSummary {
   slug: string;
@@ -18,325 +18,293 @@ export interface ArticleSummary {
   featured: boolean;
 }
 
-interface Props {
-  articles: ArticleSummary[];
-}
+type Category = ArticleSummary['category'];
+type Filter = 'Todas' | Category;
 
-const CATEGORIES = ['Todos', 'Finanzas', 'IA y Productividad', 'Hogar', 'Herramientas'] as const;
+gsap.registerPlugin(useGSAP);
 
-function CategoryIcon({ category }: { category: ArticleSummary['category'] }) {
-  const cls = 'h-4 w-4 text-[var(--accent)] shrink-0';
-  switch (category) {
-    case 'Finanzas':
-      return <Wallet className={cls} aria-hidden="true" />;
-    case 'IA y Productividad':
-      return <Cpu className={cls} aria-hidden="true" />;
-    case 'Hogar':
-      return <Home className={cls} aria-hidden="true" />;
-    case 'Herramientas':
-      return <Calculator className={cls} aria-hidden="true" />;
+const CATEGORIES: readonly Category[] = ['Finanzas', 'IA y Productividad', 'Hogar', 'Herramientas'];
+const ICONS: Record<Category, LucideIcon> = {
+  'Finanzas': TrendingUp,
+  'IA y Productividad': Sparkles,
+  'Hogar': Home,
+  'Herramientas': Wrench,
+};
+
+const norm = (s: string): string =>
+  s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+const fmtDate = (s: string): string => {
+  const d = new Date(s.length === 10 ? `${s}T12:00:00` : s);
+  return Number.isNaN(d.getTime())
+    ? s
+    : d.toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric' });
+};
+
+const hrefOf = (a: ArticleSummary): string => `/articulos/${a.slug}/`;
+
+function Cover({ article, className }: { article: ArticleSummary; className: string }) {
+  const Icon = ICONS[article.category];
+  if (article.image) {
+    return (
+      <img
+        src={article.image}
+        alt=""
+        loading="lazy"
+        decoding="async"
+        className={`${className} object-cover`}
+      />
+    );
   }
+  return (
+    <div className={`${className} flex items-center justify-center bg-linear-to-br from-accent-soft to-surface`} aria-hidden="true">
+      <Icon className="h-10 w-10 text-accent" strokeWidth={1.25} />
+    </div>
+  );
 }
 
-export default function InsightoraHome({ articles }: Props) {
-  const [selectedCategory, setSelectedCategory] = useState<string>('Todos');
+function Meta({ article }: { article: ArticleSummary }) {
+  return (
+    <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-mut">
+      <span className="font-semibold text-accent">{article.category}</span>
+      <time dateTime={article.publishedAt}>{fmtDate(article.publishedAt)}</time>
+      <span className="inline-flex items-center gap-1">
+        <Clock className="h-3 w-3" aria-hidden="true" />
+        {article.readingTime}
+      </span>
+    </p>
+  );
+}
+
+export default function InsightoraHome({ articles }: { articles: ArticleSummary[] }) {
+  const root = useRef<HTMLDivElement>(null);
+  const [filter, setFilter] = useState<Filter>('Todas');
   const [query, setQuery] = useState<string>('');
-  const rootRef = useRef<HTMLDivElement>(null);
+  const [reduce, setReduce] = useState<boolean>(false);
 
-  const featuredArticle = useMemo(
-    () => articles.find((a) => a.featured) ?? articles[0],
-    [articles]
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    setReduce(mq.matches);
+    const onChange = (e: MediaQueryListEvent) => setReduce(e.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
+  const q = norm(query.trim());
+
+  const counts = useMemo(() => {
+    const c: Record<Category, number> = { 'Finanzas': 0, 'IA y Productividad': 0, 'Hogar': 0, 'Herramientas': 0 };
+    for (const a of articles) c[a.category] += 1;
+    return c;
+  }, [articles]);
+
+  const filtered = useMemo(
+    () =>
+      articles.filter(
+        (a) =>
+          (filter === 'Todas' || a.category === filter) &&
+          (q === '' || norm(`${a.title} ${a.description} ${a.category}`).includes(q)),
+      ),
+    [articles, filter, q],
   );
 
-  const sideArticles = useMemo(
-    () => articles.filter((a) => a.slug !== featuredArticle?.slug).slice(0, 4),
-    [articles, featuredArticle]
-  );
+  const showLead = filter === 'Todas' && q === '';
+  const lead: ArticleSummary | undefined = showLead
+    ? (articles.find((a) => a.featured) ?? articles[0])
+    : undefined;
+  const grid = lead ? filtered.filter((a) => a.slug !== lead.slug) : filtered;
+  const resultKey = filtered.map((a) => a.slug).join('|');
 
-  const filteredArticles = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return articles.filter((a) => {
-      const catOk = selectedCategory === 'Todos' || a.category === selectedCategory;
-      const textOk =
-        !q ||
-        a.title.toLowerCase().includes(q) ||
-        a.description.toLowerCase().includes(q) ||
-        a.category.toLowerCase().includes(q);
-      return catOk && textOk;
-    });
-  }, [articles, selectedCategory, query]);
-
+  // Secuencia de entrada única
   useGSAP(
     () => {
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-      gsap.from('.ed-reveal', {
-        y: 16,
-        opacity: 0,
-        duration: 0.65,
-        stagger: 0.07,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity'
+      const mm = gsap.matchMedia();
+      mm.add('(prefers-reduced-motion: no-preference)', () => {
+        gsap
+          .timeline({ defaults: { ease: 'power3.out' } })
+          .from('[data-intro="rule"]', { scaleX: 0, transformOrigin: 'left center', duration: 1 })
+          .from('[data-intro="support"]', { opacity: 0, y: 12, duration: 0.7, stagger: 0.12 }, '-=0.2');
       });
-
-      gsap.from('.ed-row', {
-        scrollTrigger: {
-          trigger: '.ed-archive',
-          start: 'top 86%',
-          once: true
-        },
-        y: 14,
-        opacity: 0,
-        duration: 0.45,
-        stagger: 0.05,
-        ease: 'power2.out',
-        clearProps: 'transform,opacity'
-      });
+      return () => mm.revert();
     },
-    { scope: rootRef }
+    { scope: root },
   );
 
+  // Respuesta visual al filtrar o buscar
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add('(prefers-reduced-motion: no-preference)', () => {
+        gsap.from('[data-card]', {
+          opacity: 0,
+          y: 14,
+          duration: 0.45,
+          stagger: 0.05,
+          ease: 'power2.out',
+          clearProps: 'opacity,transform',
+        });
+      });
+      return () => mm.revert();
+    },
+    { scope: root, dependencies: [filter, resultKey], revertOnUpdate: true },
+  );
+
+  const chip = (active: boolean): string =>
+    `rounded-full border px-4 py-2 text-sm font-medium transition-colors ${
+      active ? 'border-ink bg-ink text-bg' : 'border-line text-mut hover:border-ink hover:text-ink'
+    }`;
+
   return (
-    <div ref={rootRef} className="min-h-screen bg-[var(--bg)] text-[var(--ink)]">
-      {/* Masthead */}
-      <header className="sticky top-0 z-40 border-b border-[var(--line)] bg-[var(--bg)]/92 backdrop-blur-md">
-        <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-6 px-6 py-4">
-          <a href="/" className="font-display text-2xl font-semibold tracking-tight text-[var(--ink)]">
-            Insightora
-          </a>
-
-          <nav className="hidden items-center gap-7 text-sm font-medium text-[var(--mut)] md:flex" aria-label="Secciones">
-            {CATEGORIES.slice(1).map((cat) => (
-              <a
-                key={cat}
-                href="#archivo"
-                onClick={() => setSelectedCategory(cat)}
-                className="cursor-pointer transition-colors hover:text-[var(--ink)]"
-              >
-                {cat}
-              </a>
-            ))}
+    <div ref={root} className="min-h-screen bg-bg text-ink">
+      <header className="sticky top-0 z-30 border-b border-line bg-bg/90 backdrop-blur">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
+          <a href="/" className="font-display text-2xl font-semibold tracking-tight">Insightora</a>
+          <nav aria-label="Principal" className="flex items-center gap-5 text-sm text-mut">
+            <a href="/acerca/" className="hover:text-ink">Acerca</a>
+            <a href="/contacto/" className="hover:text-ink">Contacto</a>
           </nav>
-
-          <div className="relative w-44 sm:w-60">
-            <Search
-              className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[var(--mut)]"
-              aria-hidden="true"
-            />
-            <input
-              type="search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Buscar..."
-              aria-label="Buscar artículos"
-              className="w-full rounded-md border border-[var(--line)] bg-[var(--surface)] py-1.5 pr-3 pl-9 text-sm text-[var(--ink)] placeholder:text-[var(--mut)] focus-visible:outline-2 focus-visible:outline-[var(--accent)]"
-            />
-          </div>
         </div>
       </header>
 
-      <main className="mx-auto max-w-[1200px] px-6 pt-10 pb-24">
-        {/* Asymmetric Swiss Editorial Lead */}
-        <section aria-label="Portada" className="grid grid-cols-1 gap-10 border-b border-[var(--line)] pb-12 lg:grid-cols-12 lg:gap-12">
-          {featuredArticle && (
-            <div className="ed-reveal flex flex-col justify-between lg:col-span-7 lg:pr-6">
-              <div>
-                <div className="flex items-center gap-3 text-xs font-semibold tracking-wide text-[var(--accent)] uppercase">
-                  <span>{featuredArticle.category}</span>
-                  <span className="text-[var(--mut)]" aria-hidden="true">·</span>
-                  <span className="font-normal text-[var(--mut)]">{featuredArticle.publishedAt}</span>
-                </div>
+      <main>
+        <section className="mx-auto max-w-6xl px-5 pb-10 pt-14 md:pb-14 md:pt-24">
+          <div data-intro="rule" className="mb-8 h-0.5 w-24 bg-accent" />
+          <div role="heading" aria-level={1} className="font-display text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl md:text-7xl">
+            {reduce ? (
+              <p>Ideas claras para decidir mejor sobre tu dinero, tu tiempo y tu casa.</p>
+            ) : (
+              <BlurText
+                text="Ideas claras para decidir mejor sobre tu dinero, tu tiempo y tu casa."
+                delay={70}
+                animateBy="words"
+                direction="top"
+                className="max-w-4xl"
+              />
+            )}
+          </div>
+          <p data-intro="support" className="mt-8 max-w-xl text-base leading-relaxed text-mut md:text-lg">
+            Guías prácticas de finanzas personales, inteligencia artificial, productividad, hogar y herramientas, escritas para aplicarse hoy.
+          </p>
 
-                <h1 className="font-display mt-5 text-4xl leading-[1.08] font-normal tracking-tight text-[var(--ink)] sm:text-[3.25rem]">
-                  <BlurText
-                    text={featuredArticle.title}
-                    delay={35}
-                    animateBy="words"
-                    direction="bottom"
-                    trigger="load"
-                  />
-                </h1>
-
-                <p className="mt-6 max-w-[54ch] text-lg leading-relaxed text-[var(--mut)]">
-                  {featuredArticle.description}
-                </p>
-
-                {featuredArticle.image && (
-                  <div className="mt-6 overflow-hidden rounded-lg border border-[var(--line)] bg-[var(--surface)]">
-                    <img
-                      src={featuredArticle.image}
-                      alt={featuredArticle.title}
-                      className="aspect-[16/9] w-full object-cover"
-                    />
-                  </div>
-                )}
-              </div>
-
-              <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--line)] pt-5">
-                <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--mut)]">
-                  <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-                  {featuredArticle.readingTime} de lectura
-                </span>
-
-                <a
-                  href={`/articulos/${featuredArticle.slug}`}
-                  className="group inline-flex cursor-pointer items-center gap-2 text-sm font-semibold text-[var(--ink)] transition-colors hover:text-[var(--accent)]"
-                >
-                  Leer artículo completo
-                  <ArrowRight
-                    className="h-4 w-4 transition-transform group-hover:translate-x-1"
-                    aria-hidden="true"
-                  />
-                </a>
-              </div>
-            </div>
-          )}
-
-          {/* Editorial Index Rail (no generic cards) */}
-          <aside className="ed-reveal lg:col-span-5 lg:border-l lg:border-[var(--line)] lg:pl-10" aria-label="En esta edición">
-            <p className="border-b border-[var(--line)] pb-3 text-xs font-semibold tracking-wider text-[var(--mut)] uppercase">
-              En esta edición
-            </p>
-
-            <div className="divide-y divide-[var(--line)]">
-              {sideArticles.map((art) => (
-                <a
-                  key={art.slug}
-                  href={`/articulos/${art.slug}`}
-                  className="group flex cursor-pointer items-start justify-between gap-4 py-4 transition-colors"
-                >
-                  <div className="flex items-start gap-3">
-                    <div className="mt-1 rounded-md border border-[var(--line)] bg-[var(--surface)] p-1.5">
-                      <CategoryIcon category={art.category} />
-                    </div>
-                    <div>
-                      <span className="text-xs font-medium text-[var(--accent)]">{art.category}</span>
-                      <h2 className="mt-1 text-base leading-snug font-semibold text-[var(--ink)] group-hover:underline group-hover:decoration-[var(--accent)] group-hover:underline-offset-4">
-                        {art.title}
-                      </h2>
-                      <span className="mt-1.5 block text-xs text-[var(--mut)]">{art.readingTime}</span>
-                    </div>
-                  </div>
-                  <ArrowUpRight
-                    className="mt-1 h-4 w-4 shrink-0 text-[var(--mut)] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--ink)]"
-                    aria-hidden="true"
-                  />
-                </a>
-              ))}
-            </div>
-          </aside>
+          <form role="search" onSubmit={(e) => e.preventDefault()} data-intro="support" className="relative mt-8 max-w-md">
+            <label htmlFor="buscar" className="sr-only">Buscar artículos</label>
+            <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-mut" aria-hidden="true" />
+            <input
+              id="buscar"
+              type="search"
+              value={query}
+              onChange={(e: ChangeEvent<HTMLInputElement>) => setQuery(e.target.value)}
+              placeholder="Buscar por tema o palabra"
+              autoComplete="off"
+              className="w-full rounded-full border border-line bg-surface py-3 pl-11 pr-11 text-sm text-ink placeholder:text-mut focus:border-accent focus:outline-none"
+            />
+            {query !== '' && (
+              <button
+                type="button"
+                onClick={() => setQuery('')}
+                aria-label="Borrar búsqueda"
+                className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-1 text-mut hover:text-ink"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            )}
+          </form>
         </section>
 
-        {/* Clean Editorial Band */}
-        <section id="archivo" aria-label="Archivo de guías" className="ed-archive pt-12">
-          <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-[var(--line)] pb-4">
-            <h2 className="font-display text-2xl font-normal tracking-tight text-[var(--ink)] sm:text-3xl">
-              Guías y análisis
-            </h2>
+        {lead && (
+          <section aria-label="Artículo destacado" className="mx-auto max-w-6xl px-5 pb-14">
+            <a href={hrefOf(lead)} className="group grid gap-6 border-y border-line py-8 md:grid-cols-2 md:gap-10 md:py-10">
+              <Cover article={lead} className="aspect-[16/10] w-full rounded-lg" />
+              <div className="flex flex-col justify-center gap-4">
+                <Meta article={lead} />
+                <h2 className="font-display text-3xl font-semibold leading-tight tracking-tight group-hover:text-accent md:text-4xl">
+                  {lead.title}
+                </h2>
+                <p className="max-w-prose leading-relaxed text-mut">{lead.description}</p>
+                <span className="inline-flex items-center gap-1 text-sm font-semibold text-accent">
+                  Leer artículo <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </span>
+              </div>
+            </a>
+          </section>
+        )}
 
-            <div className="flex flex-wrap gap-5" role="group" aria-label="Filtrar por categoría">
-              {CATEGORIES.map((cat) => {
-                const active = selectedCategory === cat;
-                return (
-                  <button
-                    key={cat}
-                    type="button"
-                    onClick={() => setSelectedCategory(cat)}
-                    className={`cursor-pointer border-b-2 pb-1 text-sm font-medium transition-colors ${
-                      active
-                        ? 'border-[var(--accent)] text-[var(--ink)]'
-                        : 'border-transparent text-[var(--mut)] hover:text-[var(--ink)]'
-                    }`}
-                  >
-                    {cat}
-                  </button>
-                );
-              })}
+        <section aria-labelledby="titulo-articulos" className="mx-auto max-w-6xl px-5 pb-20">
+          <div className="mb-6 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+            <h2 id="titulo-articulos" className="font-display text-2xl font-semibold md:text-3xl">
+              {showLead ? 'Más lecturas' : 'Resultados'}
+            </h2>
+            <div className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 md:mx-0 md:flex-wrap md:overflow-visible md:px-0">
+              <button type="button" aria-pressed={filter === 'Todas'} onClick={() => setFilter('Todas')} className={`${chip(filter === 'Todas')} shrink-0`}>
+                Todas ({articles.length})
+              </button>
+              {CATEGORIES.map((c) => (
+                <button key={c} type="button" aria-pressed={filter === c} onClick={() => setFilter(c)} className={`${chip(filter === c)} shrink-0`}>
+                  {c} ({counts[c]})
+                </button>
+              ))}
             </div>
           </div>
 
-          {filteredArticles.length === 0 ? (
-            <p className="py-16 text-center text-sm text-[var(--mut)]">
-              No hay artículos que coincidan con tu búsqueda.
-            </p>
-          ) : (
-            <div className="grid grid-cols-1 gap-x-10 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
-              {filteredArticles.map((art) => (
-                <a
-                  key={art.slug}
-                  href={`/articulos/${art.slug}`}
-                  className="ed-row group flex cursor-pointer flex-col justify-between border-t border-[var(--line)] pt-5"
-                >
-                  <div>
-                    {art.image && (
-                      <div className="mb-4 overflow-hidden rounded-md border border-[var(--line)] bg-[var(--surface)]">
-                        <img
-                          src={art.image}
-                          alt={art.title}
-                          loading="lazy"
-                          className="aspect-[16/9] w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-                        />
-                      </div>
-                    )}
-                    <div className="flex items-center justify-between text-xs text-[var(--mut)]">
-                      <span className="inline-flex items-center gap-1.5 font-semibold text-[var(--accent)]">
-                        <CategoryIcon category={art.category} />
-                        {art.category}
-                      </span>
-                      <span>{art.readingTime}</span>
-                    </div>
-                    <h3 className="mt-3 text-lg leading-snug font-semibold text-[var(--ink)] group-hover:underline group-hover:decoration-[var(--accent)] group-hover:underline-offset-4">
-                      {art.title}
-                    </h3>
-                    <p className="mt-2.5 text-sm leading-relaxed text-[var(--mut)]">
-                      {art.description}
-                    </p>
-                  </div>
+          <p className="sr-only" aria-live="polite">{filtered.length} artículos encontrados</p>
 
-                  <div className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--ink)]">
-                    Leer guía
-                    <ArrowRight
-                      className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
-                      aria-hidden="true"
-                    />
-                  </div>
-                </a>
-              ))}
+          {grid.length === 0 ? (
+            <div className="rounded-xl border border-dashed border-line bg-surface px-6 py-14 text-center">
+              <p className="font-display text-xl font-semibold">
+                {filtered.length === 0 ? 'No encontramos artículos con ese criterio.' : 'Ese es el único artículo por ahora.'}
+              </p>
+              {filtered.length === 0 && (
+                <button
+                  type="button"
+                  onClick={() => { setQuery(''); setFilter('Todas'); }}
+                  className="mt-4 text-sm font-semibold text-accent underline underline-offset-4"
+                >
+                  Ver todos los artículos
+                </button>
+              )}
             </div>
+          ) : (
+            <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {grid.map((a) => (
+                <li key={a.slug} data-card>
+                  <SpotlightCard
+                    className="h-full overflow-hidden rounded-xl! border-line! bg-bg! p-0!"
+                    spotlightColor="rgba(59,130,246,0.14)"
+                  >
+                    <a href={hrefOf(a)} className="group flex h-full flex-col">
+                      <Cover article={a} className="aspect-[16/9] w-full" />
+                      <div className="flex flex-1 flex-col gap-3 p-5">
+                        <Meta article={a} />
+                        <h3 className="font-display text-xl font-semibold leading-snug group-hover:text-accent">{a.title}</h3>
+                        <p className="line-clamp-3 text-sm leading-relaxed text-mut">{a.description}</p>
+                      </div>
+                    </a>
+                  </SpotlightCard>
+                </li>
+              ))}
+            </ul>
           )}
         </section>
       </main>
 
-      {/* Editorial Footer */}
-      <footer className="border-t border-[var(--line)] bg-[var(--surface)] py-12">
-        <div className="mx-auto grid max-w-[1200px] grid-cols-1 gap-8 px-6 text-sm text-[var(--mut)] md:grid-cols-3">
-          <div>
-            <p className="font-display text-xl font-semibold text-[var(--ink)]">Insightora</p>
-            <p className="mt-2 max-w-[34ch] text-xs leading-relaxed">
-              Guías prácticas y comparativas sobre finanzas personales, herramientas digitales, productividad y hogar.
+      <footer className="border-t border-line bg-surface">
+        <div className="mx-auto flex max-w-6xl flex-col gap-6 px-5 py-10 md:flex-row md:items-start md:justify-between">
+          <div className="max-w-sm">
+            <p className="font-display text-xl font-semibold">Insightora</p>
+            <p className="mt-2 text-sm leading-relaxed text-mut">
+              Publicación digital independiente. El contenido es informativo y no sustituye la asesoría profesional.
             </p>
           </div>
-          <div className="flex flex-col gap-2">
-            <p className="text-xs font-semibold tracking-wider text-[var(--ink)] uppercase">Secciones</p>
-            {CATEGORIES.slice(1).map((cat) => (
-              <a
-                key={cat}
-                href="#archivo"
-                onClick={() => setSelectedCategory(cat)}
-                className="w-fit hover:text-[var(--ink)]"
-              >
-                {cat}
-              </a>
-            ))}
-          </div>
-          <div className="flex flex-col gap-2">
-            <p className="text-xs font-semibold tracking-wider text-[var(--ink)] uppercase">Información</p>
-            <a href="/#privacidad" className="w-fit hover:text-[var(--ink)]">Política de privacidad</a>
-            <a href="/#terminos" className="w-fit hover:text-[var(--ink)]">Términos de uso</a>
-            <a href="/#contacto" className="w-fit hover:text-[var(--ink)]">Contacto</a>
-            <span className="mt-2 text-xs">© 2026 insightora.blog</span>
-          </div>
+          <nav aria-label="Legal" className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-mut">
+            <a href="/acerca/" className="hover:text-ink">Acerca</a>
+            <a href="/contacto/" className="hover:text-ink">Contacto</a>
+            <a href="/politica-de-privacidad/" className="hover:text-ink">Política de privacidad</a>
+            <a href="/terminos-de-uso/" className="hover:text-ink">Términos de uso</a>
+          </nav>
         </div>
+        <p className="border-t border-line px-5 py-4 text-center text-xs text-mut">
+          © {new Date().getFullYear()} Insightora. Todos los derechos reservados.
+        </p>
       </footer>
     </div>
   );
