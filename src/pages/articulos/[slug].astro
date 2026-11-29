@@ -1,0 +1,75 @@
+---
+import { getCollection, render } from 'astro:content';
+import '../../styles/global.css';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('articulos');
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry }
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{entry.data.title} — Insightora</title>
+    <meta name="description" content={entry.data.description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Libre+Bodoni:wght@400;500;600;700&family=Public+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="border-b border-[var(--line)] bg-[var(--surface)]">
+      <div class="mx-auto flex max-w-[820px] items-center justify-between px-5 py-4">
+        <a href="/" class="font-display inline-flex items-baseline gap-1.5 text-2xl font-semibold text-[var(--ink)]">
+          Insightora
+          <span class="inline-block h-2 w-2 rounded-full bg-[var(--accent)]" aria-hidden="true"></span>
+        </a>
+        <a href="/" class="text-sm font-medium text-[var(--mut)] hover:text-[var(--ink)]">
+          Volver al inicio
+        </a>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-[820px] px-5 pt-10 pb-20">
+      <article>
+        <span class="inline-block rounded-full bg-[var(--accent-soft)] px-3 py-1 text-xs font-semibold text-[var(--accent)]">
+          {entry.data.category}
+        </span>
+        <h1 class="font-display mt-4 text-3xl leading-tight font-normal tracking-tight text-[var(--ink)] sm:text-5xl">
+          {entry.data.title}
+        </h1>
+        <p class="mt-4 text-base text-[var(--mut)] sm:text-lg">{entry.data.description}</p>
+        <div class="mt-5 flex gap-3 border-b border-[var(--line)] pb-6 text-xs text-[var(--mut)]">
+          <span>{entry.data.readingTime} de lectura</span>
+          <span aria-hidden="true">·</span>
+          <span>{entry.data.publishedAt}</span>
+        </div>
+
+        {entry.data.image && (
+          <figure class="mt-8 overflow-hidden rounded-lg border border-[var(--line)] bg-[var(--surface)]">
+            <img
+              src={entry.data.image}
+              alt={entry.data.title}
+              class="aspect-[16/9] w-full object-cover"
+            />
+          </figure>
+        )}
+
+        <div class="prose-editorial mt-8 space-y-5 text-base leading-relaxed text-[var(--ink)] [&_h2]:font-display [&_h2]:mt-8 [&_h2]:text-2xl [&_li]:ml-5 [&_li]:list-disc [&_strong]:font-semibold [&_ul]:space-y-2">
+          <Content />
+        </div>
+      </article>
+    </main>
+  </body>
+</html>
