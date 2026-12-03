@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" rx="14" fill="#071326"/>
+  <!-- Arco superior -->
+  <path d="M16 17 C24 10 40 10 48 17" fill="none" stroke="#1aa8f8" stroke-width="3.2" stroke-linecap="round"/>
+  <!-- Arco inferior -->
+  <path d="M16 47 C24 54 40 54 48 47" fill="none" stroke="#1aa8f8" stroke-width="3.2" stroke-linecap="round"/>
+  <!-- Anillo de la O -->
+  <circle cx="32" cy="32" r="14" fill="none" stroke="#ffffff" stroke-width="6.5"/>
+  <!-- Pupila / núcleo cian -->
+  <circle cx="32" cy="32" r="6.5" fill="#1aa8f8"/>
+  <!-- Brillo -->
+  <circle cx="34.2" cy="29.8" r="2" fill="#ffffff"/>
+</svg>
