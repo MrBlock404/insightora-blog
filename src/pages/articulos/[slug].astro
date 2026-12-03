@@ -127,14 +127,6 @@ const breadcrumbJsonLd = {
   </head>
 
   <body class="min-h-screen bg-paper text-ink">
-    <!-- Reading Progress Indicator (GPU scaleX only) -->
-    <div
-      id="reading-progress"
-      aria-hidden="true"
-      class="fixed top-0 left-0 z-[var(--z-tooltip)] h-[3px] w-full origin-left bg-accent"
-      style="transform: scaleX(0);"
-    ></div>
-
     <SiteHeader />
 
     <main class="container pt-8 pb-20 md:pt-12">
@@ -152,43 +144,42 @@ const breadcrumbJsonLd = {
         <span class="truncate max-w-[40ch] text-ink">{entry.data.title}</span>
       </nav>
 
-      <!-- Editorial Article Header (sin raya divisoria) -->
-      <header class="pb-6">
-        <div class="flex flex-wrap items-center gap-3">
-          <a
-            href={`/categoria/${entry.data.category === 'Finanzas' ? 'finanzas' : entry.data.category === 'IA y Productividad' ? 'ia-y-productividad' : entry.data.category === 'Hogar' ? 'hogar' : 'herramientas'}/`}
-            class="tag tag--dark-blue no-underline"
-          >
-            {entry.data.category}
-          </a>
-          <span class="ui-label text-xs text-muted">
-            <time datetime={entry.data.publishedAt}>{formattedDate}</time>
-          </span>
-          <span class="ui-label text-xs text-muted">
-            {entry.data.readingTime} de lectura
-          </span>
-        </div>
-
-        <h1 class="mt-5 max-w-[24ch] text-[clamp(2.25rem,4.5vw,4.25rem)] leading-[0.98]">
-          {entry.data.title}
-        </h1>
-
-        <p class="standfirst mt-5 max-w-[60ch]">
-          {entry.data.description}
-        </p>
-
-        <div class="mt-5 flex flex-wrap items-center justify-between gap-4">
-          <div class="ui-label text-xs text-muted">
-            Por <span class="font-semibold text-ink">Redacción Insightora</span>
-          </div>
-          <ShareButtons url={articleUrl} title={entry.data.title} description={entry.data.description} compact />
-        </div>
-      </header>
-
-      <!-- Main 2-Column Reading Grid + Sticky Lateral Column -->
-      <div class="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_320px] xl:gap-14">
+      <!-- Main 2-Column Reading Grid + Sticky Lateral Column (aligned from top) -->
+      <div class="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_320px] xl:gap-14">
         <!-- Main Prose Column -->
         <article id="article-content" class="min-w-0">
+          <!-- Editorial Article Header (sin raya divisoria) -->
+          <header class="pb-6">
+            <div class="flex flex-wrap items-center gap-3">
+              <a
+                href={`/categoria/${entry.data.category === 'Finanzas' ? 'finanzas' : entry.data.category === 'IA y Productividad' ? 'ia-y-productividad' : entry.data.category === 'Hogar' ? 'hogar' : 'herramientas'}/`}
+                class="tag tag--dark-blue no-underline"
+              >
+                {entry.data.category}
+              </a>
+              <span class="ui-label text-xs text-muted">
+                <time datetime={entry.data.publishedAt}>{formattedDate}</time>
+              </span>
+              <span class="ui-label text-xs text-muted">
+                {entry.data.readingTime} de lectura
+              </span>
+            </div>
+
+            <h1 class="mt-5 max-w-[24ch] text-[clamp(2.25rem,4.5vw,4.25rem)] leading-[0.98]">
+              {entry.data.title}
+            </h1>
+
+            <p class="standfirst mt-5 max-w-[60ch]">
+              {entry.data.description}
+            </p>
+
+            <div class="mt-5 flex flex-wrap items-center justify-between gap-4">
+              <div class="ui-label text-xs text-muted">
+                Por <span class="font-semibold text-ink">Redacción Insightora</span>
+              </div>
+              <ShareButtons url={articleUrl} title={entry.data.title} description={entry.data.description} compact />
+            </div>
+          </header>
           {entry.data.image && (
             <figure class="mb-8">
               <div class="photo-frame aspect-[16/9] w-full">
