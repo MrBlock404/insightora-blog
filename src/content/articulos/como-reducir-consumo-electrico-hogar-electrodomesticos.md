@@ -15,7 +15,7 @@ Para bajar tu factura sin sacrificar confort necesitas pasar de los consejos gen
 
 Antes de desconectar cosas al azar, puedes estimar el consumo bimestral de cualquier equipo con una fórmula simple:
 
-$$\text{kWh bimestrales} = \frac{\text{Potencia (W)} \times \text{Horas de uso al día} \times 60\text{ días}}{1000}$$
+> **Fórmula de consumo:** `kWh bimestrales = (Potencia en W × Horas de uso al día × 60 días) / 1000`
 
 Multiplica esos kWh por el costo de tu escalón tarifario actual (en México, la tarifa doméstica de CFE cobra mucho más caro el kWh **excedente** que el **básico**). Recortar 50 kWh en el escalón excedente ahorra bastante más dinero que recortar 50 kWh en el básico.
 
@@ -68,15 +68,11 @@ En lugar de desconectar diez cables cada noche, agrupa televisor, consola, barra
 * **Plancha:** Agrupa toda la ropa en una sola sesión semanal para evitar múltiples ciclos de calentamiento desde cero.
 * **Iluminación LED:** Sustituir focos incandescentes antiguos por LED reduce el consumo específico de iluminación hasta en un 80% respecto a la tecnología incandescente tradicional, además de generar mucho menos calor en la habitación.
 
-![Medidor inteligente conectado en el hogar para monitorear el gasto eléctrico](https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Smart-meter-gateway.jpg/1280px-Smart-meter-gateway.jpg)
-
 ## Errores comunes (y una corrección importante de seguridad)
 
 * **Dejar alimentos calientes afuera esperando a que se enfríen por completo:** Es un mito riesgoso. La **FDA** advierte que dejar comida perecedera a temperatura ambiente por demasiado tiempo favorece bacterias; recomienda refrigerar rápidamente repartiendo la comida caliente en recipientes pequeños y poco profundos para que enfríe rápido sin sobrecargar el equipo.
 * **Poner el aire acondicionado a 16 °C al llegar a casa:** El equipo no enfría más rápido por bajarle al mínimo; simplemente mantiene el compresor al 100% durante más tiempo.
 * **Comprar "ahorradores mágicos" de enchufe:** Ningún dispositivo conectado a un contacto doméstico reduce mágicamente el consumo real registrado por el medidor de CFE.
-
-![Bombilla de iluminación eficiente en hogar](https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Low-key_photograph_of_light_bulb%2C_Straume%2C_Norway_julesvernex2.jpg/1280px-Low-key_photograph_of_light_bulb%2C_Straume%2C_Norway_julesvernex2.jpg)
 
 ## Preguntas frecuentes (FAQ)
 
@@ -89,13 +85,11 @@ Según el rango documentado por CFE (4% a 6% por cada grado), pasar de 22 °C a 
 ## Fuentes e Imágenes
 
 ### Fuentes oficiales consultadas
-* Comisión Federal de Electricidad (CFE) — Recomendaciones de ahorro y climatización: [cfe.gob.mx](https://www.cfe.gob.mx/Pages/default.aspx)
-* Procuraduría Federal del Consumidor (PROFECO) — Consumo fantasma y eficiencia en el hogar (junio 2025): [gob.mx/profeco](https://www.gob.mx/profeco)
-* Comisión Nacional para el Uso Eficiente de la Energía (CONUEE) — Guías de climatización y autodiagnóstico: [gob.mx/conuee](https://www.gob.mx/conuee)
-* U.S. Food and Drug Administration (FDA) — Refrigeración segura de alimentos: [fda.gov](https://www.fda.gov)
+* CFE — Consejos para ahorrar energía en el hogar: [cfe.gob.mx/Casa/InformacionCliente/Pages/AhorraEnergia.aspx](https://www.cfe.gob.mx/Casa/InformacionCliente/Pages/AhorraEnergia.aspx)
+* PROFECO — Consumo fantasma y eficiencia en el hogar: [gob.mx/profeco/articulos/cuidado-con-el-consumo-fantasma](https://www.gob.mx/profeco/articulos/cuidado-con-el-consumo-fantasma)
+* CONUEE — Ahorro de energía en el hogar: [gob.mx/conuee/acciones-y-programas/ahorro-de-energia-en-el-hogar](https://www.gob.mx/conuee/acciones-y-programas/ahorro-de-energia-en-el-hogar)
+* FDA — Almacenamiento y refrigeración segura de alimentos: [fda.gov/consumers/consumer-updates/are-you-storing-food-safely](https://www.fda.gov/consumers/consumer-updates/are-you-storing-food-safely)
 
 ### Créditos de imágenes (Wikimedia Commons)
 * **Portada (`Logarex smart household electricity meter`):** Autor: RobbieIanMorrison (Wikimedia Commons) · [Ver archivo](https://commons.wikimedia.org/wiki/File:Logarex_smart_household_electricity_meter_build_year_2023.jpg) · Licencia: **CC BY 4.0**.
 * **Refrigerador doméstico (`US Domestic Refrigerator - Frigidaire`):** Autor: Infrogmation (Wikimedia Commons) · [Ver archivo](https://commons.wikimedia.org/wiki/File:US_Domestic_Refrigerator_-_Frigidaire.jpg) · Licencia: **CC BY-SA 4.0**.
-* **Medidor inteligente (`Smart-meter-gateway`):** Autor: Pich (Wikimedia Commons) · [Ver archivo](https://commons.wikimedia.org/wiki/File:Smart-meter-gateway.jpg) · Licencia: **CC BY-SA 4.0**.
-* **Bombilla (`Low-key photograph of light bulb`):** Autor: Julesvernex2 (Wikimedia Commons) · [Ver archivo](https://commons.wikimedia.org/wiki/File:Low-key_photograph_of_light_bulb,_Straume,_Norway_julesvernex2.jpg) · Licencia: **CC BY-SA 4.0**.

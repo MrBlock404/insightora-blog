@@ -71,8 +71,6 @@ La documentación oficial recomienda Docker porque aísla dependencias y facilit
    *(Fíjate en `127.0.0.1:5678:5678`: así solo es accesible desde tu computadora y evitas exponer la instancia en tu red local).*
 4. Abre `http://localhost:5678` en tu navegador y crea tu cuenta local.
 
-![Contenedor Docker ejecutándose en entorno local para automatización](https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Starting_the_Docker_container..png/1280px-Starting_the_Docker_container..png)
-
 ## Método 2: Instalar n8n con Node.js (sin Docker)
 
 Si ya tienes Node.js LTS instalado:
@@ -126,4 +124,3 @@ Exportar tus flujos en JSON **no** respalda tus credenciales (tokens, llaves de 
 ### Créditos de imágenes (Wikimedia Commons)
 * **Portada (`Desk-laptop-working-technology`):** Autor: StockSnap (Wikimedia Commons) · [Ver archivo](https://commons.wikimedia.org/wiki/File:Desk-laptop-working-technology_(24299511976).jpg) · Licencia: **CC0 1.0**.
 * **Laptop en escritorio (`Laptop on desk book stacks`):** Autor: StockSnap / Unsplash (Wikimedia Commons) · [Ver archivo](https://commons.wikimedia.org/wiki/File:Laptop_on_desk_book_stacks_(Unsplash).jpg) · Licencia: **CC0 1.0**.
-* **Contenedor Docker (`Starting the Docker container`):** Autor: Wikimedia Commons Contributor · [Ver archivo](https://commons.wikimedia.org/wiki/File:Starting_the_Docker_container..png) · Licencia: **CC BY-SA 4.0**.
