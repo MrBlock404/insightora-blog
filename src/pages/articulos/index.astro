@@ -1,0 +1,38 @@
+---
+import { getCollection } from 'astro:content';
+import PageLayout from '../../layouts/PageLayout.astro';
+import CategoryArchive from '../../components/CategoryArchive';
+import type { ArticleSummary } from '../../components/InsightoraHome';
+
+const entries = await getCollection('articulos');
+const allArticles: ArticleSummary[] = entries
+  .map((e) => ({
+    slug: e.id,
+    title: e.data.title,
+    description: e.data.description,
+    category: e.data.category,
+    publishedAt: e.data.publishedAt,
+    readingTime: e.data.readingTime,
+    image: e.data.image,
+    featured: e.data.featured,
+    bodyText: (e.body ?? '')
+      .replace(/[#*_>`[\]()]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .slice(0, 800),
+  }))
+  .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+---
+
+<PageLayout
+  title="Todos los artículos | Insightora"
+  description="Archivo completo de guías sobre finanzas, inteligencia artificial, hogar y herramientas."
+  path="/articulos/"
+>
+  <CategoryArchive
+    client:load
+    category="Finanzas"
+    categoryDescription="Explora todas las guías publicadas o filtra por sección."
+    allArticles={allArticles}
+  />
+</PageLayout>

@@ -77,36 +77,6 @@ const { activePath = '' } = Astro.props;
           <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
         </svg>
       </button>
-
-      <button
-        type="button"
-        data-mobile-menu-open
-        aria-expanded="false"
-        aria-controls="mobile-editorial-nav"
-        aria-label="Abrir menú de navegación"
-        class="btn btn--secondary btn--compact ui-label px-3 text-xs lg:hidden"
-      >
-        Menú
-      </button>
-    </div>
-  </div>
-
-  <div id="mobile-editorial-nav" hidden class="border-t border-rule bg-paper-2 lg:hidden">
-    <div class="container flex flex-col gap-3 py-5">
-      <nav aria-label="Navegación móvil" class="flex flex-col gap-2 text-sm">
-        {CATEGORIES.map((cat) => (
-          <a
-            href={`/categoria/${cat.slug}/`}
-            class="border-b border-rule py-2 text-ink"
-          >
-            {cat.name}
-          </a>
-        ))}
-        <a href="/acerca/" class="border-b border-rule py-2 text-ink">Acerca</a>
-        <a href="/contacto/" class="border-b border-rule py-2 text-ink">Contacto</a>
-        <a href="/politica-de-privacidad/" class="border-b border-rule py-2 text-muted">Política de privacidad</a>
-        <a href="/terminos-de-uso/" class="py-2 text-muted">Términos de uso</a>
-      </nav>
     </div>
   </div>
 </header>
