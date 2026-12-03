@@ -166,18 +166,12 @@ select:disabled {
 }
 
 .brand-logo {
-  height: 2.25rem;
+  height: 2.5rem !important;
   width: auto !important;
   max-width: none !important;
   flex-shrink: 0;
   object-fit: contain;
   aspect-ratio: 630 / 138;
-}
-
-@media (min-width: 640px) {
-  .brand-logo {
-    height: 2.5rem;
-  }
 }
 
 [data-mode="dark"] .logo-dark {
