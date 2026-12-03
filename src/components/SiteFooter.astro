@@ -4,7 +4,12 @@ interface Props {
 }
 const { credits = '' } = Astro.props;
 const year = new Date().getFullYear();
-const CATEGORIES = ['Finanzas', 'IA y Productividad', 'Hogar', 'Herramientas'] as const;
+const CATEGORIES = [
+  { name: 'Finanzas', slug: 'finanzas' },
+  { name: 'IA y Productividad', slug: 'ia-y-productividad' },
+  { name: 'Hogar', slug: 'hogar' },
+  { name: 'Herramientas', slug: 'herramientas' },
+] as const;
 ---
 
 <footer class="opens bg-paper-2 text-ink-2">
@@ -32,8 +37,8 @@ const CATEGORIES = ['Finanzas', 'IA y Productividad', 'Hogar', 'Herramientas'] a
         <ul class="mt-3 flex flex-col gap-2 text-sm text-muted">
           {CATEGORIES.map((cat) => (
             <li>
-              <a href={`/?cat=${encodeURIComponent(cat)}#archivo`} class="editorial-link hover:text-ink">
-                {cat}
+              <a href={`/categoria/${cat.slug}/`} class="editorial-link hover:text-ink">
+                {cat.name}
               </a>
             </li>
           ))}

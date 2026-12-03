@@ -1,5 +1,10 @@
 ---
-const CATEGORIES = ['Finanzas', 'IA y Productividad', 'Hogar', 'Herramientas'] as const;
+const CATEGORIES = [
+  { name: 'Finanzas', slug: 'finanzas' },
+  { name: 'IA y Productividad', slug: 'ia-y-productividad' },
+  { name: 'Hogar', slug: 'hogar' },
+  { name: 'Herramientas', slug: 'herramientas' },
+] as const;
 interface Props {
   activePath?: string;
 }
@@ -21,10 +26,10 @@ const { activePath = '' } = Astro.props;
       <nav aria-label="Secciones editoriales" class="hidden items-center gap-5 text-sm text-muted lg:flex">
         {CATEGORIES.map((cat) => (
           <a
-            href={`/?cat=${encodeURIComponent(cat)}#archivo`}
+            href={`/categoria/${cat.slug}/`}
             class="editorial-link whitespace-nowrap py-1 text-ink-2 hover:text-ink"
           >
-            {cat}
+            {cat.name}
           </a>
         ))}
         <a
@@ -91,10 +96,10 @@ const { activePath = '' } = Astro.props;
       <nav aria-label="Navegación móvil" class="flex flex-col gap-2 text-sm">
         {CATEGORIES.map((cat) => (
           <a
-            href={`/?cat=${encodeURIComponent(cat)}#archivo`}
+            href={`/categoria/${cat.slug}/`}
             class="border-b border-rule py-2 text-ink"
           >
-            {cat}
+            {cat.name}
           </a>
         ))}
         <a href="/acerca/" class="border-b border-rule py-2 text-ink">Acerca</a>

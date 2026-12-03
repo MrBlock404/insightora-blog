@@ -206,29 +206,13 @@ const breadcrumbJsonLd = {
             </figure>
           )}
 
-          <!-- AdSense Slot: In-Article Top -->
-          <AdSlot slotId="article-top-infeed" variant="in-article" className="mb-8" />
-
+          <!-- Prose Body -->
           <div class="prose-article">
             <Content />
           </div>
 
-          <!-- AdSense Slot: In-Article Bottom -->
-          <AdSlot slotId="article-bottom-infeed" variant="in-article" className="my-10" />
-
-          <!-- Full Social Share Module -->
-          <section aria-labelledby="compartir-titulo" class="opens mt-10 bg-paper-2 p-6">
-            <h2 id="compartir-titulo" class="text-xl font-extrabold">
-              Comparte esta guía
-            </h2>
-            <p class="mt-1 mb-4 text-sm text-muted">
-              Si te resultó útil, compártela directamente en tu red o copia el enlace.
-            </p>
-            <ShareButtons url={articleUrl} title={entry.data.title} description={entry.data.description} />
-          </section>
-
-          <!-- Editorial Transparency Box -->
-          <aside aria-label="Nota editorial" class="mt-8 border-l-[4px] border-ink bg-paper-2 p-5 text-sm leading-relaxed text-ink-2">
+          <!-- Editorial Transparency Box (no left border) -->
+          <aside aria-label="Nota editorial" class="mt-10 border-t border-b border-rule bg-paper-2 p-5 text-sm leading-relaxed text-ink-2">
             <p class="ui-label text-xs font-semibold text-ink">Nota editorial</p>
             <p class="mt-1.5">
               Esta guía forma parte del archivo abierto de Insightora. Su contenido es informativo y no sustituye asesoría financiera, fiscal o técnica personalizada. Si detectas un dato desactualizado,{' '}
@@ -236,31 +220,71 @@ const breadcrumbJsonLd = {
             </p>
           </aside>
 
-          <!-- Prev / Next Navigation -->
-          {(prevEntry || nextEntry) && (
-            <nav aria-label="Otros artículos" class="mt-10 grid grid-cols-1 gap-4 border-t border-b border-rule py-6 sm:grid-cols-2">
-              <div>
-                {prevEntry && (
-                  <a href={`/articulos/${prevEntry.id}/`} class="group block">
-                    <span class="ui-label text-xs text-muted">Artículo anterior</span>
-                    <p class="mt-1 font-display text-lg font-extrabold leading-snug text-ink group-hover:text-accent" style='font-variation-settings: "wdth" 75, "opsz" 96;'>
-                      {prevEntry.data.title}
-                    </p>
-                  </a>
-                )}
+          <!-- Continuar leyendo (with left/right arrows cycling recommended articles) -->
+          {(prevEntry || nextEntry || recommended.length > 0) && (
+            <section aria-labelledby="continuar-leyendo-titulo" class="opens mt-10">
+              <div class="flex items-center justify-between gap-4">
+                <h2 id="continuar-leyendo-titulo" class="text-2xl font-extrabold">
+                  Continuar leyendo
+                </h2>
+                <div class="flex items-center gap-2">
+                  {prevEntry && (
+                    <a
+                      href={`/articulos/${prevEntry.id}/`}
+                      aria-label={`Anterior: ${prevEntry.data.title}`}
+                      class="btn btn--secondary btn--compact px-3"
+                    >
+                      <span aria-hidden="true">←</span>
+                    </a>
+                  )}
+                  {nextEntry && (
+                    <a
+                      href={`/articulos/${nextEntry.id}/`}
+                      aria-label={`Siguiente: ${nextEntry.data.title}`}
+                      class="btn btn--secondary btn--compact px-3"
+                    >
+                      <span aria-hidden="true">→</span>
+                    </a>
+                  )}
+                </div>
               </div>
-              <div class="sm:text-right">
-                {nextEntry && (
-                  <a href={`/articulos/${nextEntry.id}/`} class="group block">
-                    <span class="ui-label text-xs text-muted">Artículo siguiente</span>
-                    <p class="mt-1 font-display text-lg font-extrabold leading-snug text-ink group-hover:text-accent" style='font-variation-settings: "wdth" 75, "opsz" 96;'>
-                      {nextEntry.data.title}
+
+              {recommended[0] && (
+                <a
+                  href={`/articulos/${recommended[0].id}/`}
+                  class="group mt-5 grid grid-cols-1 gap-4 border border-rule bg-paper-2 p-4 transition-colors hover:border-ink sm:grid-cols-[160px_minmax(0,1fr)] sm:items-center"
+                >
+                  {recommended[0].data.image ? (
+                    <div class="photo-frame aspect-[16/10] w-full">
+                      <img
+                        src={recommended[0].data.image}
+                        alt={recommended[0].data.title}
+                        loading="lazy"
+                        decoding="async"
+                        class="h-full w-full object-cover"
+                      />
+                    </div>
+                  ) : (
+                    <div class="aspect-[16/10] w-full bg-paper-3" aria-hidden="true" />
+                  )}
+                  <div class="min-w-0">
+                    <span class="ui-label text-xs font-semibold text-accent">
+                      Recomendado: {recommended[0].data.category}
+                    </span>
+                    <h3 class="mt-1 text-xl leading-snug text-ink group-hover:text-accent">
+                      {recommended[0].data.title}
+                    </h3>
+                    <p class="mt-1.5 line-clamp-2 text-sm text-ink-2">
+                      {recommended[0].data.description}
                     </p>
-                  </a>
-                )}
-              </div>
-            </nav>
+                  </div>
+                </a>
+              )}
+            </section>
           )}
+
+          <!-- AdSense Slot: Subtle Bottom -->
+          <AdSlot slotId="article-bottom-infeed" variant="in-article" className="mt-10" />
         </article>
 
         <!-- Sticky Lateral Column: TOC + Ad Space + Recommended Articles -->
@@ -274,7 +298,7 @@ const breadcrumbJsonLd = {
                     <a
                       href={`#${h.slug}`}
                       data-toc-link={h.slug}
-                      class="block border-l-2 border-transparent py-0.5 pl-2.5 text-ink-2 transition-colors hover:border-accent hover:text-ink"
+                      class="block py-0.5 text-ink-2 transition-colors hover:text-accent"
                     >
                       {h.text}
                     </a>
@@ -426,8 +450,7 @@ const breadcrumbJsonLd = {
               if (!entry.isIntersecting) return;
               tocLinks.forEach(function (link) {
                 var active = link.dataset.tocLink === entry.target.id;
-                link.style.borderLeftColor = active ? 'var(--color-accent)' : 'transparent';
-                link.style.color = active ? 'var(--color-ink)' : 'var(--color-ink-2)';
+                link.style.color = active ? 'var(--color-accent)' : 'var(--color-ink-2)';
                 link.style.fontWeight = active ? '600' : '400';
               });
             });

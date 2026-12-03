@@ -1,0 +1,79 @@
+---
+import { getCollection } from 'astro:content';
+import PageLayout from '../../layouts/PageLayout.astro';
+import CategoryArchive from '../../components/CategoryArchive';
+import type { ArticleSummary } from '../../components/InsightoraHome';
+
+export async function getStaticPaths() {
+  const categoryMeta = [
+    {
+      slug: 'finanzas',
+      category: 'Finanzas' as const,
+      description:
+        'Guías prácticas sobre presupuesto, ahorro, comisiones bancarias y decisiones financieras cotidianas.',
+    },
+    {
+      slug: 'ia-y-productividad',
+      category: 'IA y Productividad' as const,
+      description:
+        'Flujos de trabajo, automatización e inteligencia artificial aplicada a tareas reales sin programar.',
+    },
+    {
+      slug: 'hogar',
+      category: 'Hogar' as const,
+      description:
+        'Organización práctica, mantenimiento preventivo y rutinas medibles para el hogar.',
+    },
+    {
+      slug: 'herramientas',
+      category: 'Herramientas' as const,
+      description:
+        'Calculadoras, comparativas transparentes y utilidades concretas para tomar mejores decisiones.',
+    },
+  ];
+
+  const entries = await getCollection('articulos');
+  const allArticles: ArticleSummary[] = entries
+    .map((e) => ({
+      slug: e.id,
+      title: e.data.title,
+      description: e.data.description,
+      category: e.data.category,
+      publishedAt: e.data.publishedAt,
+      readingTime: e.data.readingTime,
+      image: e.data.image,
+      featured: e.data.featured,
+      bodyText: (e.body ?? '')
+        .replace(/[#*_>`[\]()]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim()
+        .slice(0, 800),
+    }))
+    .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+
+  return categoryMeta.map((meta) => ({
+    params: { cat: meta.slug },
+    props: {
+      category: meta.category,
+      description: meta.description,
+      allArticles,
+    },
+  }));
+}
+
+const { category, description, allArticles } = Astro.props;
+const { cat } = Astro.params;
+---
+
+<PageLayout
+  title={`${category} | Insightora`}
+  description={description}
+  path={`/categoria/${cat}/`}
+>
+  <CategoryArchive
+    client:load
+    category={category}
+    categoryDescription={description}
+    allArticles={allArticles}
+  />
+</PageLayout>

@@ -16,12 +16,9 @@ const minHeights: Record<NonNullable<Props['variant']>, string> = {
 ---
 
 <aside
-  aria-label="Espacio publicitario"
+  aria-label="Publicidad"
   data-ad-slot={slotId}
   class={`ad-slot ${minHeights[variant]} ${className}`}
 >
   <span class="ad-slot__label">Publicidad</span>
-  <p class="mt-1 max-w-[34ch] font-body text-xs text-muted">
-    Espacio reservado para anuncio editorial
-  </p>
 </aside>
