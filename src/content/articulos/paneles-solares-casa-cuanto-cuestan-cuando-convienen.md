@@ -52,6 +52,16 @@ Suma los kWh de tus últimos **6 bimestres** y divídelos entre **365 días** pa
 
 **Ejemplo práctico:** Un consumo de **1,100 kWh/bimestre** equivale a **18.3 kWh/día**. Con `5.0 HSP` y paneles de `0.55 kW`: `18.3 / (0.55 × 5.0 × 0.80) = 18.3 / 2.2 = 8.3 paneles` → necesitas **8 o 9 paneles de 550 W**.
 
+### Caso práctico: cómo cambia tu recibo CFE antes y después
+Para visualizarlo sin teoría abstracta, así se ve un bimestre real en **Tarifa DAC** antes y después de instalar un sistema de **8 paneles (4.4 kWp)** que genera ~1,100 kWh al bimestre:
+
+| Concepto en el recibo CFE | Antes (Sin paneles) | Después (Con 8 paneles + medidor bidireccional) |
+| :--- | :--- | :--- |
+| **Consumo medido de la red** | 1,100 kWh | 420 kWh (uso nocturno) |
+| **Energía inyectada de día** | 0 kWh | 680 kWh |
+| **Diferencia neta a pagar** | 1,100 kWh (tarifa DAC) | 0 kWh (saldo a favor de 260 kWh en bolsa) |
+| **Total a pagar en el recibo** | **~\$6,200 MXN** | **~\$140 MXN** (solo cargo fijo de suministro) |
+
 ![Paneles solares fotovoltaicos instalados sobre techo residencial](https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Solar_panels_on_house_roof.jpg/1280px-Solar_panels_on_house_roof.jpg)
 
 ## Interconectado vs. Baterías, e Inversor Central vs. Microinversores
@@ -68,7 +78,14 @@ Suma los kWh de tus últimos **6 bimestres** y divídelos entre **365 días** pa
 
 * **Financiamiento FIDE:** El Fideicomiso para el Ahorro de Energía Eléctrica ofrece créditos con tasa preferencial para sistemas fotovoltaicos residenciales y comerciales; puedes consultar sus programas vigentes en [fide.org.mx](https://www.fide.org.mx/?page_id=15316).
 * **Beneficio fiscal (actividad empresarial):** Si estás dado de alta ante el SAT como Persona Física con Actividad Empresarial o Persona Moral e instalas paneles para tu negocio u oficina en casa deducible, el **Artículo 34 de la Ley del ISR** permite deducir hasta el **100% de la inversión** en maquinaria y equipo para generación de energía proveniente de fuentes renovables en un solo ejercicio.
-* **Certificación del instalador:** Exige que el personal técnico cuente con certificación en el estándar de competencia **EC0586.01** (Instalación de sistemas fotovoltaicos en residencia, comercio e industria) ante CONOCER, protecciones de corriente directa/alterna (supresor de picos y tierra física) y trámite oficial de [Generación Distribuida ante CFE](https://www.cfe.gob.mx/Casa/InformacionCliente/Pages/Generacion-Distribuida.aspx).
+* **Certificación del instalador:** Exige que el personal técnico cuente con certificación en el estándar de competencia **EC0586.01** (Instalación de sistemas fotovoltaicos en residencia, comercio e industria) ante CONOCER, protecciones de corriente directa/alterna (supresor de picos y tierra física) y trámite oficial de [Generación Distribuida ante CFE](https://www.cfe.gob.mx/Casa/InformacionCliente/Pages/Generacion-Distribuida.aspx). El cambio a medidor bidireccional ante CFE suele tardar entre **2 y 6 semanas** una vez instalado el sistema.
+
+## Costos ocultos y mantenimiento real a largo plazo
+
+Para que tu cálculo de retorno a 25 años sea realista, considera tres gastos que muchas cotizaciones omiten:
+* **Reemplazo del inversor central:** Mientras los paneles Tier-1 duran 25+ años (con una degradación estándar cercana al **0.5% anual**), un inversor *string* suele requerir reemplazo o mantenimiento mayor entre los **10 y 12 años** de uso.
+* **Adecuación eléctrica previa:** Si tu centro de carga es antiguo o carece de varilla de tierra física, deberás cubrir esa adecuación antes de la interconexión.
+* **Limpieza periódica:** En zonas con polvo o poca lluvia, limpiar los paneles con agua (sin jabones abrasivos) cada 3 a 6 meses evita pérdidas de generación del 5%–10%.
 
 ## Preguntas frecuentes (FAQ)
 
