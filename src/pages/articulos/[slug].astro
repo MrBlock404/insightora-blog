@@ -156,8 +156,8 @@ const breadcrumbJsonLd = {
       <header class="pb-6">
         <div class="flex flex-wrap items-center gap-3">
           <a
-            href={`/?cat=${encodeURIComponent(entry.data.category)}#archivo`}
-            class="tag no-underline"
+            href={`/categoria/${entry.data.category === 'Finanzas' ? 'finanzas' : entry.data.category === 'IA y Productividad' ? 'ia-y-productividad' : entry.data.category === 'Hogar' ? 'hogar' : 'herramientas'}/`}
+            class="tag tag--dark-blue no-underline"
           >
             {entry.data.category}
           </a>
@@ -211,45 +211,39 @@ const breadcrumbJsonLd = {
             <Content />
           </div>
 
-          <!-- Continuar leyendo (2 flechitas + solo título del recomendado) -->
-          {(prevEntry || nextEntry || recommended.length > 0) && (
-            <section aria-labelledby="continuar-leyendo-titulo" class="mt-10 border-t border-rule pt-6">
-              <div class="flex items-center justify-between gap-4">
-                <h2 id="continuar-leyendo-titulo" class="text-xl font-bold">
-                  Continuar leyendo
-                </h2>
-                <div class="flex items-center gap-2">
-                  {prevEntry && (
-                    <a
-                      href={`/articulos/${prevEntry.id}/`}
-                      aria-label={`Anterior: ${prevEntry.data.title}`}
-                      class="btn btn--secondary btn--compact px-3"
-                    >
-                      <span aria-hidden="true">←</span>
-                    </a>
-                  )}
-                  {nextEntry && (
-                    <a
-                      href={`/articulos/${nextEntry.id}/`}
-                      aria-label={`Siguiente: ${nextEntry.data.title}`}
-                      class="btn btn--secondary btn--compact px-3"
-                    >
-                      <span aria-hidden="true">→</span>
-                    </a>
-                  )}
-                </div>
-              </div>
-
-              {recommended[0] && (
+          <!-- Continuar leyendo (sin barra divisoria, 2 artículos izquierda/derecha con flechas en L, sin rectángulo) -->
+          {recommended.length >= 2 && (
+            <section aria-labelledby="continuar-leyendo-titulo" class="mt-10">
+              <h2 id="continuar-leyendo-titulo" class="text-xl font-bold text-ink">
+                Continuar leyendo
+              </h2>
+              <div class="mt-4 grid grid-cols-1 gap-6 sm:grid-cols-2">
                 <a
                   href={`/articulos/${recommended[0].id}/`}
-                  class="card-3d group mt-4 block border border-rule bg-paper-2 p-4"
+                  class="group flex items-start gap-2.5 text-ink hover:text-accent"
                 >
-                  <h3 class="text-lg leading-snug text-ink group-hover:text-accent">
+                  <svg class="mt-1 h-5 w-5 shrink-0 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+                    <path d="M9 14L4 9l5-5" />
+                    <path d="M4 9h11a5 5 0 0 1 5 5v5" />
+                  </svg>
+                  <span class="font-display text-lg font-bold leading-snug">
                     {recommended[0].data.title}
-                  </h3>
+                  </span>
                 </a>
-              )}
+
+                <a
+                  href={`/articulos/${recommended[1].id}/`}
+                  class="group flex items-start justify-end gap-2.5 text-right text-ink hover:text-accent"
+                >
+                  <span class="font-display text-lg font-bold leading-snug">
+                    {recommended[1].data.title}
+                  </span>
+                  <svg class="mt-1 h-5 w-5 shrink-0 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+                    <path d="M15 14l5-5-5-5" />
+                    <path d="M20 9H9a5 5 0 0 0-5 5v5" />
+                  </svg>
+                </a>
+              </div>
             </section>
           )}
 

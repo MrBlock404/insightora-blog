@@ -148,10 +148,10 @@ export default function InsightoraHome({ articles }: Props) {
             <a
               href="/"
               aria-label="Insightora, portada"
-              className="font-display text-2xl font-extrabold tracking-tight text-ink whitespace-nowrap"
-              style={{ fontVariationSettings: '"wdth" 75, "opsz" 96' }}
+              className="flex items-center whitespace-nowrap"
             >
-              Insightora
+              <img src="/logo-light.png" alt="Insightora" className="logo-light h-7 w-auto" />
+              <img src="/logo-dark.png" alt="Insightora" className="logo-dark h-7 w-auto" />
             </a>
 
             <nav aria-label="Secciones" className="hidden items-center gap-5 text-sm md:flex">
@@ -190,6 +190,13 @@ export default function InsightoraHome({ articles }: Props) {
       </header>
 
       <main className="container py-8 md:py-10">
+        {/* Cabecera principal */}
+        <section aria-label="Cabecera" className="mb-6">
+          <h1 className="text-[clamp(2rem,4vw,3.25rem)] leading-[1.04]">
+            Guías claras para tu dinero, trabajo y hogar
+          </h1>
+        </section>
+
         {/* Search & Filter Bar */}
         <section aria-label="Buscador" className="mb-8">
           <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
@@ -287,7 +294,7 @@ export default function InsightoraHome({ articles }: Props) {
                         className="h-full w-full object-cover"
                       />
                     )}
-                    <span className="tag tag--dark-blue absolute top-0 left-0 z-10 px-3 py-1">
+                    <span className="tag tag--dark-blue absolute top-0 left-0 z-10">
                       {leadArticle.category}
                     </span>
                     <div
@@ -340,7 +347,7 @@ export default function InsightoraHome({ articles }: Props) {
                         ) : (
                           <div className="h-full w-full bg-paper-3" aria-hidden="true" />
                         )}
-                        <span className="tag tag--dark-blue absolute top-0 left-0 z-10 px-2.5 py-0.5">
+                        <span className="tag tag--dark-blue absolute top-0 left-0 z-10">
                           {art.category}
                         </span>
                         <div
@@ -371,18 +378,21 @@ export default function InsightoraHome({ articles }: Props) {
           {/* Right Lateral Sidebar: Crisp Horizontal Recommended List + Square Ad Blocks */}
           <aside aria-label="Columna lateral" className="flex flex-col gap-5 lg:sticky lg:top-20 lg:self-start">
             <section aria-labelledby="home-rec-heading" className="card-3d border border-rule bg-paper-2 p-4">
-              <h3 id="home-rec-heading" className="border-b border-rule pb-2 text-lg font-bold">
+              <h3 id="home-rec-heading" className="pb-2 text-lg font-bold text-ink">
                 Lecturas recomendadas
               </h3>
 
               <ul className="divide-y divide-rule">
                 {recommendedArticles.map((rec) => (
-                  <li key={rec.slug} className="py-2 last:pb-0">
-                    <a href={articleHref(rec.slug)} className="group flex items-baseline justify-between gap-3">
+                  <li key={rec.slug} className="py-2.5 last:pb-0">
+                    <a
+                      href={articleHref(rec.slug)}
+                      className="group flex items-center justify-between gap-3 py-0.5 transition-colors"
+                    >
                       <span className="text-sm font-semibold leading-snug text-ink group-hover:text-accent">
                         {rec.title}
                       </span>
-                      <span className="ui-label shrink-0 text-xs text-accent">
+                      <span className="ui-label shrink-0 bg-accent-soft px-2 py-0.5 text-xs font-semibold text-accent">
                         {rec.category}
                       </span>
                     </a>
@@ -414,12 +424,9 @@ export default function InsightoraHome({ articles }: Props) {
         <div className="container py-10 md:py-12">
           <div className="grid grid-cols-1 gap-8 md:grid-cols-12">
             <div className="md:col-span-5">
-              <a
-                href="/"
-                className="font-display text-2xl font-extrabold tracking-tight text-ink"
-                style={{ fontVariationSettings: '"wdth" 75, "opsz" 96' }}
-              >
-                Insightora
+              <a href="/" aria-label="Insightora" className="inline-block">
+                <img src="/logo-light.png" alt="Insightora" className="logo-light h-7 w-auto" />
+                <img src="/logo-dark.png" alt="Insightora" className="logo-dark h-7 w-auto" />
               </a>
               <p className="mt-2 max-w-[38ch] text-sm leading-relaxed text-muted">
                 Publicación digital independiente en español.

@@ -17,10 +17,10 @@ const { activePath = '' } = Astro.props;
       <a
         href="/"
         aria-label="Insightora, ir a la portada"
-        class="font-display text-2xl font-extrabold tracking-tight text-ink whitespace-nowrap"
-        style='font-variation-settings: "wdth" 75, "opsz" 96;'
+        class="flex items-center whitespace-nowrap"
       >
-        Insightora
+        <img src="/logo-light.png" alt="Insightora" class="logo-light h-7 w-auto" />
+        <img src="/logo-dark.png" alt="Insightora" class="logo-dark h-7 w-auto" />
       </a>
 
       <nav aria-label="Secciones editoriales" class="hidden items-center gap-5 text-sm text-muted lg:flex">
