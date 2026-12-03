@@ -1,0 +1,25 @@
+---
+import '../styles/global.css';
+import AdminPanel from '../components/AdminPanel';
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Admin – Insightora</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script is:inline>
+      try {
+        const stored = localStorage.getItem('insightora-mode');
+        if (stored === 'light' || stored === 'dark') {
+          document.documentElement.setAttribute('data-mode', stored);
+        }
+      } catch {}
+    </script>
+  </head>
+  <body class="min-h-screen bg-paper text-ink">
+    <AdminPanel client:load />
+  </body>
+</html>
