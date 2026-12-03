@@ -148,10 +148,10 @@ export default function InsightoraHome({ articles }: Props) {
             <a
               href="/"
               aria-label="Insightora, portada"
-              className="flex items-center whitespace-nowrap"
+              className="flex shrink-0 items-center whitespace-nowrap"
             >
-              <img src="/logo-light.png" alt="Insightora" className="logo-light h-9 w-auto sm:h-10" />
-              <img src="/logo-dark.png" alt="Insightora" className="logo-dark h-9 w-auto sm:h-10" />
+              <img src="/logo-light.png" alt="Insightora" className="logo-light h-9 w-auto shrink-0 object-contain sm:h-10" />
+              <img src="/logo-dark.png" alt="Insightora" className="logo-dark h-9 w-auto shrink-0 object-contain sm:h-10" />
             </a>
 
             <nav aria-label="Secciones" className="hidden items-center gap-5 text-sm md:flex">
