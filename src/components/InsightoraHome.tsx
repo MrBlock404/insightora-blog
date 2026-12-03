@@ -179,15 +179,6 @@ export default function InsightoraHome({ articles }: Props) {
           <div className="flex items-center gap-2">
             <button
               type="button"
-              onClick={() => searchInputRef.current?.focus()}
-              aria-label="Buscar"
-              className="btn btn--secondary btn--compact ui-label px-2.5 text-xs"
-            >
-              <Search className="h-4 w-4" aria-hidden="true" />
-            </button>
-
-            <button
-              type="button"
               onClick={toggleTheme}
               aria-label={isDark ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro'}
               className="btn btn--secondary btn--compact ui-label px-2.5 text-xs"
@@ -303,7 +294,7 @@ export default function InsightoraHome({ articles }: Props) {
                       className="card-scrim pointer-events-none absolute inset-x-0 bottom-0 z-10 h-3/4"
                       aria-hidden="true"
                     />
-                    <h1 className="absolute inset-x-5 bottom-5 z-10 max-w-[26ch] text-2xl leading-[1.06] text-white sm:text-4xl">
+                    <h1 className="absolute inset-x-5 bottom-5 z-10 max-w-[26ch] text-2xl leading-[1.08] !text-white sm:text-4xl">
                       {leadArticle.title}
                     </h1>
                   </div>
@@ -356,7 +347,7 @@ export default function InsightoraHome({ articles }: Props) {
                           className="card-scrim pointer-events-none absolute inset-x-0 bottom-0 z-10 h-3/4"
                           aria-hidden="true"
                         />
-                        <h3 className="absolute inset-x-3 bottom-3 z-10 text-base leading-[1.12] text-white">
+                        <h3 className="absolute inset-x-3 bottom-3 z-10 text-base leading-[1.14] !text-white">
                           {art.title}
                         </h3>
                       </div>
@@ -433,11 +424,17 @@ export default function InsightoraHome({ articles }: Props) {
               <p className="mt-2 max-w-[38ch] text-sm leading-relaxed text-muted">
                 Publicación digital independiente en español.
               </p>
+              <p className="mt-3 ui-label text-xs text-muted">
+                Contacto:{' '}
+                <a href="mailto:contacto@insightora.blog" className="editorial-link text-ink">
+                  contacto@insightora.blog
+                </a>
+              </p>
             </div>
 
             <div className="md:col-span-3">
-              <p className="ui-label border-b border-rule-2 pb-1.5 text-sm font-semibold text-ink">Secciones</p>
-              <ul className="mt-2.5 flex flex-col gap-1.5 text-sm text-muted">
+              <p className="ui-label pb-1.5 text-sm font-semibold text-ink">Secciones</p>
+              <ul className="mt-2 flex flex-col gap-1.5 text-sm text-muted">
                 {CATEGORIES.map((cat) => (
                   <li key={cat}>
                     <a href={categoryHref(cat)} className="editorial-link hover:text-ink">
@@ -449,8 +446,8 @@ export default function InsightoraHome({ articles }: Props) {
             </div>
 
             <div className="md:col-span-4">
-              <p className="ui-label border-b border-rule-2 pb-1.5 text-sm font-semibold text-ink">Publicación y legal</p>
-              <ul className="mt-2.5 flex flex-col gap-1.5 text-sm text-muted">
+              <p className="ui-label pb-1.5 text-sm font-semibold text-ink">Publicación y legal</p>
+              <ul className="mt-2 flex flex-col gap-1.5 text-sm text-muted">
                 <li><a href="/articulos/" className="editorial-link hover:text-ink">Todos los artículos</a></li>
                 <li><a href="/acerca/" className="editorial-link hover:text-ink">Acerca</a></li>
                 <li><a href="/contacto/" className="editorial-link hover:text-ink">Contacto</a></li>
@@ -460,7 +457,7 @@ export default function InsightoraHome({ articles }: Props) {
             </div>
           </div>
 
-          <div className="mt-8 border-t border-rule pt-5 text-xs text-muted">
+          <div className="mt-8 text-xs text-muted">
             <p className="ui-label">
               © {new Date().getFullYear()} insightora.blog. Contenido informativo.
             </p>

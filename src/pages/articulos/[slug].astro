@@ -38,7 +38,7 @@ const others = allEntries.filter((item) => item.id !== entry.id);
 const sameCategory = others.filter((item) => item.data.category === entry.data.category);
 const diffCategory = others.filter((item) => item.data.category !== entry.data.category);
 const recommended = [...sameCategory, ...diffCategory].slice(0, 4);
-const bottomRecommended = recommended.slice(0, 3);
+const bottomRecommended = others.slice(0, 3);
 
 function formatDate(iso: string): string {
   const d = new Date(iso.length === 10 ? `${iso}T12:00:00` : iso);
@@ -152,8 +152,8 @@ const breadcrumbJsonLd = {
         <span class="truncate max-w-[40ch] text-ink">{entry.data.title}</span>
       </nav>
 
-      <!-- Editorial Article Header -->
-      <header class="border-b border-rule-2 pb-8">
+      <!-- Editorial Article Header (sin raya divisoria) -->
+      <header class="pb-6">
         <div class="flex flex-wrap items-center gap-3">
           <a
             href={`/?cat=${encodeURIComponent(entry.data.category)}#archivo`}
@@ -211,20 +211,11 @@ const breadcrumbJsonLd = {
             <Content />
           </div>
 
-          <!-- Editorial Transparency Box (no left border) -->
-          <aside aria-label="Nota editorial" class="mt-10 border-t border-b border-rule bg-paper-2 p-5 text-sm leading-relaxed text-ink-2">
-            <p class="ui-label text-xs font-semibold text-ink">Nota editorial</p>
-            <p class="mt-1.5">
-              Esta guía forma parte del archivo abierto de Insightora. Su contenido es informativo y no sustituye asesoría financiera, fiscal o técnica personalizada. Si detectas un dato desactualizado,{' '}
-              <a href="/contacto/" class="editorial-link text-ink">avísanos aquí</a>.
-            </p>
-          </aside>
-
-          <!-- Continuar leyendo (with left/right arrows cycling recommended articles) -->
+          <!-- Continuar leyendo (2 flechitas + solo título del recomendado) -->
           {(prevEntry || nextEntry || recommended.length > 0) && (
-            <section aria-labelledby="continuar-leyendo-titulo" class="opens mt-10">
+            <section aria-labelledby="continuar-leyendo-titulo" class="mt-10 border-t border-rule pt-6">
               <div class="flex items-center justify-between gap-4">
-                <h2 id="continuar-leyendo-titulo" class="text-2xl font-extrabold">
+                <h2 id="continuar-leyendo-titulo" class="text-xl font-bold">
                   Continuar leyendo
                 </h2>
                 <div class="flex items-center gap-2">
@@ -252,39 +243,27 @@ const breadcrumbJsonLd = {
               {recommended[0] && (
                 <a
                   href={`/articulos/${recommended[0].id}/`}
-                  class="group mt-5 grid grid-cols-1 gap-4 border border-rule bg-paper-2 p-4 transition-colors hover:border-ink sm:grid-cols-[160px_minmax(0,1fr)] sm:items-center"
+                  class="card-3d group mt-4 block border border-rule bg-paper-2 p-4"
                 >
-                  {recommended[0].data.image ? (
-                    <div class="photo-frame aspect-[16/10] w-full">
-                      <img
-                        src={recommended[0].data.image}
-                        alt={recommended[0].data.title}
-                        loading="lazy"
-                        decoding="async"
-                        class="h-full w-full object-cover"
-                      />
-                    </div>
-                  ) : (
-                    <div class="aspect-[16/10] w-full bg-paper-3" aria-hidden="true" />
-                  )}
-                  <div class="min-w-0">
-                    <span class="ui-label text-xs font-semibold text-accent">
-                      Recomendado: {recommended[0].data.category}
-                    </span>
-                    <h3 class="mt-1 text-xl leading-snug text-ink group-hover:text-accent">
-                      {recommended[0].data.title}
-                    </h3>
-                    <p class="mt-1.5 line-clamp-2 text-sm text-ink-2">
-                      {recommended[0].data.description}
-                    </p>
-                  </div>
+                  <h3 class="text-lg leading-snug text-ink group-hover:text-accent">
+                    {recommended[0].data.title}
+                  </h3>
                 </a>
               )}
             </section>
           )}
 
           <!-- AdSense Slot: Subtle Bottom -->
-          <AdSlot slotId="article-bottom-infeed" variant="in-article" className="mt-10" />
+          <AdSlot slotId="article-bottom-infeed" variant="in-article" className="mt-8" />
+
+          <!-- Editorial Transparency Box at the very bottom -->
+          <aside aria-label="Nota editorial" class="mt-8 bg-paper-2 p-5 text-sm leading-relaxed text-ink-2">
+            <p class="ui-label text-xs font-semibold text-ink">Nota editorial</p>
+            <p class="mt-1.5">
+              Esta guía forma parte del archivo abierto de Insightora. Su contenido es informativo y no sustituye asesoría financiera, fiscal o técnica personalizada. Si detectas un dato desactualizado,{' '}
+              <a href="/contacto/" class="editorial-link text-ink">avísanos aquí</a>.
+            </p>
+          </aside>
         </article>
 
         <!-- Sticky Lateral Column: TOC + Ad Space + Recommended Articles -->
@@ -338,9 +317,8 @@ const breadcrumbJsonLd = {
                         <h3 class="text-base leading-snug text-ink group-hover:text-accent">
                           {rec.data.title}
                         </h3>
-                        <div class="ui-label mt-1 flex flex-wrap items-center gap-2 text-xs text-muted">
-                          <span class="text-accent">{rec.data.category}</span>
-                          <span>{rec.data.readingTime}</span>
+                        <div class="ui-label mt-1 text-xs text-accent">
+                          {rec.data.category}
                         </div>
                       </div>
                     </a>
@@ -355,53 +333,43 @@ const breadcrumbJsonLd = {
         </aside>
       </div>
 
-      <!-- Bottom Recommended Section (Full Container Width) -->
+      <!-- Bottom Most Recent Section -->
       {bottomRecommended.length > 0 && (
-        <section aria-labelledby="bottom-rec-heading" class="opens mt-16 md:mt-24">
-          <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <h2 id="bottom-rec-heading" class="text-[clamp(1.75rem,2.5vw,2.75rem)]">
-                Sigue leyendo en Insightora
-              </h2>
-              <p class="standfirst mt-2">
-                Guías relacionadas seleccionadas para continuar explorando este tema.
-              </p>
-            </div>
-            <a href="/#archivo" class="btn btn--secondary btn--compact self-start sm:self-auto">
-              Ver archivo completo
-            </a>
-          </div>
+        <section aria-labelledby="bottom-rec-heading" class="mt-14">
+          <h2 id="bottom-rec-heading" class="text-[clamp(1.65rem,2.2vw,2.4rem)]">
+            Sigue leyendo en Insightora
+          </h2>
 
-          <ul class="mt-8 grid grid-cols-1 gap-8 md:grid-cols-3">
+          <ul class="mt-6 grid grid-cols-1 gap-3 md:grid-cols-3">
             {bottomRecommended.map((rec) => (
-              <li class="border-t border-rule pt-5">
-                <a href={`/articulos/${rec.id}/`} class="group flex h-full flex-col justify-between">
-                  <div>
-                    {rec.data.image && (
-                      <div class="photo-frame mb-4 aspect-[16/10] w-full">
-                        <img
-                          src={rec.data.image}
-                          alt=""
-                          loading="lazy"
-                          decoding="async"
-                          class="h-full w-full object-cover"
-                        />
-                      </div>
+              <li>
+                <a href={`/articulos/${rec.id}/`} class="card-3d group flex h-full flex-col border border-rule bg-paper-2">
+                  <div class="photo-frame relative aspect-[16/10] w-full overflow-hidden">
+                    {rec.data.image ? (
+                      <img
+                        src={rec.data.image}
+                        alt={rec.data.title}
+                        loading="lazy"
+                        decoding="async"
+                        class="h-full w-full object-cover"
+                      />
+                    ) : (
+                      <div class="h-full w-full bg-paper-3" aria-hidden="true" />
                     )}
-                    <h3 class="text-xl leading-snug text-ink group-hover:text-accent">
+                    <span class="tag tag--dark-blue absolute top-0 left-0 z-10 px-2.5 py-0.5">
+                      {rec.data.category}
+                    </span>
+                    <div
+                      class="card-scrim pointer-events-none absolute inset-x-0 bottom-0 z-10 h-3/4"
+                      aria-hidden="true"
+                    />
+                    <h3 class="absolute inset-x-3 bottom-3 z-10 text-base leading-[1.14] !text-white">
                       {rec.data.title}
                     </h3>
-                    <p class="mt-2 text-sm leading-relaxed text-muted">
-                      {rec.data.description}
-                    </p>
-                    <div class="ui-label mt-2.5 flex items-center justify-between text-xs text-muted">
-                      <span class="font-semibold text-accent">{rec.data.category}</span>
-                      <span>{rec.data.readingTime}</span>
-                    </div>
                   </div>
-                  <span class="ui-label mt-4 inline-block text-xs font-semibold text-ink underline decoration-rule-2 underline-offset-4 group-hover:decoration-accent">
-                    Leer guía
-                  </span>
+                  <p class="p-3 text-sm leading-relaxed text-ink-2">
+                    {rec.data.description}
+                  </p>
                 </a>
               </li>
             ))}
@@ -410,7 +378,7 @@ const breadcrumbJsonLd = {
       )}
     </main>
 
-    <SiteFooter credits={entry.data.image ? 'Wikimedia Commons (licencia abierta)' : ''} />
+    <SiteFooter />
     <CookieBanner client:load />
 
     <script is:inline>

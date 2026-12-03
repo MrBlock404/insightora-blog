@@ -24,9 +24,10 @@ body {
 h1, h2 {
   font-family: var(--font-display);
   font-weight: var(--display-weight);
-  font-variation-settings: "wdth" 75, "opsz" 96;
+  font-variation-settings: "wdth" 100, "opsz" 48;
   color: var(--color-ink);
   font-variant-numeric: lining-nums tabular-nums;
+  overflow-wrap: break-word;
 }
 
 h3 {
@@ -274,11 +275,9 @@ a.editorial-link:hover {
 }
 
 .prose-article h2 {
-  font-size: clamp(1.65rem, 1.5vw + 1.1rem, 2.35rem);
-  margin-top: var(--space-2xl);
+  font-size: clamp(1.5rem, 1.5vw + 1rem, 2.1rem);
+  margin-top: var(--space-xl);
   margin-bottom: var(--space-md);
-  padding-top: var(--space-lg);
-  border-top: var(--rule-hair) solid var(--color-rule);
   scroll-margin-top: var(--space-3xl);
 }
 
