@@ -150,8 +150,8 @@ export default function InsightoraHome({ articles }: Props) {
               aria-label="Insightora, portada"
               className="flex shrink-0 items-center whitespace-nowrap"
             >
-              <img src="/logo-light.png" alt="Insightora" className="logo-light h-9 w-auto shrink-0 object-contain sm:h-10" />
-              <img src="/logo-dark.png" alt="Insightora" className="logo-dark h-9 w-auto shrink-0 object-contain sm:h-10" />
+              <img src="/logo-light.png" alt="Insightora" className="logo-light brand-logo" />
+              <img src="/logo-dark.png" alt="Insightora" className="logo-dark brand-logo" />
             </a>
 
             <nav aria-label="Secciones" className="hidden items-center gap-5 text-sm md:flex">
@@ -425,8 +425,8 @@ export default function InsightoraHome({ articles }: Props) {
           <div className="grid grid-cols-1 gap-8 md:grid-cols-12">
             <div className="md:col-span-5">
               <a href="/" aria-label="Insightora" className="inline-block">
-                <img src="/logo-light.png" alt="Insightora" className="logo-light h-9 w-auto" />
-                <img src="/logo-dark.png" alt="Insightora" className="logo-dark h-9 w-auto" />
+                <img src="/logo-light.png" alt="Insightora" className="logo-light brand-logo" />
+                <img src="/logo-dark.png" alt="Insightora" className="logo-dark brand-logo" />
               </a>
               <p className="mt-2 max-w-[38ch] text-sm leading-relaxed text-muted">
                 Publicación digital independiente en español.
