@@ -24,7 +24,7 @@ echo.
 echo [3/4] Subiendo a GitHub...
 git add .
 git commit -m "deploy: actualizacion %DT:~0,8%_%DT:~8,6%"
-git push origin main
+git -c http.sslBackend=openssl push origin main
 if errorlevel 1 (
     echo ERROR al hacer push. Revisa tu conexion.
     pause
