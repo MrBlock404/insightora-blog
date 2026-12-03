@@ -202,6 +202,11 @@ select:disabled {
   box-shadow: 0 10px 22px oklch(15% 0.02 260 / 0.12), 0 3px 6px oklch(15% 0.02 260 / 0.06);
 }
 
+.card-3d:active {
+  transform: scale(0.985) translateY(0);
+  box-shadow: 0 2px 4px oklch(15% 0.02 260 / 0.08);
+}
+
 .card-scrim {
   background: linear-gradient(to top, rgba(6, 12, 24, 0.88) 0%, rgba(6, 12, 24, 0.38) 55%, transparent 100%);
   transition: opacity var(--dur-short) var(--ease-out);
@@ -425,8 +430,17 @@ a.editorial-link:hover {
   text-underline-offset: 0.2em;
 }
 
+.prose-legal a.btn--primary {
+  color: var(--color-accent-ink);
+  text-decoration: none;
+}
+
 .prose-legal a:hover {
   color: var(--color-accent);
+}
+
+.prose-legal a.btn--primary:hover {
+  color: var(--color-accent-ink);
 }
 
 .prose-legal .lead {
