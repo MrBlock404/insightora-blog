@@ -1,119 +1,129 @@
 ---
-title: "Cómo instalar y usar n8n gratis en local para automatizar tareas diarias"
-description: "Aprende a instalar n8n gratis en tu computadora con Docker o Node.js, crea tu primer flujo automático y evita los errores más comunes."
+title: "Cómo instalar y usar n8n gratis en local (Docker, zona horaria, respaldos y flujo real)"
+description: "Guía técnica verificable para instalar n8n en tu equipo con Docker o Node.js, configurar zona horaria y respaldos con clave de cifrado, y decidir cuándo conviene local vs. VPS."
 category: "IA y Productividad"
 publishedAt: "2026-12-03"
-readingTime: "9 min"
+readingTime: "11 min"
 image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Desk-laptop-working-technology_%2824299511976%29.jpg/1280px-Desk-laptop-working-technology_%2824299511976%29.jpg"
 ---
 
-Pagar veinte o treinta dólares al mes por conectar dos aplicaciones que ya usas todos los días se vuelve pesado muy rápido. Si alguna vez probaste Zapier o Make, sabes cómo funciona el límite: empiezas con un par de tareas sencillas y, en cuanto tu flujo corre varias veces al día, el plan gratuito se queda corto.
+Pagar veinte o treinta dólares al mes por conectar dos aplicaciones que ya usas todos los días se vuelve pesado muy rápido. Sin embargo, instalar **n8n gratis en local** tampoco es magia ni es "ilimitado en todo": depende de tu hardware, de cómo configures la zona horaria, de las APIs externas que conectes y de los respaldos de tu clave de cifrado.
 
-Ahí es donde entra **n8n gratis en local**. Al instalarlo directamente en tu computadora (o en un servidor propio), desaparece el límite artificial de ejecuciones mensuales. Puedes encadenar correos, hojas de cálculo, bots de Telegram o modelos de inteligencia artificial sin pagar una suscripción por cada tarea ejecutada.
+Esta guía cubre la instalación real con Docker y Node.js, las configuraciones que la mayoría de tutoriales omite (`TZ`, telemetría y respaldo cifrado) y una matriz clara para saber cuándo te conviene correrlo en tu computadora y cuándo es mejor un VPS.
 
-## Qué es n8n y por qué su versión local es gratuita
+## Qué es n8n y qué significa realmente "gratis e ilimitado"
 
-n8n es una plataforma de automatización de flujos de trabajo (*workflow automation*) bajo licencia *fair-code* (Sustainable Use License). Su modelo es directo:
+n8n es una plataforma de automatización (*workflow automation*) bajo licencia *fair-code* (**Sustainable Use License**):
 
-- **n8n Cloud:** ellos alojan el servidor, se encargan de las actualizaciones y te cobran según el volumen de ejecuciones mensuales.
-- **n8n Self-Hosted (local o en VPS):** descargas el software oficial y lo ejecutas en tu propio equipo. No hay límite de flujos activos ni de ejecuciones; el único límite es la memoria RAM y el procesador de tu máquina.
+* **Qué sí es ilimitado:** En la versión *Community Edition* autoalojada (local o en VPS) no existe el límite mensual de ejecuciones ni de flujos activos de los planes Cloud.
+* **Qué sí tiene límites:** Tu memoria RAM, procesador, concurrencia, disponibilidad (si apagas la PC, los flujos se detienen) y los límites propios de las APIs que conectes (Gmail, OpenAI, Telegram, etc.).
+* **Restricción de licencia:** Puedes usar n8n gratis para automatizaciones internas o personales, pero no puedes revenderlo como una plataforma SaaS donde terceros creen sus propios flujos sin una licencia comercial de n8n.
 
-Esto no significa que sea una versión recortada. Tienes acceso al editor visual de nodos, webhooks, programación por horarios (*Cron*), código JavaScript/Python integrado y nodos nativos para conectar APIs o modelos de lenguaje.
+## Comparativa honesta: n8n local vs. n8n Cloud vs. Zapier
 
-## Comparativa rápida: n8n local vs. n8n Cloud vs. Zapier
+*Nota: Precios y límites consultados en páginas oficiales de n8n y Zapier; una ejecución completa de n8n (que puede incluir 10 nodos) no equivale necesariamente a 1 tarea de Zapier.*
 
-| Característica | n8n en local (PC / Docker) | n8n Cloud | Zapier (Plan gratuito) |
+| Característica | n8n en local (PC / Docker) | n8n Cloud (Starter) | Zapier (Plan Free) |
 | :--- | :--- | :--- | :--- |
-| **Costo mensual** | \$0 | Desde ~20 EUR/mes | \$0 (con límites estrictos) |
-| **Límite de ejecuciones** | Ilimitadas (según tu hardware) | Según plan contratado | 100 tareas/mes |
-| **Privacidad de datos** | Total (todo corre en tu equipo) | En servidores de n8n | En servidores de Zapier |
+| **Costo mensual** | \$0 (solo tu equipo/luz) | Desde 20 EUR/mes (facturación anual) | \$0 |
+| **Capacidad incluida** | Sin límite de plataforma; limitado por tu hardware | 2,500 ejecuciones/mes | 100 tareas/mes |
+| **Control de datos** | Mayor control local (sujeto a telemetría e integraciones externas) | Servidores administrados por n8n | Servidores de Zapier |
 | **Disponibilidad 24/7** | Solo mientras tu PC esté encendida | Siempre activo | Siempre activo |
-| **Curva inicial** | Media (requiere terminal básica) | Baja | Muy baja |
+
+> **Aclaración importante sobre privacidad:** Ejecutar n8n en local **no** significa privacidad absoluta por defecto. n8n recopila telemetría anónima básica si no la desactivas (`N8N_DIAGNOSTICS_ENABLED=false`) y, cada vez que conectas Gmail, Telegram u OpenAI, los datos necesarios viajan a esos proveedores.
 
 ![Laptop en escritorio de trabajo preparada para configurar flujos automáticos](https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Laptop_on_desk_book_stacks_%28Unsplash%29.jpg/1280px-Laptop_on_desk_book_stacks_%28Unsplash%29.jpg)
 
-## Requisitos previos antes de empezar
+## ¿Cuándo conviene instalar n8n en local y cuándo no?
 
-No necesitas una computadora de gama alta. Con 4 GB de RAM libres y conexión a internet para descargar las dependencias es suficiente. Tienes dos caminos oficiales para instalarlo en tu equipo:
+| Escenario | Recomendación | Por qué |
+| :--- | :--- | :--- |
+| **Aprender automatización y probar nodos** | **Local** | Cero costo y control total de pruebas |
+| **Automatizaciones personales ocasionales** | **Local** | Corren cuando enciendes tu computadora |
+| **Modelos de IA locales (ej. Ollama)** | **Local** | Aprovechas tu propia GPU/RAM sin pagar tokens |
+| **Flujos que requieren disponibilidad 24/7 (webhooks, bots)** | **VPS** | Un servidor económico (~5 USD/mes) no se apaga ni suspende |
+| **Automatizaciones críticas de negocio** | **VPS o n8n Cloud** | Requieren respaldos automáticos, SSL y monitoreo |
 
-1. **Con Docker Desktop (recomendado):** aísla n8n del resto de tu sistema, evita conflictos de versiones de Node.js y hace que actualizar o respaldar tus flujos sea cuestión de un par de comandos.
-2. **Con Node.js (npm):** más rápido si ya tienes Node.js instalado y solo quieres probar la interfaz en cinco minutos.
+## Requisitos orientativos
 
-## Método 1: Instalar n8n gratis con Docker (Paso a paso)
+Para pruebas ligeras y unos pocos flujos simultáneos, **4 GB de RAM libres** suelen ser suficientes como punto de partida. Si vas a procesar archivos grandes, múltiples ejecuciones paralelas o nodos de IA, necesitarás más memoria.
 
-Este es el método que recomienda la documentación oficial de n8n para evitar problemas con dependencias del sistema operativo (Windows, macOS o Linux).
+## Método 1: Instalar n8n con Docker (con zona horaria y reinicio automático)
 
-1. **Instala Docker Desktop** desde su sitio oficial y ábrelo hasta que indique que el motor está en ejecución.
-2. **Abre tu terminal** (PowerShell en Windows, Terminal en macOS o Linux) y crea un volumen persistente para que tus flujos y credenciales no se borren al cerrar el contenedor:
+La documentación oficial recomienda Docker porque aísla dependencias y facilita respaldos y actualizaciones.
+
+1. Instala y abre **Docker Desktop** hasta que el motor esté activo.
+2. Crea un volumen persistente para no perder flujos ni credenciales al actualizar:
    ```bash
    docker volume create n8n_data
    ```
-3. **Descarga y arranca n8n** ejecutando el comando oficial:
+3. Arranca el contenedor incluyendo tu zona horaria (`TZ` y `GENERIC_TIMEZONE`, por ejemplo `America/Mexico_City`) y reinicio automático:
    ```bash
-   docker run -d --name n8n -p 5678:5678 -v n8n_data:/home/node/.n8n docker.n8n.io/n8nio/n8n
+   docker run -d --name n8n \
+     --restart unless-stopped \
+     -p 127.0.0.1:5678:5678 \
+     -e GENERIC_TIMEZONE="America/Mexico_City" \
+     -e TZ="America/Mexico_City" \
+     -e N8N_DIAGNOSTICS_ENABLED=false \
+     -v n8n_data:/home/node/.n8n \
+     docker.n8n.io/n8nio/n8n
    ```
-4. **Entra al editor visual** abriendo tu navegador en `http://localhost:5678`. La primera vez te pedirá crear una cuenta local (nombre, correo y contraseña); esos datos se guardan únicamente en tu equipo.
-
-**Consejo práctico:** si reinicias tu computadora, el contenedor no siempre arranca solo. Puedes iniciarlo de nuevo con `docker start n8n` o añadir la bandera `--restart unless-stopped` cuando lo crees.
+   *(Fíjate en `127.0.0.1:5678:5678`: así solo es accesible desde tu computadora y evitas exponer la instancia en tu red local).*
+4. Abre `http://localhost:5678` en tu navegador y crea tu cuenta local.
 
 ![Contenedor Docker ejecutándose en entorno local para automatización](https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Starting_the_Docker_container..png/1280px-Starting_the_Docker_container..png)
 
 ## Método 2: Instalar n8n con Node.js (sin Docker)
 
-Si prefieres no instalar Docker y ya trabajas con Node.js (versión LTS recomendada):
+Si ya tienes Node.js LTS instalado:
 
-1. Verifica tu versión en la terminal con `node -v`.
-2. Instala n8n de forma global:
-   ```bash
-   npm install n8n -g
-   ```
-3. Inicia el servidor local:
-   ```bash
-   n8n start
-   ```
-4. Abre `http://localhost:5678` en tu navegador.
+```bash
+node -v
+npm install n8n -g
+n8n start
+```
 
-La desventaja de este método es que, si actualizas Node.js más adelante, a veces hay que recompilar paquetes nativos. Para uso continuo, Docker sigue siendo más limpio.
+Luego entra a `http://localhost:5678`. Para uso continuo a largo plazo, Docker sigue siendo más estable frente a actualizaciones del sistema.
 
-## Tu primer flujo útil en 10 minutos: resumen diario por Telegram
+## Primer flujo reproducible: resumen diario por Telegram
 
-Para comprobar que todo funciona sin complicarte con OAuth de Google desde el primer día, un excelente primer proyecto es un **recordatorio o resumen diario automático**:
+Para validar que tu instalación y tu zona horaria funcionan de verdad:
 
-1. **Nodo Trigger (`Schedule Trigger`):** configúralo para que se dispare todos los días a las 8:00 AM.
-2. **Nodo de datos (`HTTP Request`):** consulta una API pública gratuita (por ejemplo, el tipo de cambio del día o el clima de tu ciudad en formato JSON).
-3. **Nodo de formato (`Edit Fields` / `Set`):** toma solo los dos o tres campos que te interesan para no recibir un bloque gigante de texto.
-4. **Nodo de salida (`Telegram`):** crea un bot en segundos con `@BotFather` en Telegram, pega el token en las credenciales de n8n y envía el mensaje formateado a tu chat personal.
+1. **Schedule Trigger:** Configúralo a las `08:00`. Como ya definiste `GENERIC_TIMEZONE` en Docker, se ejecutará en tu hora local.
+2. **HTTP Request:** Haz un `GET` a una API pública sin clave (por ejemplo `https://api.open-meteo.com/v1/forecast?latitude=19.43&longitude=-99.13&current_weather=true`). Devuelve un JSON con `current_weather.temperature`.
+3. **Edit Fields (Set):** Crea un campo `resumen` con la expresión:
+   `Temperatura actual: {{ $json.current_weather.temperature }} °C`
+4. **Telegram (Send a Text Message):**
+   - Crea tu bot con `@BotFather` para obtener el **Bot Token**.
+   - Escríbele un "Hola" a tu bot y consulta `https://api.telegram.org/bot<TU_TOKEN>/getUpdates` en el navegador para copiar tu `chat.id` numérico.
+   - Conecta ambos en el nodo de Telegram.
+5. **Paso crítico que muchos olvidan:** Haz clic en **Execute workflow** para probarlo manualmente y luego **activa el interruptor *Active* (arriba a la derecha)**. Si no activas el flujo, el `Schedule Trigger` nunca correrá solo.
 
-Cuando hagas clic en **Execute workflow**, verás cómo cada nodo pasa los datos al siguiente y recibes el mensaje en tu teléfono en menos de dos segundos.
+## Mantenimiento y copias de seguridad reales (no solo JSON)
 
-## Errores comunes al usar n8n en local (y cómo evitarlos)
+Exportar tus flujos en JSON **no** respalda tus credenciales (tokens, llaves de API, OAuth), porque n8n las cifra usando una clave guardada en el volumen (`~/.n8n/config`).
 
-- **Olvidar que tu PC debe estar encendida:** si apagas tu laptop por la noche, los flujos programados para la madrugada no correrán hasta que la enciendas. Si necesitas disponibilidad 24/7, el siguiente paso natural es mover ese mismo `docker-compose.yml` a un VPS económico.
-- **No respaldar el volumen `n8n_data`:** todas tus credenciales y flujos viven ahí. Exporta tus flujos importantes como archivos `.json` de vez en cuando (menú superior derecho > *Download*).
-- **Exponer `localhost:5678` sin HTTPS para Webhooks externos:** servicios como Stripe, GitHub o WhatsApp necesitan una URL pública con `https://` para enviarte notificaciones. En local puedes usar túneles temporales para pruebas, pero en producción conviene usar un dominio con certificado SSL mediante Caddy o Nginx.
-
-![Rack de servidores para quienes deciden migrar su instancia local a la nube](https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Servers_in_a_Rack.jpg/1280px-Servers_in_a_Rack.jpg)
-
-## Preguntas frecuentes (FAQ)
-
-### ¿n8n en local es realmente gratis para siempre?
-Sí. La edición *Community* autoalojada no tiene límite de tiempo ni de ejecuciones. Solo pagarías si decides contratar su servicio en la nube (n8n Cloud) o si alquilas un servidor externo (VPS) para tenerlo encendido las 24 horas.
-
-### ¿Puedo conectar modelos de IA como Gemini u OpenAI en n8n local?
-Sí. n8n incluye nodos nativos de IA y soporte para LangChain. Solo necesitas tu propia clave de API (o incluso conectar un modelo local como Ollama corriendo en tu misma computadora para gastar cero en APIs).
-
-### ¿Qué pasa si ya tengo flujos en Zapier?
-No hay una importación automática de un clic, pero la lógica es idéntica: un disparador (*Trigger*) seguido de acciones (*Nodes*). Replicar un flujo de Zapier en n8n suele tomar entre 10 y 20 minutos.
+* **Comprobar si está corriendo y ver logs:**
+  ```bash
+  docker ps
+  docker logs -f n8n
+  ```
+* **Actualizar n8n sin perder datos:**
+  ```bash
+  docker pull docker.n8n.io/n8nio/n8n
+  docker stop n8n && docker rm n8n
+  # Vuelve a ejecutar el comando docker run original usando el mismo volumen n8n_data
+  ```
+* **Respaldo completo recuperable:** Respalda el volumen `n8n_data` completo (incluyendo la base de datos SQLite y tu `N8N_ENCRYPTION_KEY`), no únicamente los archivos `.json` de los workflows.
 
 ## Fuentes e Imágenes
 
-### Fuentes de información
-- Documentación oficial de n8n sobre alojamiento propio: [docs.n8n.io/hosting/](https://docs.n8n.io/hosting/)
-- Guía oficial de instalación de n8n con Docker: [docs.n8n.io/hosting/installation/docker/](https://docs.n8n.io/hosting/installation/docker/)
-- Guía oficial de instalación de n8n con npm / Node.js: [docs.n8n.io/hosting/installation/npm/](https://docs.n8n.io/hosting/installation/npm/)
+### Fuentes oficiales consultadas
+* Documentación oficial de n8n — Self-hosting con Docker, variables `GENERIC_TIMEZONE` / `TZ` y respaldos: [docs.n8n.io](https://docs.n8n.io/hosting/installation/docker/)
+* Licencia de n8n (Sustainable Use License): [docs.n8n.io/sustainable-use-license](https://docs.n8n.io/sustainable-use-license/)
+* Precios oficiales de n8n Cloud y Zapier Free: [n8n.io/pricing](https://n8n.io/pricing/) · [zapier.com/pricing](https://zapier.com/pricing)
 
 ### Créditos de imágenes (Wikimedia Commons)
-- **Portada (`Desk-laptop-working-technology`):** Autor: usuario en Flickr (dominio público) · [Ver archivo en Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Desk-laptop-working-technology_(24299511976).jpg) · Licencia: **CC0 (Dominio Público)**.
-- **Laptop en escritorio (`Laptop on desk book stacks`):** Autor: Freddie Marriage (Unsplash) · [Ver archivo en Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Laptop_on_desk_book_stacks_(Unsplash).jpg) · Licencia: **CC0 (Dominio Público)**.
-- **Contenedor Docker (`Starting the Docker container`):** Autor: Alex (Wikimedia Commons) · [Ver archivo en Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Starting_the_Docker_container..png) · Licencia: **CC BY-SA 4.0**.
-- **Servidores en rack (`Servers in a Rack`):** Autor: Abig (Wikimedia Commons) · [Ver archivo en Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Servers_in_a_Rack.jpg) · Licencia: **CC BY-SA 3.0**.
+* **Portada (`Desk-laptop-working-technology`):** Autor: StockSnap (Wikimedia Commons) · [Ver archivo](https://commons.wikimedia.org/wiki/File:Desk-laptop-working-technology_(24299511976).jpg) · Licencia: **CC0 1.0**.
+* **Laptop en escritorio (`Laptop on desk book stacks`):** Autor: StockSnap / Unsplash (Wikimedia Commons) · [Ver archivo](https://commons.wikimedia.org/wiki/File:Laptop_on_desk_book_stacks_(Unsplash).jpg) · Licencia: **CC0 1.0**.
+* **Contenedor Docker (`Starting the Docker container`):** Autor: Wikimedia Commons Contributor · [Ver archivo](https://commons.wikimedia.org/wiki/File:Starting_the_Docker_container..png) · Licencia: **CC BY-SA 4.0**.
