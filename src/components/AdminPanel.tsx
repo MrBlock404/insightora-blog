@@ -599,8 +599,33 @@ export default function AdminPanel() {
         <section className="mt-6 max-w-xl border border-rule bg-paper-2 p-6">
           <h2 className="font-display text-xl font-bold">Colores globales (Modo claro)</h2>
           <p className="mt-1 text-sm text-ink-2">
-            Ajusta los colores base de <code>src/styles/tokens.css</code> y guárdalos directo en el repositorio.
+            Elige una paleta preestablecida o ajusta los colores manualmente y guárdalos en <code>src/styles/tokens.css</code>.
           </p>
+          <div className="mt-4 grid grid-cols-2 gap-2.5">
+            {[
+              { name: '1. Turquesa Suave', p1: '#C5E4EA', p2: '#B2DAE2', p3: '#9FD0DA' },
+              { name: '2. Azul Pizarra', p1: '#C6D9EC', p2: '#B3CBE4', p3: '#9FBCD9' },
+              { name: '3. Turquesa Crema', p1: '#CCE3E1', p2: '#B9D7D4', p3: '#A4CAC6' },
+              { name: '4. Azul Cielo', p1: '#BDD8F2', p2: '#A8CAEC', p3: '#92BBE4' },
+            ].map((preset) => (
+              <button
+                key={preset.name}
+                type="button"
+                onClick={() => {
+                  setPaperColor(preset.p1);
+                  setPaper2Color(preset.p2);
+                  setPaper3Color(preset.p3);
+                }}
+                className="flex items-center gap-2.5 border border-rule bg-paper px-3 py-2 text-left text-xs font-semibold text-ink hover:border-accent"
+              >
+                <span
+                  className="inline-block h-5 w-5 shrink-0 border border-rule"
+                  style={{ backgroundColor: preset.p1 }}
+                />
+                <span>{preset.name}</span>
+              </button>
+            ))}
+          </div>
           <form onSubmit={saveThemeColors} className="mt-5 flex flex-col gap-4">
             <label className="flex items-center justify-between gap-4 text-sm">
               <span className="font-semibold">Fondo principal (--color-paper)</span>
