@@ -1,17 +1,89 @@
 ---
 import { getCollection, render } from 'astro:content';
 import '../../styles/global.css';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import ShareButtons from '../../components/ShareButtons.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import CookieBanner from '../../components/CookieBanner';
 
 export async function getStaticPaths() {
   const entries = await getCollection('articulos');
-  return entries.map((entry) => ({
+  const sorted = [...entries].sort((a, b) =>
+    b.data.publishedAt.localeCompare(a.data.publishedAt)
+  );
+
+  return sorted.map((entry, idx) => ({
     params: { slug: entry.id },
-    props: { entry }
+    props: {
+      entry,
+      allEntries: sorted,
+      prevEntry: sorted[idx + 1] ?? null,
+      nextEntry: sorted[idx - 1] ?? null,
+    },
   }));
 }
 
-const { entry } = Astro.props;
-const { Content } = await render(entry);
+const { entry, allEntries, prevEntry, nextEntry } = Astro.props;
+const { Content, headings } = await render(entry);
+
+const SITE = 'https://insightora.blog';
+const articleUrl = `${SITE}/articulos/${entry.id}/`;
+const ogImage = entry.data.image ?? `${SITE}/og-default.png`;
+
+const tocHeadings = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
+
+// Rank recommended articles: same category first, then newest
+const others = allEntries.filter((item) => item.id !== entry.id);
+const sameCategory = others.filter((item) => item.data.category === entry.data.category);
+const diffCategory = others.filter((item) => item.data.category !== entry.data.category);
+const recommended = [...sameCategory, ...diffCategory].slice(0, 4);
+const bottomRecommended = recommended.slice(0, 3);
+
+function formatDate(iso: string): string {
+  const d = new Date(iso.length === 10 ? `${iso}T12:00:00` : iso);
+  return Number.isNaN(d.getTime())
+    ? iso
+    : d.toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric' });
+}
+
+const formattedDate = formatDate(entry.data.publishedAt);
+
+const articleJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: entry.data.title,
+  description: entry.data.description,
+  image: [ogImage],
+  datePublished: entry.data.publishedAt,
+  dateModified: entry.data.publishedAt,
+  author: {
+    '@type': 'Organization',
+    name: 'Redacción Insightora',
+    url: `${SITE}/acerca/`,
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: 'Insightora',
+    url: SITE,
+  },
+  mainEntityOfPage: articleUrl,
+};
+
+const breadcrumbJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${SITE}/` },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: entry.data.category,
+      item: `${SITE}/?cat=${encodeURIComponent(entry.data.category)}#archivo`,
+    },
+    { '@type': 'ListItem', position: 3, name: entry.data.title, item: articleUrl },
+  ],
+};
 ---
 
 <!DOCTYPE html>
@@ -19,57 +91,351 @@ const { Content } = await render(entry);
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{entry.data.title} — Insightora</title>
+    <title>{entry.data.title} | Insightora</title>
     <meta name="description" content={entry.data.description} />
+    <link rel="canonical" href={articleUrl} />
+    <meta property="og:title" content={entry.data.title} />
+    <meta property="og:description" content={entry.data.description} />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content={articleUrl} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content="es_MX" />
+    <meta property="og:site_name" content="Insightora" />
+    <meta property="article:published_time" content={entry.data.publishedAt} />
+    <meta property="article:section" content={entry.data.category} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={entry.data.title} />
+    <meta name="twitter:description" content={entry.data.description} />
+    <meta name="twitter:image" content={ogImage} />
+    <link rel="alternate" type="application/rss+xml" title="Insightora RSS" href="/rss.xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Libre+Bodoni:wght@400;500;600;700&family=Public+Sans:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..600;1,8..60,400&display=swap"
       rel="stylesheet"
     />
+    <script is:inline>
+      (function () {
+        try {
+          var m = localStorage.getItem('insightora-theme');
+          if (m === 'dark' || m === 'light') document.documentElement.dataset.mode = m;
+        } catch (e) {}
+      })();
+    </script>
+    <script type="application/ld+json" set:html={JSON.stringify(articleJsonLd)} />
+    <script type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd)} />
   </head>
-  <body>
-    <header class="border-b border-[var(--line)] bg-[var(--surface)]">
-      <div class="mx-auto flex max-w-[820px] items-center justify-between px-5 py-4">
-        <a href="/" class="font-display inline-flex items-baseline gap-1.5 text-2xl font-semibold text-[var(--ink)]">
-          Insightora
-          <span class="inline-block h-2 w-2 rounded-full bg-[var(--accent)]" aria-hidden="true"></span>
-        </a>
-        <a href="/" class="text-sm font-medium text-[var(--mut)] hover:text-[var(--ink)]">
-          Volver al inicio
-        </a>
-      </div>
-    </header>
 
-    <main class="mx-auto max-w-[820px] px-5 pt-10 pb-20">
-      <article>
-        <span class="inline-block rounded-full bg-[var(--accent-soft)] px-3 py-1 text-xs font-semibold text-[var(--accent)]">
+  <body class="min-h-screen bg-paper text-ink">
+    <!-- Reading Progress Indicator (GPU scaleX only) -->
+    <div
+      id="reading-progress"
+      aria-hidden="true"
+      class="fixed top-0 left-0 z-[var(--z-tooltip)] h-[3px] w-full origin-left bg-accent"
+      style="transform: scaleX(0);"
+    ></div>
+
+    <SiteHeader />
+
+    <main class="container pt-8 pb-20 md:pt-12">
+      <!-- Breadcrumbs -->
+      <nav aria-label="Ruta de navegación" class="mb-6 flex flex-wrap items-center gap-2 ui-label text-xs text-muted">
+        <a href="/" class="editorial-link hover:text-ink">Inicio</a>
+        <span aria-hidden="true">/</span>
+        <a
+          href={`/?cat=${encodeURIComponent(entry.data.category)}#archivo`}
+          class="editorial-link hover:text-ink"
+        >
           {entry.data.category}
-        </span>
-        <h1 class="font-display mt-4 text-3xl leading-tight font-normal tracking-tight text-[var(--ink)] sm:text-5xl">
+        </a>
+        <span aria-hidden="true">/</span>
+        <span class="truncate max-w-[40ch] text-ink">{entry.data.title}</span>
+      </nav>
+
+      <!-- Editorial Article Header -->
+      <header class="border-b border-rule-2 pb-8">
+        <div class="flex flex-wrap items-center gap-3">
+          <a
+            href={`/?cat=${encodeURIComponent(entry.data.category)}#archivo`}
+            class="tag no-underline"
+          >
+            {entry.data.category}
+          </a>
+          <span class="ui-label text-xs text-muted">
+            <time datetime={entry.data.publishedAt}>{formattedDate}</time>
+          </span>
+          <span class="ui-label text-xs text-muted">
+            {entry.data.readingTime} de lectura
+          </span>
+        </div>
+
+        <h1 class="mt-5 max-w-[24ch] text-[clamp(2.25rem,4.5vw,4.25rem)] leading-[0.98]">
           {entry.data.title}
         </h1>
-        <p class="mt-4 text-base text-[var(--mut)] sm:text-lg">{entry.data.description}</p>
-        <div class="mt-5 flex gap-3 border-b border-[var(--line)] pb-6 text-xs text-[var(--mut)]">
-          <span>{entry.data.readingTime} de lectura</span>
-          <span aria-hidden="true">·</span>
-          <span>{entry.data.publishedAt}</span>
-        </div>
 
-        {entry.data.image && (
-          <figure class="mt-8 overflow-hidden rounded-lg border border-[var(--line)] bg-[var(--surface)]">
-            <img
-              src={entry.data.image}
-              alt={entry.data.title}
-              class="aspect-[16/9] w-full object-cover"
-            />
-          </figure>
-        )}
+        <p class="standfirst mt-5 max-w-[60ch]">
+          {entry.data.description}
+        </p>
 
-        <div class="prose-editorial mt-8 space-y-5 text-base leading-relaxed text-[var(--ink)] [&_h2]:font-display [&_h2]:mt-8 [&_h2]:text-2xl [&_li]:ml-5 [&_li]:list-disc [&_strong]:font-semibold [&_ul]:space-y-2">
-          <Content />
+        <div class="mt-6 flex flex-col gap-4 border-t border-rule pt-5 sm:flex-row sm:items-center sm:justify-between">
+          <div class="ui-label text-xs text-muted">
+            Por <span class="font-semibold text-ink">Redacción Insightora</span>
+          </div>
+          <ShareButtons url={articleUrl} title={entry.data.title} description={entry.data.description} compact />
         </div>
-      </article>
+      </header>
+
+      <!-- Main 2-Column Reading Grid + Sticky Lateral Column -->
+      <div class="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_320px] xl:gap-14">
+        <!-- Main Prose Column -->
+        <article id="article-content" class="min-w-0">
+          {entry.data.image && (
+            <figure class="mb-8">
+              <div class="photo-frame aspect-[16/9] w-full">
+                <img
+                  src={entry.data.image}
+                  alt={entry.data.title}
+                  fetchpriority="high"
+                  decoding="async"
+                  class="h-full w-full object-cover"
+                />
+              </div>
+              <figcaption class="mt-2 ui-label text-xs text-muted">
+                Imagen de referencia editorial: {entry.data.category}
+              </figcaption>
+            </figure>
+          )}
+
+          <!-- AdSense Slot: In-Article Top -->
+          <AdSlot slotId="article-top-infeed" variant="in-article" className="mb-8" />
+
+          <div class="prose-article">
+            <Content />
+          </div>
+
+          <!-- AdSense Slot: In-Article Bottom -->
+          <AdSlot slotId="article-bottom-infeed" variant="in-article" className="my-10" />
+
+          <!-- Full Social Share Module -->
+          <section aria-labelledby="compartir-titulo" class="opens mt-10 bg-paper-2 p-6">
+            <h2 id="compartir-titulo" class="text-xl font-extrabold">
+              Comparte esta guía
+            </h2>
+            <p class="mt-1 mb-4 text-sm text-muted">
+              Si te resultó útil, compártela directamente en tu red o copia el enlace.
+            </p>
+            <ShareButtons url={articleUrl} title={entry.data.title} description={entry.data.description} />
+          </section>
+
+          <!-- Editorial Transparency Box -->
+          <aside aria-label="Nota editorial" class="mt-8 border-l-[4px] border-ink bg-paper-2 p-5 text-sm leading-relaxed text-ink-2">
+            <p class="ui-label text-xs font-semibold text-ink">Nota editorial</p>
+            <p class="mt-1.5">
+              Esta guía forma parte del archivo abierto de Insightora. Su contenido es informativo y no sustituye asesoría financiera, fiscal o técnica personalizada. Si detectas un dato desactualizado,{' '}
+              <a href="/contacto/" class="editorial-link text-ink">avísanos aquí</a>.
+            </p>
+          </aside>
+
+          <!-- Prev / Next Navigation -->
+          {(prevEntry || nextEntry) && (
+            <nav aria-label="Otros artículos" class="mt-10 grid grid-cols-1 gap-4 border-t border-b border-rule py-6 sm:grid-cols-2">
+              <div>
+                {prevEntry && (
+                  <a href={`/articulos/${prevEntry.id}/`} class="group block">
+                    <span class="ui-label text-xs text-muted">Artículo anterior</span>
+                    <p class="mt-1 font-display text-lg font-extrabold leading-snug text-ink group-hover:text-accent" style='font-variation-settings: "wdth" 75, "opsz" 96;'>
+                      {prevEntry.data.title}
+                    </p>
+                  </a>
+                )}
+              </div>
+              <div class="sm:text-right">
+                {nextEntry && (
+                  <a href={`/articulos/${nextEntry.id}/`} class="group block">
+                    <span class="ui-label text-xs text-muted">Artículo siguiente</span>
+                    <p class="mt-1 font-display text-lg font-extrabold leading-snug text-ink group-hover:text-accent" style='font-variation-settings: "wdth" 75, "opsz" 96;'>
+                      {nextEntry.data.title}
+                    </p>
+                  </a>
+                )}
+              </div>
+            </nav>
+          )}
+        </article>
+
+        <!-- Sticky Lateral Column: TOC + Ad Space + Recommended Articles -->
+        <aside aria-label="Columna lateral del artículo" class="flex flex-col gap-8 lg:sticky lg:top-24 lg:self-start">
+          {tocHeadings.length > 0 && (
+            <section aria-labelledby="toc-heading" class="opens-thin bg-paper-2 p-5">
+              <h2 id="toc-heading" class="text-lg font-extrabold">En esta guía</h2>
+              <ol class="mt-3 flex flex-col gap-2 text-sm">
+                {tocHeadings.map((h) => (
+                  <li class={h.depth === 3 ? 'pl-4' : ''}>
+                    <a
+                      href={`#${h.slug}`}
+                      data-toc-link={h.slug}
+                      class="block border-l-2 border-transparent py-0.5 pl-2.5 text-ink-2 transition-colors hover:border-accent hover:text-ink"
+                    >
+                      {h.text}
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </section>
+          )}
+
+          <!-- AdSense Slot: Lateral 300x250 -->
+          <AdSlot slotId="article-sidebar-top" variant="sidebar" />
+
+          <!-- Recommended Articles in Sidebar -->
+          {recommended.length > 0 && (
+            <section aria-labelledby="sidebar-rec-heading" class="opens">
+              <h2 id="sidebar-rec-heading" class="text-xl font-extrabold">
+                Artículos recomendados
+              </h2>
+              <ul class="mt-4 flex flex-col divide-y divide-rule">
+                {recommended.map((rec) => (
+                  <li class="py-3.5 first:pt-1 last:pb-0">
+                    <a href={`/articulos/${rec.id}/`} class="group grid grid-cols-[68px_minmax(0,1fr)] gap-3 items-start">
+                      {rec.data.image ? (
+                        <div class="photo-frame aspect-[4/3] w-full shrink-0">
+                          <img
+                            src={rec.data.image}
+                            alt=""
+                            loading="lazy"
+                            decoding="async"
+                            class="h-full w-full object-cover"
+                          />
+                        </div>
+                      ) : (
+                        <div class="aspect-[4/3] w-full bg-paper-2 border border-rule" aria-hidden="true"></div>
+                      )}
+                      <div class="min-w-0">
+                        <h3 class="text-base leading-snug text-ink group-hover:text-accent">
+                          {rec.data.title}
+                        </h3>
+                        <div class="ui-label mt-1 flex flex-wrap items-center gap-2 text-xs text-muted">
+                          <span class="text-accent">{rec.data.category}</span>
+                          <span>{rec.data.readingTime}</span>
+                        </div>
+                      </div>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          <!-- AdSense Slot: Lateral Tall / Sticky 300x600 -->
+          <AdSlot slotId="article-sidebar-bottom" variant="sidebar-tall" className="hidden lg:flex" />
+        </aside>
+      </div>
+
+      <!-- Bottom Recommended Section (Full Container Width) -->
+      {bottomRecommended.length > 0 && (
+        <section aria-labelledby="bottom-rec-heading" class="opens mt-16 md:mt-24">
+          <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <h2 id="bottom-rec-heading" class="text-[clamp(1.75rem,2.5vw,2.75rem)]">
+                Sigue leyendo en Insightora
+              </h2>
+              <p class="standfirst mt-2">
+                Guías relacionadas seleccionadas para continuar explorando este tema.
+              </p>
+            </div>
+            <a href="/#archivo" class="btn btn--secondary btn--compact self-start sm:self-auto">
+              Ver archivo completo
+            </a>
+          </div>
+
+          <ul class="mt-8 grid grid-cols-1 gap-8 md:grid-cols-3">
+            {bottomRecommended.map((rec) => (
+              <li class="border-t border-rule pt-5">
+                <a href={`/articulos/${rec.id}/`} class="group flex h-full flex-col justify-between">
+                  <div>
+                    {rec.data.image && (
+                      <div class="photo-frame mb-4 aspect-[16/10] w-full">
+                        <img
+                          src={rec.data.image}
+                          alt=""
+                          loading="lazy"
+                          decoding="async"
+                          class="h-full w-full object-cover"
+                        />
+                      </div>
+                    )}
+                    <h3 class="text-xl leading-snug text-ink group-hover:text-accent">
+                      {rec.data.title}
+                    </h3>
+                    <p class="mt-2 text-sm leading-relaxed text-muted">
+                      {rec.data.description}
+                    </p>
+                    <div class="ui-label mt-2.5 flex items-center justify-between text-xs text-muted">
+                      <span class="font-semibold text-accent">{rec.data.category}</span>
+                      <span>{rec.data.readingTime}</span>
+                    </div>
+                  </div>
+                  <span class="ui-label mt-4 inline-block text-xs font-semibold text-ink underline decoration-rule-2 underline-offset-4 group-hover:decoration-accent">
+                    Leer guía
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </main>
+
+    <SiteFooter credits={entry.data.image ? 'Wikimedia Commons (licencia abierta)' : ''} />
+    <CookieBanner client:load />
+
+    <script is:inline>
+      (function () {
+        var bar = document.getElementById('reading-progress');
+        var article = document.getElementById('article-content');
+        var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        if (bar && article && !reduced) {
+          var ticking = false;
+          var update = function () {
+            ticking = false;
+            var rect = article.getBoundingClientRect();
+            var total = rect.height - window.innerHeight * 0.5;
+            var passed = -rect.top + window.innerHeight * 0.15;
+            var pct = total > 0 ? Math.max(0, Math.min(1, passed / total)) : 0;
+            bar.style.transform = 'scaleX(' + pct.toFixed(4) + ')';
+          };
+          window.addEventListener('scroll', function () {
+            if (!ticking) {
+              ticking = true;
+              requestAnimationFrame(update);
+            }
+          }, { passive: true });
+          update();
+        }
+
+        // TOC Active heading spy
+        var tocLinks = Array.from(document.querySelectorAll('[data-toc-link]'));
+        if (tocLinks.length > 0 && 'IntersectionObserver' in window) {
+          var targets = tocLinks
+            .map(function (el) { return document.getElementById(el.dataset.tocLink); })
+            .filter(Boolean);
+
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (!entry.isIntersecting) return;
+              tocLinks.forEach(function (link) {
+                var active = link.dataset.tocLink === entry.target.id;
+                link.style.borderLeftColor = active ? 'var(--color-accent)' : 'transparent';
+                link.style.color = active ? 'var(--color-ink)' : 'var(--color-ink-2)';
+                link.style.fontWeight = active ? '600' : '400';
+              });
+            });
+          }, { rootMargin: '-20% 0px -65% 0px' });
+
+          targets.forEach(function (t) { io.observe(t); });
+        }
+      })();
+    </script>
   </body>
 </html>

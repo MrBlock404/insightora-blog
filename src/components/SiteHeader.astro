@@ -1,0 +1,137 @@
+---
+const CATEGORIES = ['Finanzas', 'IA y Productividad', 'Hogar', 'Herramientas'] as const;
+interface Props {
+  activePath?: string;
+}
+const { activePath = '' } = Astro.props;
+---
+
+<header class="sticky top-0 z-[var(--z-sticky-nav)] border-b border-rule bg-paper/95 backdrop-blur-sm">
+  <div class="container flex min-h-[64px] items-center justify-between gap-4 py-2">
+    <div class="flex items-center gap-6">
+      <a
+        href="/"
+        aria-label="Insightora, ir a la portada"
+        class="font-display text-2xl font-extrabold tracking-tight text-ink whitespace-nowrap"
+        style='font-variation-settings: "wdth" 75, "opsz" 96;'
+      >
+        Insightora
+      </a>
+
+      <nav aria-label="Secciones editoriales" class="hidden items-center gap-5 text-sm text-muted lg:flex">
+        {CATEGORIES.map((cat) => (
+          <a
+            href={`/?cat=${encodeURIComponent(cat)}#archivo`}
+            class="editorial-link whitespace-nowrap py-1 text-ink-2 hover:text-ink"
+          >
+            {cat}
+          </a>
+        ))}
+        <a
+          href="/acerca/"
+          class:list={[
+            'editorial-link whitespace-nowrap py-1 hover:text-ink',
+            activePath === '/acerca/' ? 'font-semibold text-ink underline decoration-accent' : 'text-muted',
+          ]}
+        >
+          Acerca
+        </a>
+        <a
+          href="/contacto/"
+          class:list={[
+            'editorial-link whitespace-nowrap py-1 hover:text-ink',
+            activePath === '/contacto/' ? 'font-semibold text-ink underline decoration-accent' : 'text-muted',
+          ]}
+        >
+          Contacto
+        </a>
+      </nav>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <a
+        href="/#buscador"
+        aria-label="Buscar en el archivo"
+        class="btn btn--secondary btn--compact ui-label text-xs"
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true">
+          <circle cx="11" cy="11" r="8" />
+          <path d="M21 21l-4.35-4.35" />
+        </svg>
+        <span class="hidden sm:inline">Buscar</span>
+      </a>
+
+      <button
+        type="button"
+        data-theme-toggle
+        aria-label="Cambiar entre tema claro y oscuro"
+        class="btn btn--secondary btn--compact ui-label px-2.5 text-xs"
+      >
+        <svg data-icon-sun width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+        </svg>
+      </button>
+
+      <button
+        type="button"
+        data-mobile-menu-open
+        aria-expanded="false"
+        aria-controls="mobile-editorial-nav"
+        aria-label="Abrir menú de navegación"
+        class="btn btn--secondary btn--compact ui-label px-3 text-xs lg:hidden"
+      >
+        Menú
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-editorial-nav" hidden class="border-t border-rule bg-paper-2 lg:hidden">
+    <div class="container flex flex-col gap-3 py-5">
+      <nav aria-label="Navegación móvil" class="flex flex-col gap-2 text-sm">
+        {CATEGORIES.map((cat) => (
+          <a
+            href={`/?cat=${encodeURIComponent(cat)}#archivo`}
+            class="border-b border-rule py-2 text-ink"
+          >
+            {cat}
+          </a>
+        ))}
+        <a href="/acerca/" class="border-b border-rule py-2 text-ink">Acerca</a>
+        <a href="/contacto/" class="border-b border-rule py-2 text-ink">Contacto</a>
+        <a href="/politica-de-privacidad/" class="border-b border-rule py-2 text-muted">Política de privacidad</a>
+        <a href="/terminos-de-uso/" class="py-2 text-muted">Términos de uso</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<script is:inline>
+  (function () {
+    document.querySelectorAll('[data-theme-toggle]').forEach(function (btn) {
+      if (btn.dataset.bound === '1') return;
+      btn.dataset.bound = '1';
+      btn.addEventListener('click', function () {
+        var root = document.documentElement;
+        var isDark =
+          root.dataset.mode === 'dark' ||
+          (!root.dataset.mode && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        var next = isDark ? 'light' : 'dark';
+        root.dataset.mode = next;
+        try { localStorage.setItem('insightora-theme', next); } catch (e) {}
+      });
+    });
+
+    var openBtn = document.querySelector('[data-mobile-menu-open]');
+    var drawer = document.getElementById('mobile-editorial-nav');
+    if (openBtn && drawer && openBtn.dataset.bound !== '1') {
+      openBtn.dataset.bound = '1';
+      openBtn.addEventListener('click', function () {
+        var isHidden = drawer.hidden;
+        drawer.hidden = !isHidden;
+        openBtn.setAttribute('aria-expanded', String(isHidden));
+        openBtn.textContent = isHidden ? 'Cerrar' : 'Menú';
+      });
+    }
+  })();
+</script>

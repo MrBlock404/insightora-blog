@@ -1,0 +1,27 @@
+---
+interface Props {
+  slotId: string;
+  variant?: 'leaderboard' | 'in-article' | 'sidebar' | 'sidebar-tall';
+  className?: string;
+}
+
+const { slotId, variant = 'in-article', className = '' } = Astro.props;
+
+const minHeights: Record<NonNullable<Props['variant']>, string> = {
+  leaderboard: 'min-h-[100px] sm:min-h-[96px]',
+  'in-article': 'min-h-[128px]',
+  sidebar: 'min-h-[260px]',
+  'sidebar-tall': 'min-h-[420px]',
+};
+---
+
+<aside
+  aria-label="Espacio publicitario"
+  data-ad-slot={slotId}
+  class={`ad-slot ${minHeights[variant]} ${className}`}
+>
+  <span class="ad-slot__label">Publicidad</span>
+  <p class="mt-1 max-w-[34ch] font-body text-xs text-muted">
+    Espacio reservado para anuncio editorial
+  </p>
+</aside>

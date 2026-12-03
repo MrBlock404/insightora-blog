@@ -1,5 +1,7 @@
 ---
 import '../styles/global.css';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
 import CookieBanner from '../components/CookieBanner';
 
 interface Props {
@@ -12,7 +14,6 @@ const { title, description, path = '/' } = Astro.props;
 const SITE = 'https://insightora.blog';
 const url = new URL(path, SITE).href;
 const image = `${SITE}/og-default.png`;
-const year = new Date().getFullYear();
 ---
 <!DOCTYPE html>
 <html lang="es">
@@ -33,43 +34,30 @@ const year = new Date().getFullYear();
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={image} />
+    <link rel="alternate" type="application/rss+xml" title="Insightora RSS" href="/rss.xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Libre+Bodoni:wght@400;500;600;700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..600;1,8..60,400&display=swap"
+      rel="stylesheet"
+    />
+    <script is:inline>
+      (function () {
+        try {
+          var m = localStorage.getItem('insightora-theme');
+          if (m === 'dark' || m === 'light') document.documentElement.dataset.mode = m;
+        } catch (e) {}
+      })();
+    </script>
   </head>
-  <body class="min-h-screen bg-bg text-ink">
-    <header class="sticky top-0 z-30 border-b border-line bg-bg/90 backdrop-blur">
-      <div class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
-        <a href="/" class="font-display text-2xl font-semibold tracking-tight">Insightora</a>
-        <nav aria-label="Principal" class="flex items-center gap-5 text-sm text-mut">
-          <a href="/acerca/" class="hover:text-ink">Acerca</a>
-          <a href="/contacto/" class="hover:text-ink">Contacto</a>
-        </nav>
-      </div>
-    </header>
+  <body class="min-h-screen bg-paper text-ink">
+    <SiteHeader activePath={path} />
 
-    <main>
+    <main class="container py-12 md:py-16">
       <slot />
     </main>
 
-    <footer class="border-t border-line bg-surface">
-      <div class="mx-auto flex max-w-6xl flex-col gap-6 px-5 py-10 md:flex-row md:items-start md:justify-between">
-        <div class="max-w-sm">
-          <p class="font-display text-xl font-semibold">Insightora</p>
-          <p class="mt-2 text-sm leading-relaxed text-mut">
-            Publicación digital independiente. El contenido es informativo y no sustituye la asesoría profesional.
-          </p>
-        </div>
-        <nav aria-label="Legal" class="flex flex-wrap gap-x-6 gap-y-2 text-sm text-mut">
-          <a href="/acerca/" class="hover:text-ink">Acerca</a>
-          <a href="/contacto/" class="hover:text-ink">Contacto</a>
-          <a href="/politica-de-privacidad/" class="hover:text-ink">Política de privacidad</a>
-          <a href="/terminos-de-uso/" class="hover:text-ink">Términos de uso</a>
-        </nav>
-      </div>
-      <p class="border-t border-line px-5 py-4 text-center text-xs text-mut">© {year} Insightora. Todos los derechos reservados.</p>
-    </footer>
-
+    <SiteFooter />
     <CookieBanner client:load />
   </body>
 </html>
