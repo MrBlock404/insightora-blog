@@ -300,6 +300,7 @@ a.editorial-link:hover {
   font-size: clamp(1.0625rem, 0.25vw + 1rem, 1.1875rem);
   line-height: 1.72;
   color: var(--color-ink-2);
+  width: 100%;
   max-width: 82ch;
 }
 
@@ -333,6 +334,12 @@ a.editorial-link:hover {
 .prose-article ol,
 .prose-article blockquote {
   margin-bottom: var(--space-lg);
+}
+
+.prose-article p,
+.prose-article li {
+  text-align: justify;
+  text-justify: inter-word;
 }
 
 .prose-article ul {
