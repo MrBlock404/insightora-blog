@@ -227,32 +227,6 @@ export default function InsightoraHome({ articles }: Props) {
                 </button>
               )}
             </div>
-
-            <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Filtrar">
-              <button
-                type="button"
-                aria-pressed={filter === 'Todas'}
-                onClick={() => setFilter('Todas')}
-                className={`btn btn--compact ${
-                  filter === 'Todas' ? 'btn--primary' : 'btn--secondary bg-paper'
-                }`}
-              >
-                Todas
-              </button>
-              {CATEGORIES.map((cat) => (
-                <button
-                  key={cat}
-                  type="button"
-                  aria-pressed={filter === cat}
-                  onClick={() => setFilter(cat)}
-                  className={`btn btn--compact ${
-                    filter === cat ? 'btn--primary' : 'btn--secondary bg-paper'
-                  }`}
-                >
-                  {cat}
-                </button>
-              ))}
-            </div>
           </div>
 
           {query.trim() !== '' && (
