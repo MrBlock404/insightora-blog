@@ -1,0 +1,86 @@
+---
+title: "Cómo usar Bitwarden gratis para guardar y generar contraseñas seguras"
+description: "Guía práctica para configurar Bitwarden gratis, importar tus claves del navegador y activar la verificación en dos pasos sin pagar suscripción."
+category: "Herramientas"
+publishedAt: "2026-12-04"
+readingTime: "7 min"
+image: "https://upload.wikimedia.org/wikipedia/commons/f/f2/Bitwarden_Desktop_2024.12.1_screenshot.webp"
+---
+
+Guardar todas tus contraseñas en el navegador o repetir la misma clave en diez servicios distintos es uno de los riesgos más comunes al navegar. Si alguien accede a una sola cuenta filtrada, puede probar esa misma combinación en tu correo, tu banco o tus redes sociales en cuestión de segundos.
+
+**Bitwarden gratis** resuelve este problema sin obligarte a pagar una suscripción mensual. Es un gestor de contraseñas de código abierto que cifra tu bóveda en tu propio dispositivo antes de sincronizarla en la nube, y su plan gratuito incluye dispositivos ilimitados.
+
+## Qué incluye el plan gratuito de Bitwarden frente a otros gestores
+
+| Característica | Bitwarden (Gratis) | Gestor del navegador (Chrome/Edge) | LastPass (Gratis) |
+| :--- | :--- | :--- | :--- |
+| **Dispositivos sincronizados** | Ilimitados (PC, móvil, tablet) | Solo dentro del mismo navegador | Solo un tipo (PC o móvil) |
+| **Código abierto y auditado** | Sí (auditorías públicas anuales) | No | No |
+| **Cifrado de conocimiento cero** | Sí (AES-256 + PBKDF2 / Argon2) | Depende de la cuenta del sistema | Sí |
+| **Generador de contraseñas** | Incluido (claves y frases) | Básico | Incluido |
+| **Compartir contraseñas** | Hasta con 1 persona (Organización) | No | Limitado |
+
+![Logotipo horizontal de Bitwarden, gestor de contraseñas de código abierto](https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Bitwarden_Logo_Horizontal_Blue.svg/1280px-Bitwarden_Logo_Horizontal_Blue.svg.png)
+
+## Paso 1: Crear tu cuenta y elegir una contraseña maestra sólida
+
+1. Entra a **vault.bitwarden.com** y selecciona **Crear cuenta**.
+2. Usa un correo electrónico activo al que tengas acceso permanente.
+3. Crea una **contraseña maestra** que no uses en ningún otro sitio. Lo más recomendable es una frase de cuatro o cinco palabras aleatorias separadas por guiones (por ejemplo, `cafe-montana-reloj-azul-74`), fácil de recordar para ti pero prácticamente imposible de adivinar por fuerza bruta.
+
+**Importante:** Bitwarden utiliza cifrado de conocimiento cero. Si olvidas tu contraseña maestra, ni el equipo de soporte puede recuperarla; anótala en un papel físico y guárdala en un lugar seguro de tu casa.
+
+## Paso 2: Importar tus contraseñas desde Chrome, Edge o Firefox
+
+No tienes que escribir tus claves una por una. Puedes migrar todo en menos de dos minutos:
+
+1. En tu navegador actual, ve a **Configuración > Contraseñas > Exportar contraseñas** y descarga el archivo `.csv`.
+2. Abre tu bóveda web en **vault.bitwarden.com**, entra a **Herramientas > Importar datos**.
+3. Selecciona el formato exacto de tu navegador (por ejemplo, *Chrome (csv)* o *Firefox (csv)*), sube el archivo y haz clic en **Importar datos**.
+4. **Borra el archivo `.csv` de tu computadora** inmediatamente después de importar, ya que ese archivo guarda tus contraseñas en texto plano sin cifrar.
+
+## Paso 3: Instalar la extensión y desactivar el guardado del navegador
+
+1. Instala la extensión oficial de Bitwarden en tu navegador (Chrome, Firefox, Edge o Safari) y la app en tu teléfono (Android o iOS).
+2. En la configuración de tu navegador, desactiva la opción **"Ofrecer guardar contraseñas"** para que no haya conflictos ni ventanas duplicadas al iniciar sesión.
+3. Activa el **autocompletado** en Bitwarden: cuando entres a un sitio guardado, puedes rellenar usuario y contraseña con el atajo `Ctrl + Shift + L` (en Windows/Linux) o `Cmd + Shift + L` (en Mac).
+
+![Ilustración de computadora portátil bloqueada representando seguridad digital](https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Locked_Laptop_Screen_Cartoon.svg/1280px-Locked_Laptop_Screen_Cartoon.svg.png)
+
+## Paso 4: Activar la verificación en dos pasos (2FA)
+
+Tu bóveda concentra todas tus claves, así que proteger el acceso con un segundo factor es obligatorio:
+
+1. En la bóveda web, entra a **Configuración de cuenta > Seguridad > Verificación en dos pasos**.
+2. Elige **Aplicación de autenticación** (compatible con Google Authenticator, Ente Auth o Aegis).
+3. Escanea el código QR desde tu teléfono, introduce el código de 6 dígitos y guarda el **código de recuperación** en un lugar físico seguro.
+
+## Errores comunes al empezar con Bitwarden
+
+- **Guardar la contraseña maestra dentro de un archivo de texto en el escritorio:** si alguien accede a tu equipo, tendrá acceso directo a toda tu bóveda.
+- **No hacer respaldo periódico:** desde **Herramientas > Exportar bóveda**, puedes descargar una copia cifrada (`.json` protegido con contraseña) cada par de meses.
+- **Usar la misma contraseña en cuentas antiguas:** aprovecha el generador integrado para ir cambiando poco a poco las claves de tus cuentas más sensibles (correo principal, bancos y redes).
+
+## Preguntas frecuentes (FAQ)
+
+### ¿Bitwarden gratis tiene límite de contraseñas guardadas?
+No. Puedes almacenar una cantidad ilimitada de contraseñas, notas seguras, tarjetas e identidades en el plan gratuito.
+
+### ¿Qué pasa si Bitwarden cierra o falla su servidor?
+La aplicación guarda una copia cifrada en caché en tus dispositivos, por lo que puedes seguir consultando tus contraseñas sin conexión. Además, puedes exportar tu bóveda en cualquier momento.
+
+### ¿Vale la pena pasar al plan Premium?
+El plan gratuito cubre el 95% de las necesidades personales. El plan de pago (10 USD al año) solo añade almacenamiento de archivos adjuntos cifrados (1 GB), autenticador TOTP integrado y reportes avanzados de contraseñas débiles.
+
+## Fuentes e Imágenes
+
+### Fuentes de información
+- Documentación oficial de inicio rápido de Bitwarden: [bitwarden.com/help/getting-started-webvault/](https://bitwarden.com/help/getting-started-webvault/)
+- Guía oficial para importar datos a Bitwarden: [bitwarden.com/help/import-data/](https://bitwarden.com/help/import-data/)
+- Guía oficial de verificación en dos pasos (2FA): [bitwarden.com/help/setup-two-step-login/](https://bitwarden.com/help/setup-two-step-login/)
+
+### Créditos de imágenes (Wikimedia Commons)
+- **Portada (`Bitwarden Desktop 2024.12.1 screenshot`):** Autor: Bitwarden Inc. · [Ver archivo en Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bitwarden_Desktop_2024.12.1_screenshot.webp) · Licencia: **GPLv3**.
+- **Logotipo Bitwarden (`Bitwarden Logo Horizontal Blue`):** Autor: Bitwarden Inc. · [Ver archivo en Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bitwarden_Logo_Horizontal_Blue.svg) · Licencia: **GPLv3**.
+- **Seguridad en laptop (`Locked Laptop Screen Cartoon`):** Autor: usuario en Wikimedia Commons · [Ver archivo en Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Locked_Laptop_Screen_Cartoon.svg) · Licencia: **CC BY-SA 4.0**.
