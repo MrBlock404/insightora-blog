@@ -1,9 +1,6 @@
 name: Autoindex IndexNow
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'src/content/articulos/**'
+  workflow_dispatch:
 jobs:
   indexnow:
     runs-on: ubuntu-latest
