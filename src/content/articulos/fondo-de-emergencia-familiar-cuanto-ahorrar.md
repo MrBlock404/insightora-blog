@@ -1,6 +1,6 @@
 ---
 title: "Cuántos meses debe cubrir un fondo de emergencia familiar"
-description: "Calcula tu fondo de emergencia familiar paso a paso con un ejemplo numérico real, decide entre deudas caras o ahorro inicial, elige cuenta líquida y aprende a reponerlo."
+description: "Calcula tu fondo de emergencia familiar paso a paso con un ejemplo real, prioriza deudas o ahorro inicial y elige una cuenta líquida."
 category: "Finanzas"
 publishedAt: "2026-12-04"
 readingTime: "5 min"
@@ -11,7 +11,7 @@ Una reparación urgente del automóvil, una urgencia médica fuera de presupuest
 
 *Aviso informativo:* este contenido es estrictamente educativo sobre planificación doméstica; no constituye asesoría financiera personalizada ni recomendación de inversión. Puedes consultar más guías en [Finanzas](/categoria/finanzas/), revisar [cómo detectar gastos hormiga](/articulos/detectar-reducir-gastos-hormiga-presupuesto/) o ver el tutorial práctico para [crear un fondo de emergencia en Cetesdirecto](/articulos/como-crear-fondo-emergencia-cetesdirecto/).
 
-## Cuántos meses recomiendan las guías de educación financiera
+## Cuántos meses debe cubrir un fondo de emergencia familiar según tu hogar
 
 | Situación del hogar | Rango habitual | Por qué cambia el colchón |
 | :--- | :--- | :--- |

@@ -1,6 +1,6 @@
 ---
 title: "Cómo evitar condensación en ventanas de aluminio por la mañana"
-description: "Soluciones prácticas para eliminar gotas de humedad en ventanas de aluminio: rango ideal con higrómetro, burletes EPDM, cajones de persiana y limpieza segura."
+description: "Elimina gotas de humedad en ventanas de aluminio: rango ideal con higrómetro, burletes EPDM, cajones de persiana y limpieza segura."
 category: "Hogar"
 publishedAt: "2026-12-04"
 readingTime: "5 min"

@@ -1,6 +1,6 @@
 ---
 title: "Cómo leer la nueva etiqueta energética de electrodomésticos"
-description: "Entiende la escala actual de la A a la G, calcula el gasto real en kWh, conoce qué categorías conservan el A+++ y distingue la etiqueta UE EPREL de la NOM."
+description: "Entiende la escala de la A a la G, calcula el gasto en kWh, conoce qué equipos conservan el A+++ y distingue la etiqueta UE de la NOM."
 category: "Hogar"
 publishedAt: "2026-12-04"
 readingTime: "5 min"
