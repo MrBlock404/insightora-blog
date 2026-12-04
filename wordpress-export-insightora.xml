@@ -1,0 +1,1762 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<rss version="2.0"
+  xmlns:excerpt="http://wordpress.org/export/1.2/excerpt/"
+  xmlns:content="http://purl.org/rss/1.0/modules/content/"
+  xmlns:dc="http://purl.org/dc/elements/1.1/"
+  xmlns:wp="http://wordpress.org/export/1.2/">
+<channel>
+  <title>Insightora</title>
+  <link>https://insightora.blog</link>
+  <description>Publicación digital independiente en español</description>
+  <language>es-MX</language>
+  <wp:wxr_version>1.2</wp:wxr_version>
+  <item>
+    <title>Cómo crear una base de conocimiento en Claude Projects</title>
+    <link>https://insightora.blog/articulos/base-conocimiento-claude-projects/</link>
+    <pubDate>2026-12-04 12:00:00 +0000</pubDate>
+    <dc:creator><![CDATA[insightora]]></dc:creator>
+    <guid isPermaLink="false">https://insightora.blog/?p=1</guid>
+    <description>Aprende a configurar Claude Projects en planes de pago, aprovechar los 200K tokens y el modo RAG, y copiar plantillas de instrucciones listas.</description>
+    <content:encoded><![CDATA[Copiar el mismo manual de estilo, las reglas de formato y tres documentos de contexto cada vez que abres un chat nuevo desperdicia tiempo y consume mensajes. Aprender <strong>cómo crear una base de conocimiento en Claude Projects</strong> te permite reunir archivos e instrucciones fijas en un espacio de trabajo para que cada chat nuevo arranque con las mismas reglas desde el primer mensaje.
+
+Para trabajar con bases de conocimiento completas y modo RAG necesitas un <strong>plan de pago</strong> (Claude Pro, Max, Team o Enterprise). Si quieres comparar flujos de organización documental, visita [IA y Productividad](/categoria/ia-y-productividad/) o consulta [cómo generar resumen de audio en español en NotebookLM](/articulos/resumen-audio-espanol-notebooklm/).
+
+<h2>Cómo funcionan los ~200K tokens y el modo RAG en Projects</h2>
+
+Cada proyecto combina instrucciones permanentes, archivos de referencia (*Project knowledge*) e hilos de chat independientes que consultan esa base.
+
+| Característica | Chat normal | Project en contexto directo | Project con modo RAG activo |
+| :--- | :--- | :--- | :--- |
+| <strong>Disponibilidad</strong> | Plan gratis y de pago | Planes de pago (Pro, Max, Team, Enterprise) | Planes de pago (activación automática) |
+| <strong>Capacidad de lectura</strong> | Archivos por turno | Ventana estándar (~200K tokens) | Hasta 10x más capacidad mediante búsqueda |
+| <strong>Cómo procesa archivos</strong> | Solo dentro del hilo | Carga el material completo en memoria | Recupera fragmentos relevantes por pregunta |
+| <strong>Reglas compartidas</strong> | Debes repetirlas | Se aplican en todos los chats del proyecto | Se aplican junto con búsqueda semántica |
+
+Mientras tus documentos caben en la ventana estándar de <strong>~200K tokens</strong> (alrededor de 150,000 palabras o unas 400 a 500 páginas limpias), Claude lee casi todo el contenido en cada turno. Cuando el volumen se acerca o supera ese tope, activa de forma automática el <strong>modo RAG</strong> (*Retrieval-Augmented Generation*). En ese modo usa una herramienta interna de búsqueda para extraer únicamente los fragmentos relevantes para tu consulta actual, multiplicando hasta por diez la capacidad del proyecto sin bloquear el chat.
+
+<h2>Paso 1: Crea el proyecto y ordena los nombres de archivo</h2>
+
+1. Inicia sesión en [claude.ai](https://claude.ai/) con tu plan de pago, abre el menú izquierdo y entra a <strong>Projects</strong>.
+2. Pulsa <strong>+ New Project</strong>, asigna un nombre claro (por ejemplo, `Editorial Blog Tecnología`) y una descripción breve. Claude no lee el título ni la descripción como parte del prompt, así que coloca todas las reglas operativas en las instrucciones.
+3. Nombra tus documentos de forma descriptiva (`guia-estilo-2026.md` o `tarifas-q4.csv`) en lugar de `final_v2.pdf`. Cuando se activa el modo RAG, los nombres claros ayudan al buscador interno a localizar el archivo correcto.
+
+<h2>Paso 2: Configura instrucciones copiables en Set project instructions</h2>
+
+Haz clic en <strong>Set project instructions</strong> y mantén el texto enfocado en rol, reglas y formato; los datos extensos van mejor en archivos adjuntos. Puedes copiar y adaptar cualquiera de estas plantillas:
+
+<h3>Plantilla 1: Redacción editorial y guías paso a paso</h3>
+
+```text
+Rol: Actúas como editor técnico senior para nuestro blog en español neutro.
+
+Reglas de estilo:
+- Responde directo desde el primer párrafo, sin saludos ni cierres motivacionales.
+- Usa tablas comparativas cuando expliques más de tres opciones o límites técnicos.
+- Verifica cifras, rutas de menú y límites en los archivos de Project knowledge antes de escribir.
+- Si un dato no figura en los documentos adjuntos ni estás seguro, indícalo de forma explícita.
+
+Formato:
+- Encabezados H2 y H3 claros, párrafos breves y pasos numerados reproducibles.
+```
+
+<h3>Plantilla 2: Soporte técnico basado en manuales</h3>
+
+```text
+Rol: Especialista de soporte técnico nivel 2. Respondes solo con base en Project knowledge.
+
+Instrucciones:
+1. Consulta primero los archivos de arquitectura y errores frecuentes del proyecto.
+2. Cita el nombre exacto del archivo fuente al final de cada procedimiento.
+3. Si el error no aparece en los manuales, entrega tres comprobaciones diagnósticas y aclara que falta documentación oficial.
+4. Conserva intactos los comandos de terminal y bloques YAML.
+```
+
+<h2>Paso 3: Sube tus documentos y revisa el porcentaje de contexto</h2>
+
+1. En el panel derecho bajo <strong>Project knowledge</strong>, pulsa <strong>+</strong> para subir PDF, Markdown (`.md`), CSV, código fuente o texto plano (hasta 30 MB por archivo).
+2. Revisa la barra de capacidad del contexto. Al acercarse al límite de ~200K tokens verás el indicador de que el proyecto pasa al modo de recuperación extendida (RAG).
+3. Abre un chat nuevo dentro del proyecto y pídele que confirme las reglas activas o resuma una sección concreta de alguno de tus archivos.
+
+<h2>Errores comunes y casos límite</h2>
+
+<h3>Errores comunes al configurar Claude Projects</h3>
+- <strong>Subir tablas capturadas como imagen en PDF:</strong> si el PDF no tiene texto seleccionable, las columnas se mezclan. Convierte las tablas a CSV o Markdown antes de subirlas.
+- <strong>Mantener versiones duplicadas:</strong> subir `politicas-2025.pdf` y `politicas-2026.pdf` a la vez provoca respuestas mezcladas; borra los archivos obsoletos.
+- <strong>Pegar manuales enteros en Project instructions:</strong> unas instrucciones gigantes gastan contexto en cada mensaje; guarda la documentación extensa como archivo `.md` en *Project knowledge*.
+
+<h3>Casos límite a considerar</h3>
+- <strong>Comparaciones globales bajo modo RAG:</strong> en modo directo (~200K tokens) Claude ve todo el texto junto; en modo RAG lee fragmentos recuperados por búsqueda. Para auditar dos documentos completos línea por línea, mantén el proyecto debajo del umbral RAG o nombra ambos archivos explícitamente en tu prompt.
+- <strong>Chats abiertos tras actualizar archivos:</strong> los chats nuevos leen la versión recién subida al instante, mientras que los hilos antiguos conservan su historial previo. Abre un chat nuevo después de reemplazar documentos importantes.
+- <strong>Proyectos compartidos en Team y Enterprise:</strong> los miembros comparten los archivos e instrucciones del espacio, pero cada usuario gasta su propia cuota de mensajes.
+
+<h2>Preguntas frecuentes (FAQ)</h2>
+
+<h3>¿Claude Projects requiere plan de pago?</h3>
+Sí. Para utilizar Claude Projects con bases de conocimiento completas, almacenamiento ampliado y modo RAG automático necesitas un plan de pago como Claude Pro, Max, Team o Enterprise.
+
+<h3>¿Qué diferencia hay entre ~200K tokens y el modo RAG en Projects?</h3>
+La ventana estándar de ~200K tokens carga todos tus archivos directamente en memoria activa. Cuando superas ese umbral en un plan de pago, el modo RAG activa una búsqueda semántica que amplía hasta diez veces la capacidad total consultando solo los fragmentos pertinentes.
+
+<h3>¿Los chats dentro de un Proyecto se mezclan entre sí?</h3>
+No. Todos los hilos comparten las mismas instrucciones y archivos de *Project knowledge*, pero cada conversación mantiene su historial aislado.
+
+<h3>¿Qué formato de archivo conviene subir a Project knowledge?</h3>
+Texto plano, Markdown (`.md`), CSV y archivos de código ofrecen la extracción más limpia. Los PDF funcionan bien siempre que contengan texto seleccionable en lugar de páginas escaneadas sin OCR.
+
+<h3>¿Cómo mejoro la precisión cuando tengo muchos archivos subidos?</h3>
+Usa nombres descriptivos en los archivos y menciona el nombre exacto del documento dentro de tu pregunta (por ejemplo: *"Según `guia-estilo-2026.md`, ¿cómo formateo las tablas?"*).
+
+<h2>Fuentes e Imágenes</h2>
+
+<h3>Fuentes de información</h3>
+- Guía oficial de Anthropic para crear y gestionar proyectos: [support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects](https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects)
+- Sitio oficial de Claude: [claude.ai](https://claude.ai)
+
+<h3>Créditos de imágenes (Wikimedia Commons)</h3>
+- <strong>Portada (`Artificial Neural Network with Chip`):</strong> Autor: mikemacmarketing / Liam Huang · [Ver archivo en Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Artificial_Neural_Network_with_Chip.png) · Licencia: <strong>CC BY 2.0</strong>.]]></content:encoded>
+    <excerpt:encoded><![CDATA[Aprende a configurar Claude Projects en planes de pago, aprovechar los 200K tokens y el modo RAG, y copiar plantillas de instrucciones listas.]]></excerpt:encoded>
+    <wp:post_id>1</wp:post_id>
+    <wp:post_date><![CDATA[2026-12-04 12:00:00]]></wp:post_date>
+    <wp:post_name><![CDATA[base-conocimiento-claude-projects]]></wp:post_name>
+    <wp:status><![CDATA[publish]]></wp:status>
+    <wp:post_type><![CDATA[post]]></wp:post_type>
+    <category domain="category" nicename="ia-y-productividad"><![CDATA[IA y Productividad]]></category>
+  </item>  <item>
+    <title>Cómo crear un fondo de emergencia en Cetesdirecto paso a paso</title>
+    <link>https://insightora.blog/articulos/como-crear-fondo-emergencia-cetesdirecto/</link>
+    <pubDate>2026-12-03 12:00:00 +0000</pubDate>
+    <dc:creator><![CDATA[insightora]]></dc:creator>
+    <guid isPermaLink="false">https://insightora.blog/?p=2</guid>
+    <description>Guía práctica para armar tu fondo de emergencia en Cetesdirecto usando Bonddia y Cetes a 28 días, con pasos reales, montos y reglas de retiro.</description>
+    <content:encoded><![CDATA[Tener dinero guardado en una cuenta de débito tradicional hace que pierda valor frente a la inflación cada mes. Si vives en México y buscas un lugar seguro, regulado y con liquidez para guardar tu colchón ante imprevistos, <strong>Cetesdirecto</strong> es una de las opciones más directas.
+
+En esta guía te explico cómo estructurar tu fondo de emergencia dentro de la plataforma sin complicarte con términos técnicos.
+
+<h2>¿Cuánto dinero necesita tu fondo de emergencia?</h2>
+
+Antes de abrir la aplicación, define tu meta. La regla práctica es cubrir entre <strong>3 y 6 meses de tus gastos fijos esenciales</strong> (renta, comida, servicios, transporte y salud). No hace falta juntarlo todo el primer día; puedes empezar desde <strong>$100 pesos</strong>.
+
+> <strong>Tip práctico:</strong> No calcules tu fondo sobre tu sueldo completo, sino sobre lo mínimo que necesitas para vivir un mes si te quedas sin ingresos.
+
+<h2>Bonddia vs. Cetes a 28 días: dónde poner el dinero</h2>
+
+Dentro de Cetesdirecto hay dos instrumentos clave para un fondo de emergencia. No tienes que elegir solo uno; de hecho, funcionan mejor juntos:
+
+| Instrumento | Liquidez (cuándo puedes sacar el dinero) | Uso recomendado en tu fondo |
+| --- | --- | --- |
+| <strong>Bonddia</strong> | Diaria (días hábiles bancarios, antes de la 1:00 p.m.) | El <strong>30% a 40%</strong> de tu fondo para urgencias inmediatas. |
+| <strong>Cetes a 28 días</strong> | Cada 28 días al vencimiento (o venta anticipada en horario hábil) | El <strong>60% a 70%</strong> restante para asegurar tasa por un mes. |
+
+![Ilustración de finanzas personales y ahorro en México](https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=1200&q=80)
+*Foto de [Micheile Henderson](https://unsplash.com/@micheile) en Unsplash.*
+
+<h2>Pasos para configurarlo en Cetesdirecto</h2>
+
+1. <strong>Abre tu cuenta:</strong> Entra a `cetesdirecto.com` o descarga la app. Necesitas tu CURP, RFC y la CLABE de una cuenta bancaria a tu nombre. Con la cuenta exprés (sin e.firma) puedes empezar a invertir con un límite mensual de hasta 3,000 UDIS.
+2. <strong>Transfiere tu primer depósito:</strong> Envía dinero por SPEI usando la CLABE que te asigna Cetesdirecto. Por defecto, ese dinero entra automáticamente a <strong>Bonddia</strong> y empieza a generar rendimientos diarios.
+3. <strong>Divide tu fondo:</strong>
+   - Deja una parte en <strong>Bonddia</strong> para emergencias de hoy para hoy.
+   - Con el resto, entra a <strong>Invertir → Cetes → 28 días</strong>, elige el monto y activa la <strong>reinversión automática</strong> si no planeas usarlo pronto.
+4. <strong>Activa el Ahorro Recurrente:</strong> Si quieres que tu fondo crezca solo, ve a *Ahorro Recurrente* y programa un cargo automático quincenal o mensual desde $100 pesos.
+
+<h2>Cómo retirar tu dinero si ocurre una emergencia</h2>
+
+- <strong>Si está en Bonddia:</strong> Solicita el retiro en días hábiles bancarios antes de la 1:00 p.m. (hora del centro de México) y el dinero cae ese mismo día a tu cuenta CLABE. Si lo pides después, llega el siguiente día hábil.
+- <strong>Si está en Cetes a 28 días:</strong> Puedes esperar al vencimiento o usar la opción de <strong>venta anticipada</strong> en horario hábil, aunque conviene evitarla salvo urgencia real porque el precio depende del mercado ese día.
+
+![Persona revisando sus finanzas en una laptop](https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1200&q=80)
+*Foto de [Kelly Sikkema](https://unsplash.com/@kellysikkema) en Unsplash.*
+
+<h2>Preguntas frecuentes</h2>
+
+<h3>¿Cetesdirecto cobra comisiones?</h3>
+No. Es una plataforma operada por Nacional Financiera (Nafin) sin comisiones por apertura, manejo de cuenta ni retiros.
+
+<h3>¿Qué pasa con los impuestos?</h3>
+La plataforma realiza automáticamente la retención provisional de ISR sobre los intereses reales cada año, así que no tienes que calcularla manualmente cada mes.
+
+---
+
+<h2>Fuentes e imágenes</h2>
+- <strong>Información oficial de operación, límites y horarios:</strong> [Cetesdirecto](https://www.cetesdirecto.com/)
+- <strong>Regulación y respaldo:</strong> [Nacional Financiera (Nafin)](https://www.nafin.com/)
+- <strong>Imágenes:</strong> [Micheile Henderson en Unsplash](https://unsplash.com/@micheile) y [Kelly Sikkema en Unsplash](https://unsplash.com/@kellysikkema).]]></content:encoded>
+    <excerpt:encoded><![CDATA[Guía práctica para armar tu fondo de emergencia en Cetesdirecto usando Bonddia y Cetes a 28 días, con pasos reales, montos y reglas de retiro.]]></excerpt:encoded>
+    <wp:post_id>2</wp:post_id>
+    <wp:post_date><![CDATA[2026-12-03 12:00:00]]></wp:post_date>
+    <wp:post_name><![CDATA[como-crear-fondo-emergencia-cetesdirecto]]></wp:post_name>
+    <wp:status><![CDATA[publish]]></wp:status>
+    <wp:post_type><![CDATA[post]]></wp:post_type>
+    <category domain="category" nicename="finanzas"><![CDATA[Finanzas]]></category>
+  </item>  <item>
+    <title>Cómo leer tu recibo de luz CFE: tarifas y kWh</title>
+    <link>https://insightora.blog/articulos/como-entender-recibo-luz-cfe-tarifas-kwh/</link>
+    <pubDate>2026-12-04 12:00:00 +0000</pubDate>
+    <dc:creator><![CDATA[insightora]]></dc:creator>
+    <guid isPermaLink="false">https://insightora.blog/?p=3</guid>
+    <description>Aprende a interpretar cada bloque de tu recibo de luz CFE, entender los escalones de consumo en kWh y evitar pasar a tarifa de alto consumo.</description>
+    <content:encoded><![CDATA[Muchas personas solo miran dos datos cuando llega el recibo de electricidad: el total a pagar y la fecha límite. Aprender <strong>cómo leer tu recibo de luz CFE</strong> te permite entender por qué subió o bajó el monto respecto al bimestre anterior y qué tan cerca estás de perder el subsidio doméstico.
+
+Conocer cuántos kilowatts-hora (kWh) consumes al bimestre te ayuda a detectar errores de lectura y organizar el gasto eléctrico del hogar con datos reales, complementando ajustes prácticos como los de nuestra guía para [reducir el consumo eléctrico en casa](/articulos/como-reducir-consumo-electrico-hogar-electrodomesticos/) y más contenidos de [Finanzas](/categoria/finanzas/).
+
+<h2>Los 4 bloques principales de tu recibo eléctrico</h2>
+
+| Bloque del recibo | Qué muestra | Por qué importa revisarlo |
+| :--- | :--- | :--- |
+| <strong>Datos del servicio y Tarifa</strong> | Número de servicio, RMU y tipo de tarifa (1, 1A, 1B, etc.) | Define el límite máximo de kWh antes de pasar a tarifa DAC |
+| <strong>Lectura actual vs. anterior</strong> | Kilowatts-hora (kWh) registrados en tu medidor | Confirma que no haya errores de captura o estimaciones altas |
+| <strong>Desglose por escalones</strong> | Consumo básico, intermedio y excedente | Muestra cómo cambia el precio por kWh conforme consumes más |
+| <strong>Historial de consumo</strong> | Gráfica de los últimos bimestres | Permite comparar tu gasto actual con la misma época del año pasado |
+
+![Hoja de cálculo con fórmula de suma para llevar control de gastos y consumo eléctrico](https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/SUM_formula_in_LibreOffice_Calc.png/1280px-SUM_formula_in_LibreOffice_Calc.png)
+
+<h2>Cómo funciona el cobro por escalones (básico, intermedio y excedente)</h2>
+
+En las tarifas domésticas con subsidio en México (tarifa 1 y sus variantes 1A a 1F según la temperatura promedio de tu localidad), no pagas cada kilowatt-hora al mismo precio, y además los límites de cada escalón cambian entre <strong>temporada de verano</strong> (más kWh subsidiados en zonas cálidas) y <strong>fuera de verano</strong>. El sistema funciona por bloques:
+
+1. <strong>Consumo básico:</strong> los primeros kWh del bimestre tienen el precio más bajo gracias al <strong>Apoyo Gubernamental</strong> (subsidio).
+2. <strong>Consumo intermedio:</strong> una vez que rebasas el bloque básico, los siguientes kWh se cobran a una tarifa moderada.
+3. <strong>Consumo excedente:</strong> cada kWh por encima del bloque intermedio pierde gran parte del subsidio y cuesta considerablemente más caro.
+
+Al subtotal de energía se le suma el <strong>IVA (16%)</strong> y conceptos locales como el DAP si aplica. Por eso, pasar de 400 kWh a 550 kWh en un bimestre no aumenta el recibo de forma proporcional; el salto en el monto a pagar suele ser mucho mayor porque esos 150 kWh adicionales caen en el escalón excedente.
+
+<h2>Qué es la Tarifa DAC y cómo saber si estás cerca</h2>
+
+La <strong>Tarifa Doméstica de Alto Consumo (DAC)</strong> se aplica cuando tu consumo promedio mensual durante los últimos 12 meses supera el límite establecido para tu tarifa local (por ejemplo, 250 kWh mensuales en tarifa 1, o límites mayores en zonas más cálidas como 1C, 1D, 1E o 1F).
+
+Cuando un hogar entra en tarifa DAC, pierde el subsidio por completo y el costo por cada kWh aumenta de forma notable. La buena noticia es que <strong>no es permanente</strong>: si logras bajar tu consumo promedio anual por debajo del límite durante varios bimestres consecutivos, el sistema regresa automáticamente a tu tarifa doméstica subsidiada.
+
+| Tarifa doméstica | Límite promedio mensual para pasar a DAC |
+| :--- | :--- |
+| <strong>Tarifa 1</strong> | 250 kWh / mes |
+| <strong>Tarifa 1A</strong> | 300 kWh / mes |
+| <strong>Tarifa 1B</strong> | 400 kWh / mes |
+| <strong>Tarifa 1C</strong> | 850 kWh / mes |
+| <strong>Tarifa 1D</strong> | 1,000 kWh / mes |
+| <strong>Tarifa 1E</strong> | 2,000 kWh / mes |
+| <strong>Tarifa 1F</strong> | 2,500 kWh / mes |
+
+<strong>Ejemplo rápido de suma por escalones:</strong> si en un bimestre con Tarifa 1 consumes 320 kWh, los primeros 150 kWh se cobran a tarifa básica, los siguientes 130 kWh a tarifa intermedia y los últimos 40 kWh a tarifa excedente (que es la más cara). Por eso conviene monitorear tu medidor a mitad del bimestre.
+
+<h2>Cómo verificar que tu lectura sea correcta paso a paso</h2>
+
+1. <strong>Ubica el cuadro de lectura y tu RMU en el recibo:</strong> anota la <strong>Lectura actual</strong>, la fecha de corte y tu <strong>RMU</strong> (Registro Móvil de Usuario, clave necesaria para aclaraciones).
+2. <strong>Revisa tu medidor físico:</strong> si tienes medidor digital, espera a que la pantalla muestre la cifra acompañada de las siglas <strong>kWh</strong> (o el código <strong>1.8.0</strong> de energía activa). Si es analógico de carátulas, anota los dígitos de derecha a izquierda (tomando el número menor cuando la manecilla esté entre dos cifras, y `9` si está entre `9` y `0`) y luego lee la cifra completa de izquierda a derecha.
+3. <strong>Compara ambas cifras:</strong> la lectura de tu medidor debe ser ligeramente mayor a la "Lectura actual" impresa en el recibo (por los días transcurridos desde el corte). Si el recibo marca un número mayor al que tiene tu medidor hoy, toma una fotografía y repórtalo al <strong>071</strong> de la CFE con tu número de servicio y RMU.
+
+![Medidor eléctrico residencial para verificar lectura en kWh](https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Logarex_smart_household_electricity_meter_build_year_2023.jpg/1280px-Logarex_smart_household_electricity_meter_build_year_2023.jpg)
+
+<h2>Preguntas frecuentes (FAQ)</h2>
+
+<h3>¿Por qué me llegó el recibo más alto si usé los mismos aparatos?</h3>
+Puede deberse a tres razones: cambio de temporada (en verano o invierno cambia el límite de subsidio en algunas tarifas), que hayas cruzado al escalón <strong>excedente</strong>, o una lectura estimada cuando el medidor no estuvo accesible.
+
+<h3>¿Qué significa "Cargo fijo" o "DAP" en el recibo?</h3>
+El cargo fijo cubre costos básicos de suministro, mientras que el <strong>DAP</strong> (Derecho de Alumbrado Público) es una aportación municipal que se recauda a través del recibo en ciertos municipios.
+
+<h3>¿Dónde puedo consultar mi historial si perdí el recibo en papel?</h3>
+En el portal oficial de la CFE o en la aplicación móvil <strong>CFE Contigo</strong>, ingresando tu número de servicio de 12 dígitos.
+
+<h2>Fuentes e Imágenes</h2>
+
+<h3>Fuentes de información</h3>
+- Portal oficial de tarifas domésticas de la CFE: [app.cfe.mx/Aplicaciones/CCFE/Tarifas/TarifasCRECasa/Casa.aspx](https://app.cfe.mx/Aplicaciones/CCFE/Tarifas/TarifasCRECasa/Casa.aspx)
+- Guía oficial de CFE para leer tu aviso-recibo: [cfe.gob.mx/hogar/infcliente/AvisoRecibo/Paginas/default.aspx](https://www.cfe.gob.mx/hogar/infcliente/AvisoRecibo/Paginas/default.aspx)
+
+<h3>Créditos de imágenes (Wikimedia Commons)</h3>
+- <strong>Portada y medidor eléctrico (`Logarex smart household electricity meter`):</strong> Autor: RobbieIanMorrison (Wikimedia Commons) · [Ver archivo en Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Logarex_smart_household_electricity_meter_build_year_2023.jpg) · Licencia: <strong>CC BY 4.0</strong>.
+- <strong>Hoja de cálculo (`SUM formula in LibreOffice Calc`):</strong> Autor: Arlo Barnes (Wikimedia Commons) · [Ver archivo en Wikimedia Commons](https://commons.wikimedia.org/wiki/File:SUM_formula_in_LibreOffice_Calc.png) · Licencia: <strong>CC0 (Dominio Público)</strong>.]]></content:encoded>
+    <excerpt:encoded><![CDATA[Aprende a interpretar cada bloque de tu recibo de luz CFE, entender los escalones de consumo en kWh y evitar pasar a tarifa de alto consumo.]]></excerpt:encoded>
+    <wp:post_id>3</wp:post_id>
+    <wp:post_date><![CDATA[2026-12-04 12:00:00]]></wp:post_date>
+    <wp:post_name><![CDATA[como-entender-recibo-luz-cfe-tarifas-kwh]]></wp:post_name>
+    <wp:status><![CDATA[publish]]></wp:status>
+    <wp:post_type><![CDATA[post]]></wp:post_type>
+    <category domain="category" nicename="finanzas"><![CDATA[Finanzas]]></category>
+  </item>  <item>
+    <title>Cómo instalar y usar n8n gratis en local (Docker, zona horaria, respaldos y flujo real)</title>
+    <link>https://insightora.blog/articulos/como-instalar-usar-n8n-gratis-local-automatizar-tareas/</link>
+    <pubDate>2026-12-03 12:00:00 +0000</pubDate>
+    <dc:creator><![CDATA[insightora]]></dc:creator>
+    <guid isPermaLink="false">https://insightora.blog/?p=4</guid>
+    <description>Guía técnica verificable para instalar n8n en tu equipo con Docker o Node.js, configurar zona horaria y respaldos con clave de cifrado, y decidir cuándo conviene local vs. VPS.</description>
+    <content:encoded><![CDATA[Pagar veinte o treinta dólares al mes por conectar dos aplicaciones que ya usas todos los días se vuelve pesado muy rápido. Sin embargo, instalar <strong>n8n gratis en local</strong> tampoco es magia ni es "ilimitado en todo": depende de tu hardware, de cómo configures la zona horaria, de las APIs externas que conectes y de los respaldos de tu clave de cifrado.
+
+Esta guía cubre la instalación real con Docker y Node.js, las configuraciones que la mayoría de tutoriales omite (`TZ`, telemetría y respaldo cifrado) y una matriz clara para saber cuándo te conviene correrlo en tu computadora y cuándo es mejor un VPS.
+
+<h2>Qué es n8n y qué significa realmente "gratis e ilimitado"</h2>
+
+n8n es una plataforma de automatización (*workflow automation*) bajo licencia *fair-code* (<strong>Sustainable Use License</strong>):
+
+* <strong>Qué sí es ilimitado:</strong> En la versión *Community Edition* autoalojada (local o en VPS) no existe el límite mensual de ejecuciones ni de flujos activos de los planes Cloud.
+* <strong>Qué sí tiene límites:</strong> Tu memoria RAM, procesador, concurrencia, disponibilidad (si apagas la PC, los flujos se detienen) y los límites propios de las APIs que conectes (Gmail, OpenAI, Telegram, etc.).
+* <strong>Restricción de licencia:</strong> Puedes usar n8n gratis para automatizaciones internas o personales, pero no puedes revenderlo como una plataforma SaaS donde terceros creen sus propios flujos sin una licencia comercial de n8n.
+
+<h2>Comparativa honesta: n8n local vs. n8n Cloud vs. Zapier</h2>
+
+*Nota: Precios y límites consultados en páginas oficiales de n8n y Zapier; una ejecución completa de n8n (que puede incluir 10 nodos) no equivale necesariamente a 1 tarea de Zapier.*
+
+| Característica | n8n en local (PC / Docker) | n8n Cloud (Starter) | Zapier (Plan Free) |
+| :--- | :--- | :--- | :--- |
+| <strong>Costo mensual</strong> | \$0 (solo tu equipo/luz) | Desde 20 EUR/mes (facturación anual) | \$0 |
+| <strong>Capacidad incluida</strong> | Sin límite de plataforma; limitado por tu hardware | 2,500 ejecuciones/mes | 100 tareas/mes |
+| <strong>Control de datos</strong> | Mayor control local (sujeto a telemetría e integraciones externas) | Servidores administrados por n8n | Servidores de Zapier |
+| <strong>Disponibilidad 24/7</strong> | Solo mientras tu PC esté encendida | Siempre activo | Siempre activo |
+
+> <strong>Aclaración importante sobre privacidad:</strong> Ejecutar n8n en local <strong>no</strong> significa privacidad absoluta por defecto. n8n recopila telemetría anónima básica si no la desactivas (`N8N_DIAGNOSTICS_ENABLED=false`) y, cada vez que conectas Gmail, Telegram u OpenAI, los datos necesarios viajan a esos proveedores.
+
+![Laptop en escritorio de trabajo preparada para configurar flujos automáticos](https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Laptop_on_desk_book_stacks_%28Unsplash%29.jpg/1280px-Laptop_on_desk_book_stacks_%28Unsplash%29.jpg)
+
+<h2>¿Cuándo conviene instalar n8n en local y cuándo no?</h2>
+
+| Escenario | Recomendación | Por qué |
+| :--- | :--- | :--- |
+| <strong>Aprender automatización y probar nodos</strong> | <strong>Local</strong> | Cero costo y control total de pruebas |
+| <strong>Automatizaciones personales ocasionales</strong> | <strong>Local</strong> | Corren cuando enciendes tu computadora |
+| <strong>Modelos de IA locales (ej. Ollama)</strong> | <strong>Local</strong> | Aprovechas tu propia GPU/RAM sin pagar tokens |
+| <strong>Flujos que requieren disponibilidad 24/7 (webhooks, bots)</strong> | <strong>VPS</strong> | Un servidor económico (~5 USD/mes) no se apaga ni suspende |
+| <strong>Automatizaciones críticas de negocio</strong> | <strong>VPS o n8n Cloud</strong> | Requieren respaldos automáticos, SSL y monitoreo |
+
+<h2>Requisitos orientativos</h2>
+
+Para pruebas ligeras y unos pocos flujos simultáneos, <strong>4 GB de RAM libres</strong> suelen ser suficientes como punto de partida. Si vas a procesar archivos grandes, múltiples ejecuciones paralelas o nodos de IA, necesitarás más memoria.
+
+<h2>Método 1: Instalar n8n con Docker (con zona horaria y reinicio automático)</h2>
+
+La documentación oficial recomienda Docker porque aísla dependencias y facilita respaldos y actualizaciones.
+
+1. Instala y abre <strong>Docker Desktop</strong> hasta que el motor esté activo.
+2. Crea un volumen persistente para no perder flujos ni credenciales al actualizar:
+   ```bash
+   docker volume create n8n_data
+   ```
+3. Arranca el contenedor incluyendo tu zona horaria (`TZ` y `GENERIC_TIMEZONE`, por ejemplo `America/Mexico_City`) y reinicio automático:
+   ```bash
+   docker run -d --name n8n \
+     --restart unless-stopped \
+     -p 127.0.0.1:5678:5678 \
+     -e GENERIC_TIMEZONE="America/Mexico_City" \
+     -e TZ="America/Mexico_City" \
+     -e N8N_DIAGNOSTICS_ENABLED=false \
+     -v n8n_data:/home/node/.n8n \
+     docker.n8n.io/n8nio/n8n
+   ```
+   *(Fíjate en `127.0.0.1:5678:5678`: así solo es accesible desde tu computadora y evitas exponer la instancia en tu red local).*
+4. Abre `http://localhost:5678` en tu navegador y crea tu cuenta local.
+
+<h2>Método 2: Instalar n8n con Node.js (sin Docker)</h2>
+
+Si ya tienes Node.js LTS instalado:
+
+```bash
+node -v
+npm install n8n -g
+n8n start
+```
+
+Luego entra a `http://localhost:5678`. Para uso continuo a largo plazo, Docker sigue siendo más estable frente a actualizaciones del sistema.
+
+<h2>Primer flujo reproducible: resumen diario por Telegram</h2>
+
+Para validar que tu instalación y tu zona horaria funcionan de verdad:
+
+1. <strong>Schedule Trigger:</strong> Configúralo a las `08:00`. Como ya definiste `GENERIC_TIMEZONE` en Docker, se ejecutará en tu hora local.
+2. <strong>HTTP Request:</strong> Haz un `GET` a una API pública sin clave (por ejemplo `https://api.open-meteo.com/v1/forecast?latitude=19.43&longitude=-99.13&current_weather=true`). Devuelve un JSON con `current_weather.temperature`.
+3. <strong>Edit Fields (Set):</strong> Crea un campo `resumen` con la expresión:
+   `Temperatura actual: {{ $json.current_weather.temperature }} °C`
+4. <strong>Telegram (Send a Text Message):</strong>
+   - Crea tu bot con `@BotFather` para obtener el <strong>Bot Token</strong>.
+   - Escríbele un "Hola" a tu bot y consulta `https://api.telegram.org/bot<TU_TOKEN>/getUpdates` en el navegador para copiar tu `chat.id` numérico.
+   - Conecta ambos en el nodo de Telegram.
+5. <strong>Paso crítico que muchos olvidan:</strong> Haz clic en <strong>Execute workflow</strong> para probarlo manualmente y luego <strong>activa el interruptor *Active* (arriba a la derecha)</strong>. Si no activas el flujo, el `Schedule Trigger` nunca correrá solo.
+
+<h2>Mantenimiento y copias de seguridad reales (no solo JSON)</h2>
+
+Exportar tus flujos en JSON <strong>no</strong> respalda tus credenciales (tokens, llaves de API, OAuth), porque n8n las cifra usando una clave guardada en el volumen (`~/.n8n/config`).
+
+* <strong>Comprobar si está corriendo y ver logs:</strong>
+  ```bash
+  docker ps
+  docker logs -f n8n
+  ```
+* <strong>Actualizar n8n sin perder datos:</strong>
+  ```bash
+  docker pull docker.n8n.io/n8nio/n8n
+  docker stop n8n && docker rm n8n
+  # Vuelve a ejecutar el comando docker run original usando el mismo volumen n8n_data
+  ```
+* <strong>Respaldo completo recuperable:</strong> Respalda el volumen `n8n_data` completo (incluyendo la base de datos SQLite y tu `N8N_ENCRYPTION_KEY`), no únicamente los archivos `.json` de los workflows.
+
+<h2>Fuentes e Imágenes</h2>
+
+<h3>Fuentes oficiales consultadas</h3>
+* Documentación oficial de n8n — Self-hosting con Docker, variables `GENERIC_TIMEZONE` / `TZ` y respaldos: [docs.n8n.io](https://docs.n8n.io/hosting/installation/docker/)
+* Licencia de n8n (Sustainable Use License): [docs.n8n.io/sustainable-use-license](https://docs.n8n.io/sustainable-use-license/)
+* Precios oficiales de n8n Cloud y Zapier Free: [n8n.io/pricing](https://n8n.io/pricing/) · [zapier.com/pricing](https://zapier.com/pricing)
+
+<h3>Créditos de imágenes (Wikimedia Commons)</h3>
+* <strong>Portada (`Desk-laptop-working-technology`):</strong> Autor: StockSnap (Wikimedia Commons) · [Ver archivo](https://commons.wikimedia.org/wiki/File:Desk-laptop-working-technology_(24299511976).jpg) · Licencia: <strong>CC0 1.0</strong>.
+* <strong>Laptop en escritorio (`Laptop on desk book stacks`):</strong> Autor: StockSnap / Unsplash (Wikimedia Commons) · [Ver archivo](https://commons.wikimedia.org/wiki/File:Laptop_on_desk_book_stacks_(Unsplash).jpg) · Licencia: <strong>CC0 1.0</strong>.]]></content:encoded>
+    <excerpt:encoded><![CDATA[Guía técnica verificable para instalar n8n en tu equipo con Docker o Node.js, configurar zona horaria y respaldos con clave de cifrado, y decidir cuándo conviene local vs. VPS.]]></excerpt:encoded>
+    <wp:post_id>4</wp:post_id>
+    <wp:post_date><![CDATA[2026-12-03 12:00:00]]></wp:post_date>
+    <wp:post_name><![CDATA[como-instalar-usar-n8n-gratis-local-automatizar-tareas]]></wp:post_name>
+    <wp:status><![CDATA[publish]]></wp:status>
+    <wp:post_type><![CDATA[post]]></wp:post_type>
+    <category domain="category" nicename="ia-y-productividad"><![CDATA[IA y Productividad]]></category>
+  </item>  <item>
+    <title>Cómo reducir el consumo eléctrico en casa sin perder comodidad: guía cuantitativa</title>
+    <link>https://insightora.blog/articulos/como-reducir-consumo-electrico-hogar-electrodomesticos/</link>
+    <pubDate>2026-12-03 12:00:00 +0000</pubDate>
+    <dc:creator><![CDATA[insightora]]></dc:creator>
+    <guid isPermaLink="false">https://insightora.blog/?p=5</guid>
+    <description>Aprende a calcular el consumo real en kWh de tus aparatos, detectar qué equipo dispara tu recibo de CFE y aplicar ajustes verificados por CONUEE y PROFECO.</description>
+    <content:encoded><![CDATA[Apagar los focos al salir de una habitación es un buen hábito, pero rara vez mueve la aguja del recibo bimestral. Con la iluminación LED moderna, el gasto de luz representa una fracción menor frente a los equipos que <strong>generan frío, producen calor o trabajan de forma continua</strong>.
+
+Para bajar tu factura sin sacrificar confort necesitas pasar de los consejos genéricos a un <strong>diagnóstico cuantitativo</strong>: saber cuántos kilowatt-hora (kWh) consume cada aparato en tu casa, qué equipo te está empujando al escalón de tarifa excedente y qué ajustes tienen respaldo técnico real.
+
+<h2>Cómo calcular cuánto cuesta cada aparato en tu recibo</h2>
+
+Antes de desconectar cosas al azar, puedes estimar el consumo bimestral de cualquier equipo con una fórmula simple:
+
+> <strong>Fórmula de consumo:</strong> `kWh bimestrales = (Potencia en W × Horas de uso al día × 60 días) / 1000`
+
+Multiplica esos kWh por el costo de tu escalón tarifario actual (en México, la tarifa doméstica de CFE cobra mucho más caro el kWh <strong>excedente</strong> que el <strong>básico</strong>). Recortar 50 kWh en el escalón excedente ahorra bastante más dinero que recortar 50 kWh en el básico.
+
+<h3>Tabla de consumo estimado por electrodoméstico (bimestre de 60 días)</h3>
+
+*Nota: Estos valores son estimaciones ilustrativas basadas en potencias nominales típicas; el consumo real depende de la antigüedad del equipo, clima local y hábitos de uso.*
+
+| Electrodoméstico | Potencia típica | Uso estimado | Consumo bimestral aprox. | Palanca principal de ahorro |
+| :--- | :--- | :--- | :--- | :--- |
+| <strong>Aire acondicionado (1 ton / 12,000 BTU)</strong> | 1,000 – 1,200 W (compresor activo) | 6 h/día (ciclo efectivo ~4 h) | <strong>240 – 288 kWh</strong> | Fijar en <strong>25 °C</strong> (CONUEE: 24–26 °C) y usar ventilador |
+| <strong>Refrigerador doméstico</strong> | 120 – 200 W (ciclo intermitente) | ~8–10 h de compresor/día | <strong>60 – 110 kWh</strong> | Ventilación trasera (10 cm) y empaques sellados |
+| <strong>Secadora de ropa eléctrica</strong> | 2,000 – 3,000 W | 3 h/semana (~25 h/bimestre) | <strong>50 – 75 kWh</strong> | Centrifugar bien antes y secar cargas completas |
+| <strong>Plancha de vapor</strong> | 1,000 – 1,400 W | 2 h/semana (~17 h/bimestre) | <strong>17 – 24 kWh</strong> | Agrupar toda la ropa en una sola sesión semanal |
+| <strong>Horno de microondas</strong> | 1,000 – 1,200 W | 15 min/día (15 h/bimestre) | <strong>15 – 18 kWh</strong> | Descongelar alimentos en el refrigerador, no en microondas |
+| <strong>Equipos en espera (*stand-by*)</strong> | 15 – 40 W (suma de varios) | 24 h/día | <strong>21 – 57 kWh</strong> | Multicontacto con interruptor físico |
+
+![Refrigerador doméstico en cocina, uno de los equipos de operación continua en casa](https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/US_Domestic_Refrigerator_-_Frigidaire.jpg/1280px-US_Domestic_Refrigerator_-_Frigidaire.jpg)
+
+<h2>Método de autodiagnóstico: identifica al culpable en 3 días</h2>
+
+Si tu recibo subió sin explicación, haz esta comprobación práctica:
+
+1. <strong>Compara dos recibos de CFE:</strong> Revisa el historial de kWh consumidos en el mismo bimestre del año pasado frente al actual. Si el salto ocurre solo en verano, el culpable casi seguro es la climatización o el refrigerador trabajando en un ambiente más caluroso.
+2. <strong>Usa un medidor de consumo enchufable (wattímetro):</strong> Cuestan alrededor de \$250–\$400 MXN y se conectan entre el enchufe y el aparato (ideal para el refrigerador, PC de escritorio o centro de entretenimiento). Mídelo durante 24 horas y multiplica por 60.
+3. <strong>Apóyate en el autodiagnóstico de CONUEE:</strong> La Comisión Nacional para el Uso Eficiente de la Energía ofrece herramientas gratuitas para evaluar tu vivienda según tu zona climática.
+
+<h2>Ajustes verificados por equipo (sin perder comodidad)</h2>
+
+<h3>1. Aire acondicionado: la regla de los 24–26 °C</h3>
+En climas cálidos, el aire acondicionado es el equipo que más rápido empuja un hogar hacia la tarifa de Alto Consumo (DAC).
+
+* <strong>Temperatura óptima:</strong> CFE recomienda fijar el termostato en <strong>25 °C</strong> (CONUEE sugiere un rango de <strong>24 °C a 26 °C</strong>). De acuerdo con CFE, bajar un solo grado por debajo de esa referencia incrementa el consumo eléctrico entre un <strong>4% y un 6%</strong>.
+* <strong>Mantenimiento de filtros:</strong> Limpia o reemplaza los filtros de forma periódica según las indicaciones del fabricante (CONUEE recomienda mantenerlos limpios y programar mantenimiento preventivo para evitar que el compresor trabaje forzado).
+* <strong>Apoyo con ventiladores:</strong> Un ventilador de techo o pedestal consume alrededor de 40–70 W frente a los más de 1,000 W del compresor. Usarlo junto con el aire acondicionado te permite subir el termostato 1 o 2 grados manteniendo la misma sensación térmica.
+
+<h3>2. Refrigerador: eficiencia térmica sin cifras inventadas</h3>
+El peso del refrigerador en tu factura varía según el clima de tu ciudad, su antigüedad y cuántas veces se abre al día (estimaciones ilustrativas de organismos como CFE y SEMARNAT lo ubican en un rango amplio de entre ~19% y ~29% en hogares sin aire acondicionado).
+
+* <strong>Espacio de ventilación:</strong> Deja al menos <strong>10 centímetros</strong> entre la parte trasera y la pared para que el condensador disipe el calor.
+* <strong>Prueba de la hoja de papel:</strong> Cierra la puerta atrapando una hoja; si sale sin resistencia, los empaques están vencidos y dejan escapar el frío continuamente.
+* <strong>¿Cuándo conviene cambiarlo?</strong> Si tu refrigerador tiene más de 10–12 años y hace ruido constante, revisa la etiqueta amarilla de eficiencia energética (NOM): los modelos *Inverter* recientes consumen significativamente menos energía que los compresores convencionales antiguos.
+
+<h3>3. Consumo fantasma: datos verificados de PROFECO</h3>
+De acuerdo con información oficial publicada por <strong>PROFECO</strong> (junio de 2025), los aparatos conectados en modo de espera (*stand-by*) pueden representar entre el <strong>5% y el 10% del consumo eléctrico doméstico</strong>.
+
+En lugar de desconectar diez cables cada noche, agrupa televisor, consola, barra de sonido y decodificador en un <strong>multicontacto con interruptor físico</strong>. Un solo clic corta toda la carga parásita al dormir.
+
+<h3>4. Lavadora, plancha e iluminación</h3>
+* <strong>Lavadora:</strong> Usa cargas completas y agua fría; calentar agua consume la mayor parte de la energía en un ciclo de lavado.
+* <strong>Plancha:</strong> Agrupa toda la ropa en una sola sesión semanal para evitar múltiples ciclos de calentamiento desde cero.
+* <strong>Iluminación LED:</strong> Sustituir focos incandescentes antiguos por LED reduce el consumo específico de iluminación hasta en un 80% respecto a la tecnología incandescente tradicional, además de generar mucho menos calor en la habitación.
+
+<h2>Errores comunes (y una corrección importante de seguridad)</h2>
+
+* <strong>Dejar alimentos calientes afuera esperando a que se enfríen por completo:</strong> Es un mito riesgoso. La <strong>FDA</strong> advierte que dejar comida perecedera a temperatura ambiente por demasiado tiempo favorece bacterias; recomienda refrigerar rápidamente repartiendo la comida caliente en recipientes pequeños y poco profundos para que enfríe rápido sin sobrecargar el equipo.
+* <strong>Poner el aire acondicionado a 16 °C al llegar a casa:</strong> El equipo no enfría más rápido por bajarle al mínimo; simplemente mantiene el compresor al 100% durante más tiempo.
+* <strong>Comprar "ahorradores mágicos" de enchufe:</strong> Ningún dispositivo conectado a un contacto doméstico reduce mágicamente el consumo real registrado por el medidor de CFE.
+
+<h2>Preguntas frecuentes (FAQ)</h2>
+
+<h3>¿Conviene apagar el refrigerador por las noches para ahorrar luz?</h3>
+No. Al apagarlo pierde temperatura interna, pone en riesgo la conservación de los alimentos y, al encenderlo por la mañana, el compresor debe trabajar a máxima capacidad durante horas para recuperar el frío.
+
+<h3>¿Cuánto ahorra realmente subir el aire acondicionado de 22 °C a 25 °C?</h3>
+Según el rango documentado por CFE (4% a 6% por cada grado), pasar de 22 °C a 25 °C puede reducir el consumo del equipo entre un <strong>12% y un 18%</strong> sin perder confort si lo combinas con un ventilador.
+
+<h2>Fuentes e Imágenes</h2>
+
+<h3>Fuentes oficiales consultadas</h3>
+* CFE — Consejos para ahorrar energía en el hogar: [cfe.gob.mx/Casa/InformacionCliente/Pages/AhorraEnergia.aspx](https://www.cfe.gob.mx/Casa/InformacionCliente/Pages/AhorraEnergia.aspx)
+* PROFECO — Consumo fantasma y eficiencia en el hogar: [gob.mx/profeco/articulos/cuidado-con-el-consumo-fantasma](https://www.gob.mx/profeco/articulos/cuidado-con-el-consumo-fantasma)
+* CONUEE — Ahorro de energía en el hogar: [gob.mx/conuee/acciones-y-programas/ahorro-de-energia-en-el-hogar](https://www.gob.mx/conuee/acciones-y-programas/ahorro-de-energia-en-el-hogar)
+* FDA — Almacenamiento y refrigeración segura de alimentos: [fda.gov/consumers/consumer-updates/are-you-storing-food-safely](https://www.fda.gov/consumers/consumer-updates/are-you-storing-food-safely)
+
+<h3>Créditos de imágenes (Wikimedia Commons)</h3>
+* <strong>Portada (`Logarex smart household electricity meter`):</strong> Autor: RobbieIanMorrison (Wikimedia Commons) · [Ver archivo](https://commons.wikimedia.org/wiki/File:Logarex_smart_household_electricity_meter_build_year_2023.jpg) · Licencia: <strong>CC BY 4.0</strong>.
+* <strong>Refrigerador doméstico (`US Domestic Refrigerator - Frigidaire`):</strong> Autor: Infrogmation (Wikimedia Commons) · [Ver archivo](https://commons.wikimedia.org/wiki/File:US_Domestic_Refrigerator_-_Frigidaire.jpg) · Licencia: <strong>CC BY-SA 4.0</strong>.]]></content:encoded>
+    <excerpt:encoded><![CDATA[Aprende a calcular el consumo real en kWh de tus aparatos, detectar qué equipo dispara tu recibo de CFE y aplicar ajustes verificados por CONUEE y PROFECO.]]></excerpt:encoded>
+    <wp:post_id>5</wp:post_id>
+    <wp:post_date><![CDATA[2026-12-03 12:00:00]]></wp:post_date>
+    <wp:post_name><![CDATA[como-reducir-consumo-electrico-hogar-electrodomesticos]]></wp:post_name>
+    <wp:status><![CDATA[publish]]></wp:status>
+    <wp:post_type><![CDATA[post]]></wp:post_type>
+    <category domain="category" nicename="hogar"><![CDATA[Hogar]]></category>
+  </item>  <item>
+    <title>Cómo usar Bitwarden gratis para guardar contraseñas seguras</title>
+    <link>https://insightora.blog/articulos/como-usar-bitwarden-gratis-guardar-contrasenas-seguras/</link>
+    <pubDate>2026-12-04 12:00:00 +0000</pubDate>
+    <dc:creator><![CDATA[insightora]]></dc:creator>
+    <guid isPermaLink="false">https://insightora.blog/?p=6</guid>
+    <description>Guía práctica para configurar Bitwarden gratis, importar tus claves del navegador y activar la verificación en dos pasos sin pagar suscripción.</description>
+    <content:encoded><![CDATA[Guardar todas tus contraseñas en el navegador o repetir la misma clave en diez servicios distintos es uno de los riesgos más comunes al navegar. Con <strong>Bitwarden gratis</strong> puedes centralizar tus accesos en una bóveda cifrada sin pagar suscripción mensual. Si alguien accede a una sola cuenta filtrada, puede probar esa misma combinación en tu correo, tu banco o tus redes sociales en cuestión de segundos; un gestor de código abierto elimina ese problema.
+
+Bitwarden cifra tu bóveda en tu propio dispositivo antes de sincronizarla en la nube, y su plan gratuito incluye dispositivos ilimitados. Si te interesa reforzar también tu flujo de trabajo digital, puedes revisar nuestras guías en [Herramientas](/categoria/herramientas/) o aprender [cómo automatizar tareas en local con n8n](/articulos/como-instalar-usar-n8n-gratis-local-automatizar-tareas/).
+
+<h2>Qué incluye el plan gratuito de Bitwarden frente a otros gestores</h2>
+
+| Característica | Bitwarden (Gratis) | Gestor del navegador (Chrome/Edge) | LastPass (Gratis) |
+| :--- | :--- | :--- | :--- |
+| <strong>Dispositivos sincronizados</strong> | Ilimitados (PC, móvil, tablet) | Solo dentro del mismo navegador | Solo un tipo (PC o móvil) |
+| <strong>Código abierto y auditado</strong> | Sí (auditorías públicas anuales) | No | No |
+| <strong>Cifrado de conocimiento cero</strong> | Sí (AES-256 + PBKDF2 / Argon2) | Depende de la cuenta del sistema | Sí |
+| <strong>Generador de contraseñas</strong> | Incluido (claves y frases) | Básico | Incluido |
+| <strong>Compartir contraseñas</strong> | Hasta con 1 persona (Organización) | No | Limitado |
+
+![Logotipo horizontal de Bitwarden, gestor de contraseñas de código abierto](https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Bitwarden_Logo_Horizontal_Blue.svg/1280px-Bitwarden_Logo_Horizontal_Blue.svg.png)
+
+<h2>Paso 1: Crear tu cuenta y elegir una contraseña maestra sólida</h2>
+
+1. Entra a [vault.bitwarden.com](https://vault.bitwarden.com/) y selecciona <strong>Crear cuenta</strong>.
+2. Usa un correo electrónico activo al que tengas acceso permanente.
+3. Crea una <strong>contraseña maestra</strong> que no uses en ningún otro sitio. Lo más recomendable es una frase de cuatro o cinco palabras aleatorias separadas por guiones (por ejemplo, `cafe-montana-reloj-azul-74`), fácil de recordar para ti pero prácticamente imposible de adivinar por fuerza bruta.
+
+<strong>Importante:</strong> Bitwarden utiliza cifrado de conocimiento cero. Si olvidas tu contraseña maestra, ni el equipo de soporte puede recuperarla; anótala en un papel físico y guárdala en un lugar seguro de tu casa.
+
+<h2>Paso 2: Importar tus contraseñas desde Chrome, Edge o Firefox</h2>
+
+No tienes que escribir tus claves una por una. Puedes migrar todo en menos de dos minutos:
+
+1. En Chrome actual, ve a <strong>Gestor de contraseñas de Google > Configuración > Exportar contraseñas</strong> y descarga el archivo `.csv`. En <strong>Microsoft Edge</strong>, entra a `edge://wallet/passwords` (o <strong>Configuración > Perfiles > Contraseñas > ... > Exportar contraseñas</strong>), y en <strong>Firefox</strong>, entra a <strong>Ajustes > Privacidad y seguridad > Contraseñas guardadas > Exportar inicios de sesión</strong>.
+2. Abre tu bóveda web en [vault.bitwarden.com](https://vault.bitwarden.com/), entra a <strong>Herramientas > Importar datos</strong>.
+3. Selecciona el formato exacto de tu navegador (por ejemplo, *Chrome (csv)* o *Firefox (csv)*), sube el archivo y haz clic en <strong>Importar datos</strong>.
+4. <strong>Borra el archivo `.csv` de tu computadora</strong> inmediatamente después de importar, ya que ese archivo guarda tus contraseñas en texto plano sin cifrar.
+
+<h2>Paso 3: Instalar la extensión y desactivar el guardado del navegador</h2>
+
+1. Instala la extensión oficial desde [bitwarden.com/download/](https://bitwarden.com/download/) en tu navegador (Chrome, Firefox, Edge o Safari) y la app en tu teléfono (Android o iOS).
+2. En la configuración de tu navegador, desactiva la opción <strong>"Ofrecer guardar contraseñas"</strong> para que no haya conflictos ni ventanas duplicadas al iniciar sesión.
+3. Activa el <strong>autocompletado</strong> en Bitwarden: cuando entres a un sitio guardado, puedes rellenar usuario y contraseña con el atajo `Ctrl + Shift + L` (en Windows/Linux) o `Cmd + Shift + L` (en Mac).
+
+![Ilustración de computadora portátil bloqueada representando seguridad digital](https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Locked_Laptop_Screen_Cartoon.svg/1280px-Locked_Laptop_Screen_Cartoon.svg.png)
+
+<h2>Paso 4: Generar contraseñas únicas y guardar cuentas nuevas</h2>
+
+1. Cuando te registres en un sitio nuevo, abre la extensión de Bitwarden y entra a la pestaña <strong>Generador</strong>.
+2. Configura una longitud mínima de <strong>16 caracteres</strong> con mayúsculas, minúsculas, números y símbolos, o elige <strong>Frase de contraseña</strong> (4 a 5 palabras aleatorias) si necesitas teclearla manualmente en un televisor o consola.
+3. Crea el nuevo elemento en tu bóveda (<strong>+ Nuevo > Inicio de sesión</strong>), pega la contraseña generada y guarda la URL exacta del sitio.
+
+<h2>Paso 5: Activar el inicio de sesión en dos pasos (2FA)</h2>
+
+Tu bóveda concentra todas tus claves, así que proteger el acceso con un segundo factor es obligatorio:
+
+1. En la bóveda web, entra a <strong>Ajustes > Seguridad > Inicio de sesión en dos pasos</strong>.
+2. Elige <strong>Aplicación de autenticación</strong> (compatible con Google Authenticator, Ente Auth o Aegis) o una llave física/passkey FIDO2.
+3. Escanea el código QR desde tu teléfono, introduce el código de 6 dígitos y guarda el <strong>código de recuperación</strong> en un papel físico fuera de Bitwarden (nunca lo guardes únicamente dentro de la propia bóveda, o podrías quedar bloqueado si pierdes tu teléfono).
+
+<h2>Errores comunes al empezar con Bitwarden</h2>
+
+- <strong>Guardar la contraseña maestra dentro de un archivo de texto en el escritorio:</strong> si alguien accede a tu equipo, tendrá acceso directo a toda tu bóveda.
+- <strong>No hacer respaldo periódico:</strong> desde <strong>Herramientas > Exportar bóveda</strong>, puedes descargar una copia cifrada (`.json` protegido con contraseña) cada par de meses.
+- <strong>Usar la misma contraseña en cuentas antiguas:</strong> aprovecha el generador integrado para ir cambiando poco a poco las claves de tus cuentas más sensibles (correo principal, bancos y redes).
+
+<h2>Preguntas frecuentes (FAQ)</h2>
+
+<h3>¿Bitwarden gratis tiene límite de contraseñas guardadas?</h3>
+No. Puedes almacenar una cantidad ilimitada de contraseñas, notas seguras, tarjetas e identidades en el plan gratuito.
+
+<h3>¿Qué pasa si Bitwarden cierra o falla su servidor?</h3>
+La aplicación guarda una copia cifrada en caché en tus dispositivos, por lo que puedes seguir consultando tus contraseñas sin conexión. Además, puedes exportar tu bóveda en cualquier momento.
+
+<h3>¿Vale la pena pasar al plan Premium?</h3>
+El plan gratuito cubre el 95% de las necesidades personales. El plan Personal Premium ($19.80 USD al año, equivalentes a $1.65 USD/mes) añade 5 GB de almacenamiento cifrado, autenticador TOTP integrado, soporte para llaves físicas FIDO2 y reportes de salud de bóveda.
+
+<h2>Fuentes e Imágenes</h2>
+
+<h3>Fuentes de información</h3>
+- Documentación oficial de inicio rápido de Bitwarden: [bitwarden.com/help/getting-started-webvault/](https://bitwarden.com/help/getting-started-webvault/)
+- Guía oficial para importar datos a Bitwarden: [bitwarden.com/help/import-data/](https://bitwarden.com/help/import-data/)
+- Guía oficial de verificación en dos pasos (2FA): [bitwarden.com/help/setup-two-step-login/](https://bitwarden.com/help/setup-two-step-login/)
+
+<h3>Créditos de imágenes (Wikimedia Commons)</h3>
+- <strong>Portada (`Bitwarden Desktop 2024.12.1 screenshot`):</strong> Autor: VulcanSphere / Bitwarden Inc. · [Ver archivo en Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bitwarden_Desktop_2024.12.1_screenshot.webp) · Licencia: <strong>GPLv3</strong>.
+- <strong>Logotipo Bitwarden (`Bitwarden Logo Horizontal Blue`):</strong> Autor: Bitwarden Inc. · [Ver archivo en Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bitwarden_Logo_Horizontal_Blue.svg) · Licencia: <strong>GPLv3</strong>.
+- <strong>Seguridad en laptop (`Locked Laptop Screen Cartoon`):</strong> Autor: Free Clip Art · [Ver archivo en Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Locked_Laptop_Screen_Cartoon.svg) · Licencia: <strong>CC BY-SA 4.0</strong>.]]></content:encoded>
+    <excerpt:encoded><![CDATA[Guía práctica para configurar Bitwarden gratis, importar tus claves del navegador y activar la verificación en dos pasos sin pagar suscripción.]]></excerpt:encoded>
+    <wp:post_id>6</wp:post_id>
+    <wp:post_date><![CDATA[2026-12-04 12:00:00]]></wp:post_date>
+    <wp:post_name><![CDATA[como-usar-bitwarden-gratis-guardar-contrasenas-seguras]]></wp:post_name>
+    <wp:status><![CDATA[publish]]></wp:status>
+    <wp:post_type><![CDATA[post]]></wp:post_type>
+    <category domain="category" nicename="herramientas"><![CDATA[Herramientas]]></category>
+  </item>  <item>
+    <title>Cómo usar fórmulas 2.0 en Notion con ejemplos prácticos</title>
+    <link>https://insightora.blog/articulos/como-usar-formulas-2-notion/</link>
+    <pubDate>2026-12-04 12:00:00 +0000</pubDate>
+    <dc:creator><![CDATA[insightora]]></dc:creator>
+    <guid isPermaLink="false">https://insightora.blog/?p=7</guid>
+    <description>Aprende la sintaxis de fórmulas 2.0 en Notion con map(), filter(), let(), ifs() y acceso directo a relaciones sin crear rollups innecesarios.</description>
+    <content:encoded><![CDATA[Si intentaste calcular el avance de un proyecto en Notion con la sintaxis clásica, seguramente lidiaste con paréntesis anidados y propiedades *Rollup* auxiliares solo para contar tareas cerradas. Aprender <strong>cómo usar fórmulas 2.0 en Notion con ejemplos</strong> simplifica ese trabajo: lees bases relacionadas directamente, encadenas métodos con punto y aplicas color al resultado.
+
+Con Notion Formulas 2.0 el editor admite saltos de línea (`Shift + Enter`), comentarios (`/* nota */`), variables locales y salidas enriquecidas como fechas, páginas o listas. Encuentra más flujos en [Herramientas](/categoria/herramientas/) o revisa [propiedades YAML y Bases en Obsidian](/articulos/propiedades-yaml-bases-obsidian/).
+
+<h2>Qué cambió entre Fórmulas 1.0 y Fórmulas 2.0</h2>
+
+| Aspecto | Fórmulas 1.0 (Clásica) | Fórmulas 2.0 (Actual) |
+| :--- | :--- | :--- |
+| <strong>Propiedades</strong> | Texto fijo `prop("Estado")` | Tokens o chips interactivos (`Estado`) |
+| <strong>Encadenamiento</strong> | Funciones anidadas `round(divide(...))` | Con punto: `valor.divide(total).round()` |
+| <strong>Relaciones</strong> | Exigía crear un *Rollup* previo | Acceso directo: `Tareas.map(current.Estado)` |
+| <strong>Variables</strong> | No existían; tocaba repetir código | `let()` y `lets()` para reutilizar valores |
+| <strong>Formato visual</strong> | Texto plano sin estilos | `.style("green", "b")` para color y negrita |
+
+<h2>Cómo funcionan los tokens (chips) y `current`</h2>
+
+En el editor moderno, las propiedades de tu tabla aparecen como <strong>tokens</strong> o <strong>chips</strong> grises con el nombre exacto de la columna. Si pegas texto plano desde otra guía y tu columna tiene otro nombre o tilde, la expresión fallará hasta que borres ese texto y selecciones el chip desde el autocompletado (o escribas `prop("Nombre exacto")`, que Notion convierte en chip).
+
+Por su parte, `current` representa cada elemento individual al recorrer una relación o selección múltiple con `map()` o `filter()`. Así puedes leer propiedades de la tabla vinculada usando `current.Estado`, `current.Horas` o `current.Fecha`.
+
+<h2>Ejemplo 1: Porcentaje de avance sin Rollup y sin división por cero</h2>
+
+Este es uno de los casos más útiles en gestores de proyectos. Supón una base de datos de <strong>Proyectos</strong> con una relación llamada `Tareas`, vinculada a otra base de tareas que tiene una propiedad `Estado`.
+
+1. Crea una propiedad <strong>Fórmula</strong> llamada `Progreso`.
+2. Evita el fallo clásico de dividir entre cero cuando un proyecto todavía no tiene tareas vinculadas usando `if()` y `Tareas.length() == 0`:
+
+```text
+if(Tareas.length() == 0, "0%", (Tareas.filter(current.Estado == "Hecho").length() / Tareas.length() * 100).round() + "%")
+```
+
+Si en lugar de mostrar texto con el signo `%` quieres usar la barra de progreso nativa de Notion, cambia `"0%"` por `0` y devuelve un número entre `0` y `1` para que Notion reconozca el formato numérico porcentual:
+
+```text
+if(Tareas.length() == 0, 0, (Tareas.filter(current.Estado == "Hecho").length() / Tareas.length()).round(2))
+```
+
+<h2>Ejemplo 2: Limpiar fórmulas repetitivas con `let()` y `lets()`</h2>
+
+En el ejemplo anterior, `Tareas.length()` aparece dos veces. En expresiones largas repetir búsquedas vuelve la fórmula difícil de leer. Para guardar un valor en memoria dentro de la misma fórmula usa `let(nombre, valor, expresion)` cuando necesites una sola variable, o `lets(var1, val1, var2, val2, resultado)` cuando necesites varias en cadena:
+
+```text
+lets(
+  total, Tareas.length(),
+  hechas, Tareas.filter(current.Estado == "Hecho").length(),
+  if(total == 0, "Sin tareas", (hechas / total * 100).round() + "% completado")
+)
+```
+
+Usar `lets()` permite escribir fórmulas de diez o quince líneas tan claras como un pequeño bloque de código, y puedes añadir explicaciones entre `/*` y `*/` sin afectar el cálculo.
+
+<h2>Ejemplo 3: Múltiples estados con `ifs()` y `.style()`</h2>
+
+Cuando necesitas clasificar un proyecto en más de dos categorías (por ejemplo: sin iniciar, atrasado, en riesgo o terminado), anidar varios `if()` vuelve confuso el cierre de paréntesis. La función `ifs()` evalúa pares de condición y resultado en orden, terminando con un valor por defecto al final:
+
+```text
+ifs(
+  Estado == "Hecho", "Completado".style("green", "b"),
+  Fecha.empty(), "Sin fecha asignada".style("gray"),
+  Fecha < today(), "Vencida".style("red", "b"),
+  Fecha == today(), "Vence hoy".style("orange", "b"),
+  "En tiempo".style("blue")
+)
+```
+
+En este ejemplo, la primera condición que se cumpla detiene la evaluación y devuelve el texto con color y negrita (`"b"`).
+
+<h2>Casos límite que conviene contemplar</h2>
+
+- <strong>Relaciones vacías o tareas borradas:</strong> dividir entre `.length()` da error matemático si la relación no tiene páginas; protege siempre con `if(lista.length() == 0, ...)` o `empty()`.
+- <strong>Tipos mezclados en `if()` o `ifs()`:</strong> todas las ramas deben devolver el mismo tipo (texto, número o fecha). Si mezclas `0` y `"Completado"`, Notion marca error; convierte números con `.format()`.
+- <strong>Comparar `now()` frente a `today()`:</strong> `now()` incluye hora exacta, así que una fecha sin hora (las `00:00` de hoy) siempre resulta menor que `now()`. Para días calendario usa `today()`.
+- <strong>Relaciones grandes:</strong> encadenar varios `map()` y `filter()` sobre más de 300 tareas vinculadas puede volver lenta la vista de tabla.
+
+<h2>Errores comunes al escribir Fórmulas 2.0</h2>
+
+- <strong>Pegar texto plano esperando que sea chip:</strong> si copias `Tareas.map(current.Estado)` y tu columna cambia una tilde o mayúscula, borra el texto y elige la propiedad real desde el menú del editor.
+- <strong>Confundir `==` con `=`:</strong> Notion exige doble signo igual (`==`) para comparar valores.
+- <strong>Olvidar que `style()` devuelve texto:</strong> al aplicar `.style("green")` a un número ya no puedes sumarlo en otra columna porque su salida pasa a ser texto enriquecido.
+
+<h2>Preguntas frecuentes (FAQ)</h2>
+
+<h3>¿Mis fórmulas antiguas de Notion 1.0 dejan de funcionar?</h3>
+No. Notion migró automáticamente las fórmulas creadas con la sintaxis anterior al nuevo motor manteniendo sus resultados actuales, aunque al editarlas verás propiedades convertidas en tokens y acceso a las nuevas funciones.
+
+<h3>¿Qué diferencia hay entre `let()` y `lets()` en Notion?</h3>
+`let()` acepta exactamente tres argumentos para definir una sola variable (`let(nombre, valor, resultado)`). `lets()` permite declarar múltiples pares de variable y valor en secuencia antes de devolver el resultado final, y cada variable puede usar las anteriores.
+
+<h3>¿Puedo sumar montos o horas de otra base de datos sin usar Rollup?</h3>
+Sí. Con una propiedad relación llamada `Tareas`, la expresión `Tareas.map(current.Horas).sum()` extrae el campo numérico de cada tarea relacionada y lo suma directamente en la tabla principal.
+
+<h3>¿Cómo evito el error de división por cero en barras de progreso?</h3>
+Comprueba primero si la lista relacionada está vacía con `if(Tareas.length() == 0, 0, ...)` o `if(Tareas.empty(), "0%", ...)` antes de dividir entre el total de elementos.
+
+<h3>¿Por qué mi fórmula dice que un proyecto de hoy ya está vencido?</h3>
+Porque `now()` evalúa la hora actual exacta y una fecha sin hora en Notion se interpreta como las `00:00`. Cambia `now()` por `today()` si solo necesitas comparar días completos.
+
+<h2>Fuentes e Imágenes</h2>
+
+<h3>Fuentes de información</h3>
+- Guía oficial de Notion sobre Fórmulas 2.0 y novedades del editor: [notion.so/help/guides/new-formulas-whats-changed](https://www.notion.so/help/guides/new-formulas-whats-changed)
+- Referencia oficial de sintaxis y funciones de fórmulas en Notion: [notion.so/help/formula-syntax](https://www.notion.so/help/formula-syntax)
+
+<h3>Créditos de imágenes (Wikimedia Commons)</h3>
+- <strong>Portada (`Excel chart`):</strong> Autor: Brews ohare · [Ver archivo en Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Excel_chart.PNG) · Licencia: <strong>Dominio Público</strong>.]]></content:encoded>
+    <excerpt:encoded><![CDATA[Aprende la sintaxis de fórmulas 2.0 en Notion con map(), filter(), let(), ifs() y acceso directo a relaciones sin crear rollups innecesarios.]]></excerpt:encoded>
+    <wp:post_id>7</wp:post_id>
+    <wp:post_date><![CDATA[2026-12-04 12:00:00]]></wp:post_date>
+    <wp:post_name><![CDATA[como-usar-formulas-2-notion]]></wp:post_name>
+    <wp:status><![CDATA[publish]]></wp:status>
+    <wp:post_type><![CDATA[post]]></wp:post_type>
+    <category domain="category" nicename="herramientas"><![CDATA[Herramientas]]></category>
+  </item>  <item>
+    <title>Cómo detectar y reducir gastos hormiga en tu presupuesto</title>
+    <link>https://insightora.blog/articulos/detectar-reducir-gastos-hormiga-presupuesto/</link>
+    <pubDate>2026-12-04 12:00:00 +0000</pubDate>
+    <dc:creator><![CDATA[insightora]]></dc:creator>
+    <guid isPermaLink="false">https://insightora.blog/?p=8</guid>
+    <description>Aprende a distinguir gastos hormiga, vampiro y fantasma con cálculo diario, mensual y anual, y aplica la regla de 48 horas sin restricciones extremas.</description>
+    <content:encoded><![CDATA[Un café para llevar camino al trabajo, una propina de envío a domicilio o dos suscripciones digitales que casi no abres parecen montos sin importancia por separado. Sin embargo, aprender <strong>cómo detectar y reducir gastos hormiga en el presupuesto familiar</strong> revela por qué al cierre del mes falta margen incluso sin haber hecho compras grandes.
+
+*Aviso informativo:* este artículo tiene un propósito estrictamente educativo sobre organización doméstica y control del gasto cotidiano; no sustituye asesoría financiera, contable ni fiscal personalizada. Puedes explorar más guías prácticas en [Finanzas](/categoria/finanzas/) o revisar [cómo calcular tu fondo de emergencia familiar](/articulos/fondo-de-emergencia-familiar-cuanto-ahorrar/).
+
+<h2>Gastos hormiga vs. gastos vampiro vs. gastos fantasma</h2>
+
+No todas las fugas pequeñas funcionan igual ni se corrigen con el mismo método. Separarlas en tres categorías evita que recortes solo el café mientras un cobro automático sigue vaciando tu tarjeta.
+
+| Categoría | Cómo se comporta | Ejemplos habituales | Cómo corregirlo |
+| :--- | :--- | :--- | :--- |
+| <strong>Gastos hormiga</strong> | Compras pequeñas, frecuentes y conscientes | Café diario, botanas, agua embotellada, cigarros | Asignar un tope semanal fijo en efectivo o subcuenta |
+| <strong>Gastos vampiro</strong> | Cobros automáticos recurrentes infrautilizados | Plataformas de video, apps, gimnasio sin uso, comisiones de cuenta | Auditoría trimestral de estados de cuenta y cancelación |
+| <strong>Gastos fantasma</strong> | Fugas por desorden, olvidos o inercia | Recargos por pago tardío, envíos urgentes, comida que caduca | Recordatorios de pago, lista de súper y regla de 48 horas |
+
+<h2>Ejemplo numérico: cuánto suman al día, al mes y al año</h2>
+
+Ponerles número concreto cambia la perspectiva de inmediato. La siguiente tabla toma montos cotidianos ilustrativos en pesos mexicanos (calculando 22 días hábiles al mes para compras laborales y 30 días para cobros mensuales):
+
+| Concepto ejemplo | Frecuencia | Costo mensual | Costo anual (× 12) |
+| :--- | :--- | :--- | :--- |
+| <strong>Café fuera de casa ($55 MXN)</strong> | 22 días hábiles/mes | <strong>$1,210 MXN</strong> | <strong>$14,520 MXN</strong> |
+| <strong>Snack o bebida en tienda ($35 MXN)</strong> | 22 días hábiles/mes | <strong>$770 MXN</strong> | <strong>$9,240 MXN</strong> |
+| <strong>Envíos y tarifas de app ($45 MXN)</strong> | 12 pedidos/mes (~$18 MXN/día) | <strong>$540 MXN</strong> | <strong>$6,480 MXN</strong> |
+| <strong>2 suscripciones olvidadas ($199 + $149)</strong> | Cargo mensual (~$11.60 MXN/día) | <strong>$348 MXN</strong> | <strong>$4,176 MXN</strong> |
+| <strong>Total acumulado</strong> | Suma mensual / anual | <strong>$2,868 MXN/mes</strong> | <strong>$34,416 MXN/año</strong> |
+
+Ese total anual de <strong>$34,416 MXN</strong> suele equivaler a uno o dos meses completos de gastos esenciales de un hogar promedio, sin haber comprado ningún bien duradero.
+
+<h2>Método en 3 pasos para detectarlos y aplicar la regla de 48 horas</h2>
+
+<h3>1. Registra 14 días reales sin cambiar tus hábitos</h3>
+Durante dos semanas seguidas anota absolutamente todo pago menor que hagas (tarjeta, transferencia o efectivo en monedas) en una nota del celular. No intentes prohibirte nada durante esos 14 días: el objetivo es obtener una radiografía fiel de tu rutina normal.
+
+<h3>2. Audita tus estados de cuenta para cazar vampiros y fantasmas</h3>
+Un registro de dos semanas no siempre captura cargos mensuales o anuales. Descarga el estado de cuenta de los últimos <strong>60 días</strong> (y revisa cargos anuales del último año si usas tiendas de aplicaciones) para subrayar renovaciones automáticas, comisiones bancarias por retiro o saldo mínimo, e intereses por pagar después de la fecha límite.
+
+<h3>3. Aplica la regla de las 48 horas antes de comprar por impulso</h3>
+Para cualquier compra no esencial o capricho fuera de la lista básica (ropa, gadgets, artículos del hogar en oferta o comida por antojo en apps):
+1. Borra las tarjetas guardadas del navegador y desactiva la compra en un clic.
+2. Si ves algo que quieres comprar hoy, déjalo en el carrito o anótalo y espera <strong>48 horas</strong>.
+3. Pasados dos días, si sigue teniendo sentido dentro de tu presupuesto semanal, cómpralo sin culpa; en la mayoría de los casos el impulso desaparece y el dinero se queda contigo.
+
+<h2>Casos límite en el presupuesto del hogar</h2>
+
+- <strong>Suscripciones de cobro anual:</strong> servicios en la nube, antivirus o membresías anuales no aparecen en un registro quincenal. Revisa el historial de pagos recurrentes de Google Play, Apple App Store o PayPal al menos dos veces al año.
+- <strong>Gastos compartidos en pareja o familia:</strong> es muy común pagar dos cuentas de música, dos envíos el mismo día o el mismo servicio por separado porque nadie revisó qué tenía contratado el otro.
+- <strong>Ingresos variables o por comisión:</strong> cuando no hay quincena fija, los gastos vampiro automáticos resultan mucho más peligrosos en meses flojos que el café ocasional, porque se cobran aunque ese mes entre menos dinero.
+
+<h2>Errores comunes que hacen fracasar el recorte</h2>
+
+- <strong>Prohibirse todo de golpe:</strong> pasar de gastar $2,800 MXN al mes en gustos a $0 genera frustración y provoca abandonos en la segunda o tercera semana. Es más sostenible conservar un <strong>presupuesto libre semanal</strong> (por ejemplo $250 o $300 MXN para cafés o salidas) y recortar primero los vampiros y fantasmas que ni siquiera disfrutas.
+- <strong>Ignorar el efectivo suelto:</strong> pagar propinas, estacionamientos o botanas con billetes rotos hace que ese dinero desaparezca del radar si solo miras la app del banco.
+- <strong>No mover el dinero ahorrado:</strong> si cancelas tres suscripciones pero dejas esos $500 MXN en la cuenta corriente diaria, se diluirán en otras compras. Transfiere el monto liberado el día de pago hacia tu meta de ahorro o pago de deudas.
+
+<h2>Preguntas frecuentes (FAQ)</h2>
+
+<h3>¿Cuál es la diferencia entre un gasto hormiga y un gasto vampiro?</h3>
+El <strong>gasto hormiga</strong> es una compra pequeña y frecuente que decides en el momento (un café o snack), mientras que el <strong>gasto vampiro</strong> es un cobro fijo o automático recurrente (suscripciones sin usar o comisiones bancarias) que sigue descontándose sin que lo notes.
+
+<h3>¿Qué es exactamente la regla de las 48 horas en finanzas personales?</h3>
+Consiste en esperar dos días completos antes de confirmar cualquier compra no esencial. Ese margen corta la respuesta emocional inmediata y reduce de forma notable los pedidos impulsivos en línea o en tienda.
+
+<h3>¿Debo eliminar todos mis gustos pequeños para mejorar mi presupuesto?</h3>
+No. La organización doméstica funciona mejor asignando un límite fijo semanal para gustos conscientes, mientras eliminas por completo cargos fantasma, comisiones evitables y suscripciones que no usas hace más de 30 días.
+
+<h3>¿Cómo detecto suscripciones ocultas que cobran cada año?</h3>
+Revisa los movimientos de los últimos 12 meses en tu banca en línea filtrando cargos recurrentes, y verifica la sección de <strong>Suscripciones</strong> dentro de la configuración de tu cuenta Apple, Google y PayPal.
+
+<h3>¿Cuánto tiempo necesito registrar gastos para ver un patrón fiable?</h3>
+Catorce días bastan para capturar tus gastos hormiga diarios (transporte, comida, café), pero conviene cruzarlos con al menos dos meses de estados de cuenta bancarios para detectar gastos vampiro y fantasmas.
+
+<h2>Fuentes e Imágenes</h2>
+
+<h3>Fuentes de información</h3>
+- Educación financiera y presupuesto familiar (CONDUSEF): [gob.mx/condusef](https://www.gob.mx/condusef)
+- Portal de educación financiera Finanzas para Todos: [finanzasparatodos.es](https://www.finanzasparatodos.es)
+
+<h3>Créditos de imágenes (Wikimedia Commons)</h3>
+- <strong>Portada (`Colorful-plastic-chicken-piggy-bank-indonesia`):</strong> Autor: Undeka 11 · [Ver archivo en Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Colorful-plastic-chicken-piggy-bank-indonesia.jpg) · Licencia: <strong>CC BY-SA 4.0</strong>.]]></content:encoded>
+    <excerpt:encoded><![CDATA[Aprende a distinguir gastos hormiga, vampiro y fantasma con cálculo diario, mensual y anual, y aplica la regla de 48 horas sin restricciones extremas.]]></excerpt:encoded>
+    <wp:post_id>8</wp:post_id>
+    <wp:post_date><![CDATA[2026-12-04 12:00:00]]></wp:post_date>
+    <wp:post_name><![CDATA[detectar-reducir-gastos-hormiga-presupuesto]]></wp:post_name>
+    <wp:status><![CDATA[publish]]></wp:status>
+    <wp:post_type><![CDATA[post]]></wp:post_type>
+    <category domain="category" nicename="finanzas"><![CDATA[Finanzas]]></category>
+  </item>  <item>
+    <title>Cómo evitar condensación en ventanas de aluminio por la mañana</title>
+    <link>https://insightora.blog/articulos/evitar-condensacion-ventanas-aluminio/</link>
+    <pubDate>2026-12-04 12:00:00 +0000</pubDate>
+    <dc:creator><![CDATA[insightora]]></dc:creator>
+    <guid isPermaLink="false">https://insightora.blog/?p=9</guid>
+    <description>Elimina gotas de humedad en ventanas de aluminio: rango ideal con higrómetro, burletes EPDM, cajones de persiana y limpieza segura.</description>
+    <content:encoded><![CDATA[Despertar en invierno con los cristales y perfiles metálicos cubiertos de gotas indica choque térmico y exceso de humedad interior. Saber <strong>cómo evitar condensación en ventanas de aluminio por la mañana</strong> protege silicona y paredes contra el moho sin disparar la calefacción.
+
+El aluminio sin rotura de puente térmico conduce rápido el frío exterior hacia dentro. Cuando el aire cálido de la habitación toca ese metal o vidrio frío por debajo del punto de rocío, el vapor pasa a agua líquida. Revisa también nuestra guía para [reducir el consumo eléctrico en casa](/articulos/como-reducir-consumo-electrico-hogar-electrodomesticos/) y otros consejos en [Hogar](/categoria/hogar/).
+
+<h2>Cómo medir la humedad con higrómetro antes de actuar</h2>
+
+Antes de comprar selladores o aparatos, mide la habitación con un <strong>higrómetro digital</strong>. El rango saludable de <strong>humedad relativa objetivo está entre 40% y 55%</strong>: debajo de 40% reseca garganta y piel; arriba de 60% dispara la condensación en marcos fríos y el riesgo de moho.
+
+| Punto débil | Qué causa la condensación | Solución práctica |
+| :--- | :--- | :--- |
+| <strong>Humedad > 55–60%</strong> | Vapor nocturno acumulado | Ventilación cruzada de <strong>10 minutos</strong> al despertar |
+| <strong>Holguras en juntas</strong> | Entra aire gélido que enfría el marco | Instalar <strong>burletes EPDM</strong> en el perímetro |
+| <strong>Cajón de persiana sin aislar</strong> | Puente térmico directo desde la calle | Aislamiento interno con plancha XPS y pasacintas |
+| <strong>Ropa tendida adentro</strong> | Libera litros de vapor en espacio cerrado | Tender afuera o en cuarto ventilado |
+
+<h2>Paso 1: Ventila 10 minutos con ventilación cruzada</h2>
+
+1. Abre ventanas opuestas de la casa durante <strong>10 minutos</strong> cada mañana (no necesitas dejarlas abiertas una hora).
+2. Esa corriente expulsa el aire húmedo nocturno sin enfriar muros ni muebles, y el cuarto recupera su temperatura al cerrar.
+3. Si hay charcos en el marco o alféizar, sécalos antes con microfibra para no evaporarlos otra vez adentro.
+
+<h2>Paso 2: Sella con burletes EPDM y aísla el cajón de persiana</h2>
+
+Las ventanas de aluminio antiguas suelen tener juntas endurecidas por donde entra aire helado y se enfría todo el perfil.
+
+1. <strong>Burletes de caucho EPDM:</strong> limpia el marco con alcohol isopropílico, deja secar y pega burletes perfil D, E o P según la holgura de la hoja. El caucho <strong>EPDM</strong> aguanta humedad, sol y compresión durante años, a diferencia de la espuma barata que se aplasta rápido.
+2. <strong>Cajones de persiana:</strong> gran parte del frío entra por el cajón superior de la persiana enrollable. Abre la tapa con cuidado, verifica que el paño gire libremente sin rozar y forra las caras interiores con plancha fina de poliestireno extruido (XPS) o aislante flexible específico, sellando también la ranura de la cinta con un pasacintas con cepillo.
+
+<h2>Paso 3: Controla el vapor y limpia el moho sin riesgos químicos</h2>
+
+1. <strong>Baño y cocina:</strong> usa el extractor o entreabre la ventana al cocinar con tapa y durante 15 minutos tras ducharte, manteniendo cerrada la puerta del baño para que el vapor no pase a los dormitorios.
+2. <strong>Advertencia de seguridad al limpiar moho:</strong> si ya salió moho en silicona o juntas, limpia con ventilación cruzada usando un solo producto antimoho o detergente neutro. <strong>Nunca mezcles cloro (lejía) con amoníaco ni con vinagre o ácidos:</strong> lejía con amoníaco genera gases tóxicos de cloramina, y lejía con vinagre libera gas cloro peligroso para las vías respiratorias.
+
+<h2>Casos límite: cuando ventilar no basta</h2>
+
+- <strong>Gotas entre los dos vidrios de un doble acristalamiento:</strong> si la humedad está *por dentro* de la cámara sellada entre dos cristales y no puedes limpiarla con un trapo ni por dentro ni por fuera, el sello hermético del vidrio doble se rompió. Ventilar no lo soluciona; es necesario sustituir esa unidad de vidrio aislante.
+- <strong>Condensación por la cara exterior del cristal:</strong> si ves vaho o gotas por fuera en mañanas frías con ventanas nuevas de doble o triple vidrio, suele indicar que el acristalamiento aísla muy bien y no deja escapar el calor de la casa hacia el vidrio externo. Desaparece al subir el sol y no es un defecto.
+- <strong>Viviendas con alta ocupación o sin ventilación natural:</strong> en pisos interiores, dormitorios pequeños con dos personas o casas con humedad exterior muy alta todo el año, un <strong>deshumidificador eléctrico</strong> regulado al 50% resulta más efectivo que abrir la ventana en días de lluvia continua.
+
+<h2>Errores comunes al intentar eliminar la humedad</h2>
+
+- <strong>Tapar rejillas de ventilación obligatorias:</strong> bloquear salidas de aire en cocina o cuartos húmedos agrava la acumulación de vapor y puede comprometer la seguridad si hay calentadores de gas atmosféricos.
+- <strong>Dejar la ventana entreabierta todo el día en modo oscilobatiente:</strong> en invierno enfría las paredes que rodean el hueco, dispara el gasto de calefacción y empeora el contraste térmico nocturno.
+- <strong>Pintar directamente sobre moho con pintura plástica estándar:</strong> la mancha vuelve a salir en semanas porque la humedad sigue condensando sobre la pared fría; antes hay que limpiar, secar, corregir la causa térmica o de ventilación y usar pintura transpirable o anticondensación si procede.
+
+<h2>Preguntas frecuentes (FAQ)</h2>
+
+<h3>¿Cuál es la humedad ideal en casa para evitar condensación en ventanas?</h3>
+El rango recomendado con higrómetro en interiores es de <strong>40% a 55%</strong> de humedad relativa. Cuando supera el 60% durante varias horas en invierno, los perfiles fríos de aluminio empiezan a acumular agua líquida y favorecen la aparición de moho.
+
+<h3>¿Qué tipo de burlete dura más en ventanas de aluminio?</h3>
+Los burletes de caucho <strong>EPDM</strong> ofrecen mucha mayor durabilidad que los de espuma de poliuretano, porque no pierden elasticidad al comprimirse, toleran humedad directa y mantienen el sellado frente al aire frío durante varios años.
+
+<h3>¿Sirve un deshumidificador eléctrico si las ventanas siguen llorando?</h3>
+Sí, siempre que no exista una filtración de lluvia o rotura de cámara en un vidrio doble. Programarlo entre <strong>45% y 50%</strong> durante la noche reduce el punto de rocío interior en habitaciones cerradas donde no puedes mantener una ventana abierta.
+
+<h3>¿Qué pasa si mezclo lejía (cloro) con vinagre o amoníaco para quitar el moho?</h3>
+Se produce una reacción química peligrosa que libera gases tóxicos (cloro gaseoso al mezclar con vinagre o ácidos, y cloraminas al mezclar con amoníaco). Usa siempre un solo limpiador a la vez, enjuaga con agua y mantén la ventana abierta.
+
+<h3>¿Qué es la rotura de puente térmico en ventanas de aluminio?</h3>
+Es un separador aislante, habitualmente de poliamida, instalado dentro del perfil metálico entre la cara exterior y la cara interior para frenar la transferencia de frío hacia dentro de la habitación.
+
+<h2>Fuentes e Imágenes</h2>
+
+<h3>Fuentes de información</h3>
+- Consejos de OCU sobre humedades y condensación en viviendas: [ocu.org/vivienda-y-energia/cuidado-casa/consejos/humedades-casa](https://www.ocu.org/vivienda-y-energia/cuidado-casa/consejos/humedades-casa)
+- Guía técnica de ahorro energético y aislamiento en ventanas del IDAE: [idae.es/ahorra-energia](https://www.idae.es/ahorra-energia)
+
+<h3>Créditos de imágenes (Wikimedia Commons)</h3>
+- <strong>Portada (`Condensation drops on window`):</strong> Autor: Shixart1985 (Nenad Stojković) · [Ver archivo en Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Closeup_detail_of_Moisture_condensation_problems._Condensation_drops_on_window.jpg) · Licencia: <strong>CC BY 2.0</strong>.]]></content:encoded>
+    <excerpt:encoded><![CDATA[Elimina gotas de humedad en ventanas de aluminio: rango ideal con higrómetro, burletes EPDM, cajones de persiana y limpieza segura.]]></excerpt:encoded>
+    <wp:post_id>9</wp:post_id>
+    <wp:post_date><![CDATA[2026-12-04 12:00:00]]></wp:post_date>
+    <wp:post_name><![CDATA[evitar-condensacion-ventanas-aluminio]]></wp:post_name>
+    <wp:status><![CDATA[publish]]></wp:status>
+    <wp:post_type><![CDATA[post]]></wp:post_type>
+    <category domain="category" nicename="hogar"><![CDATA[Hogar]]></category>
+  </item>  <item>
+    <title>Cuántos meses debe cubrir un fondo de emergencia familiar</title>
+    <link>https://insightora.blog/articulos/fondo-de-emergencia-familiar-cuanto-ahorrar/</link>
+    <pubDate>2026-12-04 12:00:00 +0000</pubDate>
+    <dc:creator><![CDATA[insightora]]></dc:creator>
+    <guid isPermaLink="false">https://insightora.blog/?p=10</guid>
+    <description>Calcula tu fondo de emergencia familiar paso a paso con un ejemplo real, prioriza deudas o ahorro inicial y elige una cuenta líquida.</description>
+    <content:encoded><![CDATA[Una reparación urgente del automóvil, una urgencia médica fuera de presupuesto o la pérdida temporal de empleo desordenan cualquier hogar cuando no existe un respaldo independiente del gasto diario. Saber <strong>cuántos meses debe cubrir un fondo de emergencia familiar</strong> te permite fijar una cifra concreta, alcanzable y ajustada a la estabilidad real de tus ingresos.
+
+*Aviso informativo:* este contenido es estrictamente educativo sobre planificación doméstica; no constituye asesoría financiera personalizada ni recomendación de inversión. Puedes consultar más guías en [Finanzas](/categoria/finanzas/), revisar [cómo detectar gastos hormiga](/articulos/detectar-reducir-gastos-hormiga-presupuesto/) o ver el tutorial práctico para [crear un fondo de emergencia en Cetesdirecto](/articulos/como-crear-fondo-emergencia-cetesdirecto/).
+
+<h2>Cuántos meses debe cubrir un fondo de emergencia familiar según tu hogar</h2>
+
+| Situación del hogar | Rango habitual | Por qué cambia el colchón |
+| :--- | :--- | :--- |
+| <strong>Dos ingresos fijos estables</strong> | <strong>3 a 4 meses</strong> de gastos esenciales | Menor probabilidad de perder ambos ingresos a la vez |
+| <strong>Un solo ingreso fijo en casa</strong> | <strong>6 meses</strong> de gastos esenciales | Toda la estabilidad depende de una sola fuente |
+| <strong>Ingresos variables o independientes</strong> | <strong>6 a 9 meses</strong> de gastos esenciales | Permite absorber temporadas bajas sin usar crédito caro |
+
+<h2>Ejemplo numérico completo: cálculo de un hogar real</h2>
+
+El error principal al calcular este fondo es multiplicar el sueldo completo en lugar de sumar únicamente los <strong>gastos esenciales de supervivencia</strong>. Si ocurre una emergencia, las salidas, viajes o compras no urgentes se pausan.
+
+Toma este ejemplo numérico de un hogar urbano en pesos mexicanos:
+- <strong>Vivienda (renta o hipoteca):</strong> $8,500 MXN
+- <strong>Alimentación básica en casa:</strong> $5,200 MXN
+- <strong>Servicios básicos (luz, agua, gas, internet/telefonía):</strong> $1,800 MXN
+- <strong>Transporte indispensable:</strong> $1,500 MXN
+- <strong>Salud y medicamentos habituales:</strong> $1,000 MXN
+
+<strong>Total mensual de gastos esenciales:</strong> <strong>$18,000 MXN</strong> (dejando fuera $3,500 MXN mensuales en entretenimiento, restaurantes y suscripciones no esenciales).
+
+A partir de esa base de $18,000 MXN al mes, la meta cambia según la etapa y el perfil del hogar:
+1. <strong>Mini-fondo inicial (1 mes):</strong> <strong>$18,000 MXN</strong> para frenar imprevistos cotidianos sin endeudarse.
+2. <strong>Meta estándar con dos ingresos (3 meses):</strong> <strong>$54,000 MXN</strong>.
+3. <strong>Meta conservadora con un ingreso o trabajo independiente (6 meses):</strong> <strong>$108,000 MXN</strong>.
+
+<h2>Qué va primero: deudas caras o fondo de emergencia</h2>
+
+Si tienes deudas en tarjetas o préstamos con tasas altas (CAT mayor a 35% anual), juntar 6 meses de ahorro mientras pagas intereses caros resulta muy costoso. Pero liquidar todo dejando $0 de respaldo te obliga a volver a tarjetear si falla el automóvil o surge un gasto médico.
+
+El orden más equilibrado es escalonado:
+1. <strong>Reúne un mini-fondo de 1 mes</strong> de gastos esenciales ($18,000 MXN en el ejemplo) para frenar imprevistos cotidianos.
+2. <strong>Liquida las deudas más caras</strong> destinando todo el excedente disponible mientras mantienes ese mes intacto.
+3. <strong>Completa los 3 a 6 meses</strong> del fondo definitivo usando el dinero que antes pagaba intereses.
+
+<h2>Los 3 requisitos de una cuenta separada y líquida</h2>
+
+1. <strong>Separación operativa:</strong> mantenlo en una cuenta distinta a la de nómina o gastos diarios, sin tarjeta física en tu cartera ni guardada en tiendas en línea.
+2. <strong>Liquidez en 24 horas hábiles:</strong> evita plazos fijos largos o pagarés bloqueados; usa cuentas a la vista o instrumentos diarios como Bonddia en Cetesdirecto (México) o cuentas remuneradas con FGD (España).
+3. <strong>Bajo riesgo:</strong> nunca metas tu colchón en acciones ni criptoactivos; si ocurre una urgencia durante una caída de mercado, venderás con pérdida.
+
+<h2>Cómo reponer el fondo después de usarlo</h2>
+
+1. <strong>Pausa metas no urgentes</strong> en cuanto pase la crisis (viajes o compras discrecionales).
+2. <strong>Divide el retiro entre 3 y 6 meses:</strong> si usaste $12,000 MXN, aparta de $2,000 a $4,000 MXN al mes de forma automática al cobrar hasta restaurar la cifra.
+3. <strong>Ajusta el piso si cambió tu presupuesto:</strong> si tras el imprevisto subió tu gasto esencial fijo, recalcula la meta total.
+
+<h2>Casos límite que amplían el monto recomendado</h2>
+
+- <strong>Deducibles de seguros:</strong> si tu seguro médico o de auto tiene un deducible de $25,000 MXN, el fondo debe cubrir ese deducible más tus meses base.
+- <strong>Ingresos estacionales o dependientes:</strong> hogares con hijos pequeños, adultos mayores a cargo o ingresos por proyecto requieren entre <strong>6 y 9 meses</strong>.
+- <strong>Vivienda propia antigua:</strong> añade margen para reparaciones estructurales urgentes (plomería, impermeabilización o calentador).
+
+<h2>Errores comunes al construir un fondo de emergencia</h2>
+
+- <strong>Calcularlo sobre el sueldo bruto:</strong> infla artificialmente la meta y desanima al empezar porque incluye impuestos y gastos discrecionales.
+- <strong>Usarlo para compras planeadas o rebajas:</strong> el regreso a clases, las vacaciones o el mantenimiento anual del coche son gastos previsibles que deben ir en un apartado separado, no en el fondo de emergencias.
+- <strong>Dejarlo años en cuenta corriente sin rendimiento:</strong> aunque la prioridad es la liquidez y no la ganancia agresiva, mantenerlo al 0% hace que pierda poder de compra cada año frente a la inflación.
+
+<h2>Preguntas frecuentes (FAQ)</h2>
+
+<h3>¿Para qué sirve exactamente un fondo de emergencia familiar?</h3>
+Sirve únicamente para cubrir imprevistos graves, urgentes e inevitables: pérdida de empleo, fallas críticas en casa o automóvil, y urgencias médicas no cubiertas. No es un fondo para vacaciones ni compras planificadas.
+
+<h3>¿Es mejor empezar con poco o esperar a poder ahorrar mucho?</h3>
+Conviene empezar desde el primer mes aunque sea con una cifra pequeña (por ejemplo $500 o $1,000 MXN por quincena) hacia una meta inicial de <strong>1 mes de gastos esenciales</strong>, en lugar de esperar a tener sobrantes grandes.
+
+<h3>¿Conviene guardar el fondo de emergencia en efectivo en casa?</h3>
+Solo una cantidad mínima para contingencias muy puntuales sin red eléctrica o cajeros. La mayor parte debe permanecer en una entidad financiera regulada para protegerla contra robo, extravío y pérdida por inflación.
+
+<h3>¿Qué hago si tengo deudas con intereses altos en tarjetas?</h3>
+Construye primero un mini-fondo equivalente a <strong>1 mes de gastos esenciales</strong> para evitar seguir usando la tarjeta ante imprevistos, luego liquida las deudas más caras y finalmente completa el fondo de 3 a 6 meses.
+
+<h3>¿Cada cuánto tiempo debo recalcular mi fondo de emergencia?</h3>
+Al menos una vez al año por efecto de la inflación, o de inmediato cuando cambie la estructura de tus gastos esenciales (cambio de renta, nacimiento de un hijo, nuevo dependiente o paso de empleo fijo a independiente).
+
+<h2>Fuentes e Imágenes</h2>
+
+<h3>Fuentes de información</h3>
+- Educación financiera y ahorro para imprevistos (CONDUSEF): [gob.mx/condusef](https://www.gob.mx/condusef)
+- Programa de educación financiera Finanzas para Todos: [finanzasparatodos.es](https://www.finanzasparatodos.es)
+
+<h3>Créditos de imágenes (Wikimedia Commons)</h3>
+- <strong>Portada (`-finance -wealth -savings -security -coin`):</strong> Autor: Free For Commercial Use (FFC) · [Ver archivo en Wikimedia Commons](https://commons.wikimedia.org/wiki/File:-finance_-wealth_-savings_-security_-coin.jpg) · Licencia: <strong>CC BY 2.0</strong>.]]></content:encoded>
+    <excerpt:encoded><![CDATA[Calcula tu fondo de emergencia familiar paso a paso con un ejemplo real, prioriza deudas o ahorro inicial y elige una cuenta líquida.]]></excerpt:encoded>
+    <wp:post_id>10</wp:post_id>
+    <wp:post_date><![CDATA[2026-12-04 12:00:00]]></wp:post_date>
+    <wp:post_name><![CDATA[fondo-de-emergencia-familiar-cuanto-ahorrar]]></wp:post_name>
+    <wp:status><![CDATA[publish]]></wp:status>
+    <wp:post_type><![CDATA[post]]></wp:post_type>
+    <category domain="category" nicename="finanzas"><![CDATA[Finanzas]]></category>
+  </item>  <item>
+    <title>Cómo guardar y usar passkeys en Bitwarden paso a paso</title>
+    <link>https://insightora.blog/articulos/guardar-usar-passkeys-bitwarden/</link>
+    <pubDate>2026-12-04 12:00:00 +0000</pubDate>
+    <dc:creator><![CDATA[insightora]]></dc:creator>
+    <guid isPermaLink="false">https://insightora.blog/?p=11</guid>
+    <description>Configura passkeys en Bitwarden, entiende la extensión PRF para descifrar tu bóveda, evita choques con Windows Hello o Chrome y haz respaldos JSON cifrados.</description>
+    <content:encoded><![CDATA[Las claves de acceso (*passkeys*) reemplazan la contraseña tradicional por un par de llaves criptográficas ligadas al dominio real de cada sitio, lo que bloquea el robo por phishing. Saber <strong>cómo guardar y usar passkeys en Bitwarden</strong> te permite centralizar esas credenciales en tu bóveda cifrada y sincronizarlas entre computadoras y teléfonos sin depender de un solo sistema operativo.
+
+Si todavía no configuras tu cuenta, revisa primero nuestra guía de [cómo usar Bitwarden gratis para guardar contraseñas seguras](/articulos/como-usar-bitwarden-gratis-guardar-contrasenas-seguras/) o explora más tutoriales en [Herramientas](/categoria/herramientas/).
+
+<h2>Guardar passkeys de sitios frente a abrir Bitwarden con passkey</h2>
+
+Bitwarden maneja dos flujos distintos con passkeys y conviene separarlos desde el principio:
+
+| Función | Para qué sirve | Cómo descifra los datos | Requisitos clave |
+| :--- | :--- | :--- | :--- |
+| <strong>Guardar passkeys de terceros</strong> | Almacena accesos de Google, GitHub o Amazon en tu bóveda | Tu bóveda se abre con clave maestra o PIN | Extensión de Bitwarden (plan gratis incluido) |
+| <strong>Entrar a Bitwarden con passkey</strong> | Inicia sesión y abre tu propia bóveda sin clave maestra | Usa la <strong>extensión WebAuthn PRF</strong> | Navegador Chromium + autenticador con PRF |
+
+<h2>Cómo funciona la extensión PRF para descifrar la bóveda</h2>
+
+Una passkey estándar solo prueba tu identidad frente a un servidor, pero no entrega ninguna llave de cifrado local. Como Bitwarden cifra tu bóveda de extremo a extremo, autenticar no basta para leer tus contraseñas guardadas.
+
+Para lograr un acceso completo sin contraseña maestra, Bitwarden emplea la extensión <strong>WebAuthn PRF (*Pseudo-Random Function*)</strong>. Al registrar una passkey en <strong>Ajustes de cuenta > Seguridad > Inicio de sesión con passkeys</strong> con la opción de descifrado activa (*Use for vault encryption*), el autenticador deriva de forma determinista una clave simétrica usando una sal criptográfica. Bitwarden utiliza esa clave para descifrar tu bóveda localmente.
+
+Este descifrado mediante PRF requiere dos condiciones:
+
+1. <strong>Navegador basado en Chromium:</strong> funciona en Google Chrome, Microsoft Edge o Brave. En Firefox o Safari el soporte de PRF puede quedar limitado a autenticación sin descifrado completo.
+2. <strong>Autenticador compatible con PRF:</strong> funciona con llaves físicas FIDO2 recientes (como YubiKey serie 5), Windows Hello en Windows 11 o Touch ID en macOS dentro de Chromium. En Windows 10 suelen existir limitaciones de plataforma.
+
+<h2>Paso 1: Guarda passkeys de sitios web en Bitwarden</h2>
+
+1. Instala la extensión oficial de Bitwarden desde [bitwarden.com/download/](https://bitwarden.com/download/) e inicia sesión.
+2. Entra a <strong>Ajustes > Notificaciones</strong> en la extensión y confirma que esté activa la casilla <strong>Preguntar para guardar y usar passkeys</strong> (*Ask to save and use passkeys*).
+3. En un servicio compatible (como GitHub o Google), entra a seguridad y pulsa <strong>Agregar passkey</strong>.
+4. La extensión interceptará la petición y te permitirá guardarla en un elemento existente o crear uno nuevo con <strong>Guardar passkey</strong>.
+5. En tu próximo acceso, pulsa <strong>Iniciar sesión con passkey</strong> y confirma desde la ventana de Bitwarden.
+
+<h2>Paso 2: Evita que Windows Hello, Chrome o iCloud intercepten el aviso</h2>
+
+Es habitual que al pulsar crear passkey salten antes Windows Hello, el Gestor de contraseñas de Google o iCloud Keychain bloqueando a Bitwarden. Ajusta estos puntos según tu preferencia:
+
+1. <strong>Si quieres que Bitwarden gestione tus passkeys en escritorio:</strong>
+   - En Chrome, abre <strong>Configuración > Autocompletar y contraseñas > Gestor de contraseñas de Google > Configuración</strong> y desactiva el guardado automático y la opción <strong>Usar Windows Hello al rellenar contraseñas</strong> si interfiere.
+   - Si usas *iCloud para Windows* o la extensión *iCloud Passwords* en Chrome/Edge, desmarca contraseñas o desactiva la extensión para evitar diálogos competidores.
+2. <strong>Si deseas usar Windows Hello o tu llave física en sitios concretos:</strong>
+   - Cuando salga el aviso de Bitwarden, pulsa <strong>Usar navegador</strong> en la parte inferior para ceder el turno al diálogo del sistema operativo.
+   - Para no ver el aviso en bancos o portales concretos, añádelos en <strong>Ajustes > Dominios excluidos</strong> dentro de la extensión.
+3. <strong>En teléfonos:</strong> en <strong>Android 14+</strong> y <strong>iOS 17+</strong> selecciona <strong>Bitwarden</strong> en los ajustes del sistema como proveedor de contraseñas y claves de acceso.
+
+<h2>Paso 3: Crea un respaldo JSON cifrado que incluya tus passkeys</h2>
+
+Exportar tu bóveda en `.csv` <strong>descarta todas tus passkeys</strong>. Los datos criptográficos (`fido2Credentials`) solo se guardan en formato <strong>JSON</strong>.
+
+1. Entra a [vault.bitwarden.com](https://vault.bitwarden.com/) y ve a <strong>Herramientas > Exportar bóveda</strong>.
+2. Elige <strong>`.json (Cifrado)`</strong> y selecciona la variante adecuada:
+   - <strong>Restringido a la cuenta (*Account restricted*):</strong> se cifra con la llave interna de esa cuenta exacta. Si borras la cuenta o pierdes acceso, no sirve en una cuenta nueva.
+   - <strong>Protegido con contraseña (*Password protected*):</strong> te pide una contraseña de respaldo independiente. Es la opción recomendada porque puedes restaurarla en cualquier cuenta.
+3. Guarda ese archivo `.json` en un medio seguro y anota su contraseña de exportación en papel junto con tu clave maestra.
+
+<h2>Errores comunes y casos límite</h2>
+
+<h3>Errores comunes con passkeys en Bitwarden</h3>
+- <strong>Guardar la passkey de entrada de Bitwarden dentro de la bóveda:</strong> la passkey para abrir Bitwarden debe vivir fuera (llave USB, Windows Hello o iCloud Keychain), nunca dentro de la bóveda que intentas abrir.
+- <strong>Exportar solo en CSV:</strong> perderás todas tus passkeys y notas seguras al restaurar.
+- <strong>Olvidar la clave maestra en papel:</strong> si cambias de navegador sin tu autenticador PRF, necesitarás tu contraseña maestra y código 2FA.
+
+<h3>Casos límite a considerar</h3>
+- <strong>Firefox o navegadores sin PRF completo:</strong> al iniciar sesión en Bitwarden web con passkey puede pedirte la contraseña maestra al final para descifrar la bóveda.
+- <strong>Portales con atestación estricta de hardware:</strong> algunos bancos exigen llaves físicas FIDO2 certificadas; agrega esos sitios a <strong>Dominios excluidos</strong>.
+
+<h2>Preguntas frecuentes (FAQ)</h2>
+
+<h3>¿Qué es la extensión PRF en las passkeys de Bitwarden?</h3>
+Es una extensión de WebAuthn (*Pseudo-Random Function*) que permite a un autenticador compatible derivar una clave simétrica para descifrar tu bóveda al iniciar sesión en Bitwarden sin escribir la contraseña maestra en navegadores Chromium compatibles.
+
+<h3>¿Sincronizar passkeys en Bitwarden tiene costo adicional?</h3>
+No. Guardar y sincronizar passkeys de terceros en tu bóveda funciona gratis sin límite de dispositivos.
+
+<h3>¿Cómo evito que Windows Hello o Chrome intercepten mis passkeys?</h3>
+Activa <strong>Preguntar para guardar y usar passkeys</strong> en la extensión de Bitwarden y desactiva el uso de Windows Hello para relleno dentro del Gestor de contraseñas de Google en Chrome.
+
+<h3>¿Qué respaldo conserva las passkeys guardadas en Bitwarden?</h3>
+Debes exportar en <strong>JSON cifrado protegido con contraseña</strong> desde Herramientas > Exportar bóveda. Los archivos CSV no incluyen passkeys, y el JSON restringido a la cuenta no sirve si creas una cuenta nueva.
+
+<h3>¿Puedo usar estas passkeys en Android y iPhone?</h3>
+Sí. En Android 14+ e iOS 17+ puedes definir Bitwarden como proveedor de claves de acceso dentro de los ajustes de autocompletado del sistema.
+
+<h2>Fuentes e Imágenes</h2>
+
+<h3>Fuentes de información</h3>
+- Guía oficial de Bitwarden para autocompletar passkeys: [bitwarden.com/help/autofill-passkeys/](https://bitwarden.com/help/autofill-passkeys/)
+- Guía oficial para iniciar sesión con passkeys y PRF: [bitwarden.com/help/login-and-unlock-with-passkeys/](https://bitwarden.com/help/login-and-unlock-with-passkeys/)
+- Documentación oficial sobre exportación cifrada: [bitwarden.com/help/encrypted-export/](https://bitwarden.com/help/encrypted-export/)
+
+<h3>Créditos de imágenes (Wikimedia Commons)</h3>
+- <strong>Portada (`Two-factor authentication on Wikimedia as of 2025`):</strong> Autor: VulcanSphere (captura) / Wikimedia Foundation (interfaz) · [Ver archivo en Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Two-factor_authentication_on_Wikimedia_as_of_2025_screenshot.webp) · Licencia: <strong>CC BY-SA 4.0</strong>.]]></content:encoded>
+    <excerpt:encoded><![CDATA[Configura passkeys en Bitwarden, entiende la extensión PRF para descifrar tu bóveda, evita choques con Windows Hello o Chrome y haz respaldos JSON cifrados.]]></excerpt:encoded>
+    <wp:post_id>11</wp:post_id>
+    <wp:post_date><![CDATA[2026-12-04 12:00:00]]></wp:post_date>
+    <wp:post_name><![CDATA[guardar-usar-passkeys-bitwarden]]></wp:post_name>
+    <wp:status><![CDATA[publish]]></wp:status>
+    <wp:post_type><![CDATA[post]]></wp:post_type>
+    <category domain="category" nicename="herramientas"><![CDATA[Herramientas]]></category>
+  </item>  <item>
+    <title>Cómo leer la nueva etiqueta energética de electrodomésticos</title>
+    <link>https://insightora.blog/articulos/leer-nueva-etiqueta-energetica-electrodomesticos/</link>
+    <pubDate>2026-12-04 12:00:00 +0000</pubDate>
+    <dc:creator><![CDATA[insightora]]></dc:creator>
+    <guid isPermaLink="false">https://insightora.blog/?p=12</guid>
+    <description>Entiende la escala de la A a la G, calcula el gasto en kWh, conoce qué equipos conservan el A+++ y distingue la etiqueta UE de la NOM.</description>
+    <content:encoded><![CDATA[Desde que la Unión Europea retiró los signos `+` (`A+`, `A++`, `A+++`) en su sistema de etiquetado energético, muchas personas se sorprenden al ver que un refrigerador o una lavadora de gama alta luce hoy una letra <strong>C</strong> o <strong>D</strong>. Entender <strong>cómo leer la nueva etiqueta energética de electrodomésticos</strong> evita que descartes un equipo eficiente por confundir escalas y te permite traducir los kilowatt-hora (kWh) a dinero real en tu recibo de luz.
+
+La etiqueta europea reescalada ordena los aparatos estrictamente de la <strong>A</strong> (máxima eficiencia, verde oscuro) a la <strong>G</strong> (menor eficiencia, rojo), dejando la clase A casi vacía al principio para dar margen a futuras mejoras de ingeniería. Si quieres cruzar estos datos con tu factura, revisa nuestra guía sobre [consumo eléctrico en el hogar](/articulos/como-reducir-consumo-electrico-hogar-electrodomesticos/) y más contenidos en [Hogar](/categoria/hogar/).
+
+<h2>Equivalencia aproximada entre la escala antigua y la actual</h2>
+
+El cambio de letra no significa que el electrodoméstico consuma más energía que antes; solo endurece los requisitos de cálculo y vuelve a separar a los modelos más avanzados del resto.
+
+| Etiqueta antigua | Escala actual (A a G) | Qué indica al comparar modelos |
+| :--- | :--- | :--- |
+| <strong>A+++</strong> | <strong>B</strong>, <strong>C</strong> o <strong>D</strong> (según categoría) | Sigue siendo un equipo de muy bajo consumo |
+| <strong>A++</strong> | <strong>D</strong> o <strong>E</strong> | Eficiencia media-alta dentro de su segmento |
+| <strong>A+</strong> | <strong>F</strong> o <strong>G</strong> | Consumo sensiblemente mayor en vida útil |
+
+<h2>Qué categorías usan la escala A–G y cuáles conviven con la anterior</h2>
+
+En Europa, el cambio comenzó en marzo de 2021 para <strong>refrigeradores, congeladores, lavadoras, lavasecadoras, lavavajillas, pantallas y fuentes de luz</strong>, y en julio de 2025 se sumaron las <strong>secadoras domésticas</strong>.
+
+Sin embargo, todavía conviven en tienda categorías que mantienen la escala anterior con signos `+` (`A+++`, `A++`, `A+`): <strong>hornos domésticos, campanas extractoras, aires acondicionados y calentadores de agua</strong>. Por eso es habitual ver una lavadora clase B junto a un aire acondicionado `A++`; usan escalas distintas.
+
+<h2>Contraste clave: UE (EPREL) frente a NOM / CONUEE en México</h2>
+
+| Aspecto | Etiqueta europea (UE / EPREL) | Etiqueta amarilla en México (NOM / CONUEE) |
+| :--- | :--- | :--- |
+| <strong>Formato visual</strong> | Escala de <strong>A</strong> a <strong>G</strong> (o A+++ en categorías pendientes) | Fondo amarillo obligatorio regulado por <strong>NOM-ENER</strong> |
+| <strong>Criterio</strong> | Clasifica la eficiencia dentro de la escala europea | Compara el equipo frente al límite máximo de la NOM |
+| <strong>Dato clave</strong> | kWh/año o por <strong>100 ciclos Eco</strong> + <strong>QR</strong> a EPREL | Consumo anual (kWh/año) + <strong>% de ahorro</strong> vs. norma |
+
+En México, algunos equipos importados muestran en caja o web europea la letra A–G, pero en punto de venta la referencia obligatoria es la <strong>etiqueta amarilla de CONUEE/NOM</strong>, vigilada por PROFECO.
+
+<h2>Ejemplo numérico: cómo convertir kWh a dinero real</h2>
+
+La letra por sí sola no indica cuánto pagarás en el recibo. Multiplica los kWh anuales de la etiqueta por tu tarifa promedio por kilowatt-hora (`kWh × precio kWh`).
+
+Compara dos refrigeradores familiares de 320 litros de capacidad:
+1. <strong>Modelo 1 (clase C actual):</strong> marca <strong>140 kWh/año</strong>.
+2. <strong>Modelo 2 (clase F actual):</strong> marca <strong>260 kWh/año</strong>.
+
+La brecha es de <strong>120 kWh al año</strong>. Con una tarifa ilustrativa de <strong>$3.50 MXN/kWh</strong> (frecuente en escalón intermedio-excedente en México), el Modelo 1 gasta <strong>$490 MXN/año</strong> y el Modelo 2 gasta <strong>$910 MXN/año</strong>: ahorras <strong>$420 MXN anuales</strong> (<strong>$4,200 MXN en 10 años</strong>). Con una tarifa europea orientativa de <strong>0.20 EUR/kWh</strong>, esos 120 kWh equivalen a <strong>24 EUR/año</strong> (240 EUR en diez años). Revisa el precio real por kWh en tu último recibo antes de decidir.
+
+<h2>Los 4 bloques que debes revisar en la etiqueta</h2>
+
+1. <strong>Letra y escala vigente:</strong> verifica si la etiqueta llega de la A a la G (nueva) o si todavía muestra `A+++` (antigua).
+2. <strong>Consumo en kWh:</strong> en refrigeradores viene por año; en lavadoras y lavavajillas figura por cada <strong>100 ciclos</strong> usando el programa <strong>Eco</strong>.
+3. <strong>Código QR de EPREL (en modelos UE):</strong> al escanearlo abres la ficha pública europea del fabricante con medidas exactas, ruido y datos de reparabilidad o repuestos.
+4. <strong>Iconos inferiores:</strong> revisa capacidad real (litros o kilos), litros de agua por ciclo y emisión de ruido en decibelios (dB), clave si la cocina está abierta al salón.
+
+<h2>Casos límite y errores comunes</h2>
+
+- <strong>Comparar letras entre tamaños distintos:</strong> un refrigerador pequeño de 180 litros clase E puede gastar menos electricidad al año que uno doble puerta de 550 litros clase C. Divide los `kWh/año` entre los litros o kilos para comparar con justicia.
+- <strong>Usar ciclos rápidos o agua caliente:</strong> las cifras de lavado en etiqueta asumen programa <strong>Eco</strong>. Si lavas siempre a 60 °C o en modo rápido, el gasto real subirá.
+- <strong>Saldos o segunda mano:</strong> en modelos de temporadas pasadas aún conviven etiquetas viejas junto a nuevas; revisa el año de fabricación y prioriza siempre el dato numérico en kWh.
+- <strong>Salto de escalón tarifario:</strong> en tarifas escalonadas como en México, sumar 120 kWh anuales cerca del límite del subsidio puede empujar consumo a tarifa excedente o DAC.
+
+<h2>Preguntas frecuentes (FAQ)</h2>
+
+<h3>¿Un electrodoméstico clase C actual gasta más que un A+++ antiguo?</h3>
+No. La máquina puede tener exactamente la misma eficiencia o incluso mejor; lo que cambió fue el reescalado europeo para exigir más y volver a dejar espacio libre en las letras A y B.
+
+<h3>¿Qué muestra el código QR de la etiqueta energética europea?</h3>
+Conecta directamente con la base oficial <strong>EPREL</strong> de la Comisión Europea para consultar la ficha técnica oficial del modelo exacto, sus dimensiones, consumo medido en laboratorio y disponibilidad de piezas.
+
+<h3>¿Cómo comparo dos modelos en México si solo traen etiqueta amarilla NOM?</h3>
+Observa dos datos en la etiqueta amarilla: el <strong>consumo anual en kWh/año</strong> (mientras menor sea entre modelos de igual capacidad, mejor) y la barra inferior de <strong>ahorro porcentual respecto al límite máximo</strong> que exige la NOM-ENER.
+
+<h3>¿Por qué las lavadoras ahora muestran kWh por 100 ciclos en vez de consumo anual?</h3>
+Porque cada hogar pone la lavadora un número distinto de veces por semana. Medir por <strong>100 ciclos</strong> en programa Eco permite estimar tu gasto real según cuántas cargas haces en tu casa.
+
+<h3>¿Conviene pagar mucho más por una clase A frente a una clase C?</h3>
+Depende de la diferencia de kWh al año y de tu tarifa eléctrica. Multiplica los kWh que ahorras al año por el precio de tu kWh y por la vida útil del aparato (8 a 12 años) para saber si recuperas la diferencia de precio en tienda.
+
+<h2>Fuentes e Imágenes</h2>
+
+<h3>Fuentes de información</h3>
+- Portal oficial de la Comisión Europea sobre etiquetado energético y EPREL: [energy-efficient-products.ec.europa.eu/ecodesign-and-energy-label/product-list/fridges-and-freezers_en](https://energy-efficient-products.ec.europa.eu/ecodesign-and-energy-label/product-list/fridges-and-freezers_en)
+- Información oficial sobre etiquetado energético en España (MITECO): [miteco.gob.es/es/energia/eficiencia/etiquetado-y-vigilancia/etiquetado-energetico.html](https://www.miteco.gob.es/es/energia/eficiencia/etiquetado-y-vigilancia/etiquetado-energetico.html)
+- Guía de CONUEE sobre la etiqueta amarilla de eficiencia energética NOM: [gob.mx/conuee](https://www.gob.mx/conuee)
+
+<h3>Créditos de imágenes (Wikimedia Commons)</h3>
+- <strong>Portada (`EU washing machines label`):</strong> Autor: Comisión Europea · [Ver archivo en Wikimedia Commons](https://commons.wikimedia.org/wiki/File:EU_washing_machines_label.jpg) · Licencia: <strong>Attribution</strong>.]]></content:encoded>
+    <excerpt:encoded><![CDATA[Entiende la escala de la A a la G, calcula el gasto en kWh, conoce qué equipos conservan el A+++ y distingue la etiqueta UE de la NOM.]]></excerpt:encoded>
+    <wp:post_id>12</wp:post_id>
+    <wp:post_date><![CDATA[2026-12-04 12:00:00]]></wp:post_date>
+    <wp:post_name><![CDATA[leer-nueva-etiqueta-energetica-electrodomesticos]]></wp:post_name>
+    <wp:status><![CDATA[publish]]></wp:status>
+    <wp:post_type><![CDATA[post]]></wp:post_type>
+    <category domain="category" nicename="hogar"><![CDATA[Hogar]]></category>
+  </item>  <item>
+    <title>5 herramientas de IA gratis para automatizar tareas repetitivas en tu trabajo</title>
+    <link>https://insightora.blog/articulos/mejores-herramientas-ia-gratis-automatizar-tareas/</link>
+    <pubDate>2026-12-03 12:00:00 +0000</pubDate>
+    <dc:creator><![CDATA[insightora]]></dc:creator>
+    <guid isPermaLink="false">https://insightora.blog/?p=13</guid>
+    <description>Comparativa real de herramientas de inteligencia artificial gratuitas (Make, n8n, Perplexity, NotebookLM y Claude) para ahorrar horas cada semana.</description>
+    <content:encoded><![CDATA[La mayoría de la gente usa la inteligencia artificial solo para hacer preguntas sueltas en un chat. El verdadero ahorro de tiempo aparece cuando dejas de copiar y pegar información entre aplicaciones y conectas herramientas que trabajan solas.
+
+Aquí tienes cinco herramientas gratuitas (o con planes gratuitos muy amplios) que puedes empezar a usar hoy sin saber programar.
+
+<h2>Comparativa rápida: qué resuelve cada una</h2>
+
+| Herramienta | Para qué sirve | Límite del plan gratuito |
+| --- | --- | --- |
+| <strong>Make</strong> | Conectar apps visualmente (ej. Gmail → Drive → WhatsApp) | 1,000 operaciones al mes |
+| <strong>n8n</strong> | Flujos avanzados con nodos de IA y lógica condicional | Plan Cloud limitado / Gratis ilimitado en servidor propio |
+| <strong>Perplexity AI</strong> | Investigar temas con fuentes reales citadas | Búsquedas ilimitadas básicas + búsquedas Pro diarias |
+| <strong>Google NotebookLM</strong> | Chatear y resumir tus propios PDFs, notas y enlaces | 100% gratuito |
+| <strong>Claude</strong> | Redactar textos naturales y analizar documentos largos | Uso diario con límite por mensajes |
+
+![Espacio de trabajo moderno con laptop y notas](https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80)
+*Foto de [Christopher Gower](https://unsplash.com/@cgower) en Unsplash.*
+
+<h2>1. Make: conecta tus aplicaciones sin código</h2>
+
+Si pasas tiempo bajando facturas del correo, subiéndolas a Google Drive y anotando los montos en una hoja de cálculo, <strong>Make</strong> elimina ese trabajo. Su editor visual funciona por bloques: eliges un disparador (por ejemplo, *"cuando llegue un correo con adjunto"*) y defines qué pasa después. Su plan gratuito de 1,000 operaciones mensuales alcanza de sobra para automatizaciones personales o de un negocio pequeño.
+
+<h2>2. n8n: control total para flujos con IA</h2>
+
+<strong>n8n</strong> es similar a Make, pero está pensado para flujos más complejos donde necesitas decisiones condicionales o agentes de IA. Si tienes un servidor propio (o usas Docker en tu computadora), puedes correrlo de forma gratuita sin límites de ejecuciones.
+
+<h2>3. Google NotebookLM: tu asistente para estudiar o analizar PDFs</h2>
+
+En lugar de subir un PDF largo a un chat genérico y esperar que no invente datos, <strong>NotebookLM</strong> te deja crear cuadernos privados con tus propios documentos, páginas web y videos de YouTube. Solo responde usando tus fuentes y te muestra exactamente de qué párrafo sacó cada dato.
+
+<h2>4. Perplexity AI: investigación en minutos</h2>
+
+Cuando necesitas datos actuales, comparativas o fuentes verificables, <strong>Perplexity</strong> busca en internet en tiempo real y te entrega un resumen con enlaces directos a cada sitio consultado. Ahorra el tiempo de abrir diez pestañas distintas para contrastar información.
+
+<h2>5. Claude: redacción clara y sin tono robótico</h2>
+
+Para redactar correos difíciles, propuestas o resúmenes ejecutivos, <strong>Claude</strong> suele producir textos más naturales y directos que otros asistentes, además de manejar muy bien documentos extensos en su ventana de contexto.
+
+![Persona trabajando con herramientas digitales](https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=80)
+*Foto de [John Schnobrich](https://unsplash.com/@johnschnobrich) en Unsplash.*
+
+<h2>Cómo empezar sin abrumarte</h2>
+
+No intentes instalar las cinco herramientas el mismo día. Elige <strong>una sola tarea</strong> que repitas todas las semanas y resuélvela primero:
+- Si pierdes tiempo buscando datos: empieza con <strong>Perplexity</strong>.
+- Si tienes muchos PDFs o apuntes: usa <strong>NotebookLM</strong>.
+- Si mueves archivos o datos entre apps: arma tu primer flujo en <strong>Make</strong>.
+
+---
+
+<h2>Fuentes e imágenes</h2>
+- <strong>Planes y características oficiales:</strong> [Make](https://www.make.com/), [n8n](https://n8n.io/), [Google NotebookLM](https://notebooklm.google.com/), [Perplexity AI](https://www.perplexity.ai/) y [Claude](https://claude.ai/).
+- <strong>Imágenes:</strong> [Christopher Gower en Unsplash](https://unsplash.com/@cgower) y [John Schnobrich en Unsplash](https://unsplash.com/@johnschnobrich).]]></content:encoded>
+    <excerpt:encoded><![CDATA[Comparativa real de herramientas de inteligencia artificial gratuitas (Make, n8n, Perplexity, NotebookLM y Claude) para ahorrar horas cada semana.]]></excerpt:encoded>
+    <wp:post_id>13</wp:post_id>
+    <wp:post_date><![CDATA[2026-12-03 12:00:00]]></wp:post_date>
+    <wp:post_name><![CDATA[mejores-herramientas-ia-gratis-automatizar-tareas]]></wp:post_name>
+    <wp:status><![CDATA[publish]]></wp:status>
+    <wp:post_type><![CDATA[post]]></wp:post_type>
+    <category domain="category" nicename="ia-y-productividad"><![CDATA[IA y Productividad]]></category>
+  </item>  <item>
+    <title>Paneles solares en casa: cuánto cuestan en México, cómo calcularlos y cuándo sí convienen</title>
+    <link>https://insightora.blog/articulos/paneles-solares-casa-cuanto-cuestan-cuando-convienen/</link>
+    <pubDate>2026-12-03 12:00:00 +0000</pubDate>
+    <dc:creator><![CDATA[insightora]]></dc:creator>
+    <guid isPermaLink="false">https://insightora.blog/?p=14</guid>
+    <description>Precios reales en pesos mexicanos por tamaño de sistema, fórmula sencilla para calcular paneles con tu recibo de CFE, límites de tarifa DAC y retorno de inversión.</description>
+    <content:encoded><![CDATA[Instalar paneles solares en casa suele presentarse como una solución mágica para dejar de pagar luz, pero la realidad financiera depende casi por completo de cuánto pagas hoy por cada kilowatt-hora y de tu tarifa eléctrica. Si estás en tarifa subsidiada básica, un sistema solar puede tardar más de 8 años en recuperarse; en cambio, si caíste en Tarifa DAC (Doméstica de Alto Consumo), la inversión se paga sola en mucho menos tiempo.
+
+En esta guía tienes los precios orientativos reales en México, la fórmula sencilla para calcular cuántos paneles necesitas con tu recibo de CFE, cómo saber si estás cerca de la tarifa DAC según tu ciudad y qué exigirle al instalador.
+
+<h2>¿Cuánto cuesta instalar paneles solares en México?</h2>
+
+En sistemas residenciales interconectados a la red con instalación completa (paneles, inversor, estructura de aluminio, cableado solar, protecciones eléctricas y trámite ante CFE), el costo promedio en México ronda entre <strong>\$18,000 y \$25,000 MXN por cada kWp instalado</strong>. El costo por watt disminuye conforme aumenta el tamaño del sistema.
+
+*Nota: Precios orientativos de mercado en México para sistemas con paneles Tier-1 de 550 W. El monto final varía según el tipo de inversor, el techo y la distancia del cableado.*
+
+| Tamaño del sistema | Potencia instalada | Inversión estimada en MXN | Generación bimestral aproximada | Ahorro anual estimado en Tarifa DAC | Retorno de inversión |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| <strong>4 paneles de 550 W</strong> | 2.2 kWp | \$45,000 a \$60,000 | 520 a 600 kWh | \$18,000 a \$22,000 | 2.5 a 3.0 años (si sales de DAC) |
+| <strong>6 paneles de 550 W</strong> | 3.3 kWp | \$65,000 a \$85,000 | 780 a 900 kWh | \$26,000 a \$32,000 | 2.5 a 3.2 años |
+| <strong>8 paneles de 550 W</strong> | 4.4 kWp | \$85,000 a \$115,000 | 1,050 a 1,200 kWh | \$36,000 a \$44,000 | 2.4 a 3.1 años |
+| <strong>12 paneles de 550 W</strong> | 6.6 kWp | \$125,000 a \$165,000 | 1,580 a 1,800 kWh | \$54,000 a \$65,000 | 2.3 a 3.0 años |
+
+<h3>Cómo se calcula el retorno real</h3>
+
+La cuenta transparente es muy simple: <strong>divide la inversión total entre el ahorro anual en tus recibos</strong>.
+
+Por ejemplo, si un hogar en Tarifa DAC paga <strong>\$6,200 MXN al bimestre</strong> (\$37,200 MXN al año) e instala un sistema de 8 paneles de <strong>\$95,000 MXN</strong> que baja su recibo al cargo fijo mínimo (alrededor de \$150 MXN al bimestre, o \$900 MXN al año), su ahorro anual neto es de <strong>\$36,300 MXN</strong>. Al dividir 95,000 entre 36,300, el sistema se paga solo en <strong>2.6 años</strong>.
+
+En contraste, si ese mismo hogar pagara <strong>\$750 MXN al bimestre</strong> con subsidio (\$4,500 MXN al año), un sistema de 4 paneles de <strong>\$50,000 MXN</strong> ahorraría máximo <strong>\$3,600 MXN al año</strong>, tardando casi <strong>14 años</strong> en recuperarse.
+
+<h2>Tarifa DAC: el factor que decide si te conviene o no</h2>
+
+Un error frecuente es creer que la Tarifa DAC empieza igual en todo el país. En realidad, CFE define el límite de Alto Consumo según la temperatura media mínima de verano de cada ciudad, dividiendo las tarifas domésticas de la <strong>1 a la 1F</strong>:
+
+* <strong>Tarifa 1 (zonas templadas como CDMX o el centro):</strong> El límite mensual promedio es de <strong>250 kWh al mes</strong> (500 kWh al bimestre).
+* <strong>Tarifas 1C a 1F (zonas cálidas como Monterrey, Mérida, Hermosillo o Mexicali):</strong> El límite sube progresivamente desde <strong>850 kWh al mes</strong> en 1C hasta <strong>2,500 kWh al mes</strong> en 1F.
+
+<strong>Cómo saber si estás en riesgo hoy:</strong> Revisa el apartado *Tarifa* en la esquina superior izquierda de tu recibo de CFE y observa tu historial de los últimos 12 meses. Si tu promedio supera el límite de tu tarifa local, CFE te reclasifica automáticamente a DAC sin subsidio.
+
+<h2>Cómo calcular cuántos paneles necesitas con tu recibo</h2>
+
+Suma los kWh consumidos de tus últimos 6 bimestres y divídelos entre 365 días para obtener tu consumo diario promedio. Después aplica esta operación:
+
+<strong>Paneles necesarios = Consumo diario en kWh ÷ (Potencia del panel en kW × Horas Solar Pico × 0.80)</strong>
+
+* <strong>Potencia del panel:</strong> 0.55 kW para un panel de 550 W, o 0.60 kW para uno de 600 W.
+* <strong>Horas Solar Pico:</strong> En México promedian entre <strong>4.5 y 5.8 horas diarias</strong> de radiación útil según la región, de acuerdo con datos de irradiación solar de [NREL](https://www.nrel.gov/grid/solar-resource/renewable-resource-data.html).
+* <strong>Factor 0.80:</strong> Descuenta pérdidas reales por calor en el techo, cableado, polvo y eficiencia del inversor.
+
+<strong>Ejemplo práctico:</strong> Un consumo de 1,100 kWh al bimestre equivale a 18.3 kWh al día. Con 5.0 Horas Solar Pico y paneles de 0.55 kW, multiplicamos 0.55 × 5.0 × 0.80 = 2.2. Al dividir 18.3 entre 2.2 obtenemos 8.3, por lo que necesitas <strong>8 o 9 paneles de 550 W</strong>.
+
+<h3>Caso práctico: cómo cambia tu recibo CFE antes y después</h3>
+
+Así se refleja un bimestre real en Tarifa DAC antes y después de instalar un sistema de 8 paneles (4.4 kWp) que genera alrededor de 1,100 kWh al bimestre:
+
+| Concepto en el recibo CFE | Antes (Sin paneles) | Después (Con 8 paneles y medidor bidireccional) |
+| :--- | :--- | :--- |
+| <strong>Consumo medido de la red</strong> | 1,100 kWh | 420 kWh (uso nocturno) |
+| <strong>Energía inyectada de día</strong> | 0 kWh | 680 kWh |
+| <strong>Diferencia neta a pagar</strong> | 1,100 kWh (tarifa DAC) | 0 kWh (saldo a favor de 260 kWh en bolsa) |
+| <strong>Total a pagar en el recibo</strong> | <strong>\$6,200 MXN aprox.</strong> | <strong>\$140 MXN aprox.</strong> (solo cargo fijo de suministro) |
+
+![Paneles solares fotovoltaicos instalados sobre techo residencial](https://upload.wikimedia.org/wikipedia/commons/5/56/Solar_panel_roof_6th_St.jpg)
+
+<h2>Interconectado vs. Baterías, e Inversor Central vs. Microinversores</h2>
+
+<h3>1. ¿Conviene poner baterías?</h3>
+* <strong>Sistema interconectado a CFE (recomendado en ciudad):</strong> No lleva baterías. De día envías tu excedente a la red mediante un medidor bidireccional y de noche tomas energía de CFE; al final del bimestre solo pagas la diferencia neta más el cargo fijo. Es mucho más económico y durable.
+* <strong>Sistema aislado con baterías:</strong> Solo se justifica en ranchos o zonas sin red eléctrica. Las baterías duplican o triplican el costo y duran entre 5 y 10 años, frente a más de 25 años de los paneles.
+
+<h3>2. Inversor central vs. Microinversores</h3>
+* <strong>Inversor central:</strong> Todos los paneles se conectan en serie a un solo equipo en la pared. Es más económico, pero si un tinaco o árbol da sombra a un solo panel, cae la producción de toda la cadena.
+* <strong>Microinversores:</strong> Cada panel tiene su propio inversor independiente debajo. Cuestan entre 15% y 20% más, pero evitan que las sombras parciales afecten al resto del techo y facilitan ampliar el sistema en el futuro.
+
+<h2>Financiamiento, impuestos y certificaciones en México</h2>
+
+* <strong>Financiamiento FIDE:</strong> El Fideicomiso para el Ahorro de Energía Eléctrica ofrece créditos con tasa preferencial para sistemas fotovoltaicos residenciales y comerciales; puedes consultar sus programas vigentes en [fide.org.mx](https://www.fide.org.mx/?page_id=15316).
+* <strong>Beneficio fiscal para actividad empresarial:</strong> Si estás dado de alta ante el SAT como Persona Física con Actividad Empresarial o Persona Moral e instalas paneles para tu negocio u oficina deducible, el <strong>Artículo 34 de la Ley del ISR</strong> permite deducir hasta el 100% de la inversión en equipo de energía renovable en un solo ejercicio.
+* <strong>Certificación del instalador:</strong> Exige que el personal técnico cuente con certificación en el estándar <strong>EC0586.01</strong> ante CONOCER, protecciones eléctricas de corriente directa y alterna, y trámite oficial de [Generación Distribuida ante CFE](https://www.cfe.gob.mx/Casa/InformacionCliente/Pages/Generacion-Distribuida.aspx). El cambio a medidor bidireccional suele tardar entre <strong>2 y 6 semanas</strong> tras la instalación.
+
+<h2>Costos ocultos y mantenimiento real a largo plazo</h2>
+
+Para que tu cálculo a 25 años sea realista, considera tres gastos que muchas cotizaciones omiten:
+
+* <strong>Reemplazo del inversor central:</strong> Mientras los paneles Tier-1 duran más de 25 años (con una degradación estándar cercana al 0.5% anual), un inversor central suele requerir reemplazo o mantenimiento mayor entre los 10 y 12 años de uso.
+* <strong>Adecuación eléctrica previa:</strong> Si tu centro de carga es antiguo o carece de varilla de tierra física, deberás cubrir esa adecuación antes de la interconexión.
+* <strong>Limpieza periódica:</strong> En zonas con polvo o poca lluvia, limpiar los paneles con agua (sin jabones abrasivos) cada 3 a 6 meses evita pérdidas de generación del 5% al 10%.
+
+<h2>Preguntas frecuentes</h2>
+
+<h3>¿Si pongo paneles solares mi recibo llega en \$0 pesos?</h3>
+No. En sistemas interconectados siempre se cobra el cargo fijo mínimo de suministro por estar conectado a la red de CFE (aproximadamente \$50 a \$150 MXN bimestrales según tarifa), incluso si generas el 100% de tu consumo.
+
+<h3>¿Qué pasa si un mes genero más electricidad de la que consumo?</h3>
+Ese saldo a favor en kWh se acumula en tu medidor bidireccional como bolsa de energía y CFE te lo abona automáticamente en los bimestres siguientes hasta por 12 meses.
+
+<div style="font-size: 0.78rem; opacity: 0.72; margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid rgba(128,128,128,0.2);">
+<p><strong>Referencias:</strong> <a href="https://www.cfe.gob.mx/Casa/InformacionCliente/Pages/Generacion-Distribuida.aspx" target="_blank" rel="noopener">CFE Generación Distribuida</a> · <a href="https://www.fide.org.mx/?page_id=15316" target="_blank" rel="noopener">FIDE Sistemas Fotovoltaicos</a> · <a href="https://www.nrel.gov/grid/solar-resource/renewable-resource-data.html" target="_blank" rel="noopener">NREL Irradiación Solar</a></p>
+<p><strong>Créditos de imagen:</strong> Portada por PhilippN (CC BY-SA 3.0) · Techo residencial por Downtowngal (CC BY-SA 3.0).</p>
+</div>]]></content:encoded>
+    <excerpt:encoded><![CDATA[Precios reales en pesos mexicanos por tamaño de sistema, fórmula sencilla para calcular paneles con tu recibo de CFE, límites de tarifa DAC y retorno de inversión.]]></excerpt:encoded>
+    <wp:post_id>14</wp:post_id>
+    <wp:post_date><![CDATA[2026-12-03 12:00:00]]></wp:post_date>
+    <wp:post_name><![CDATA[paneles-solares-casa-cuanto-cuestan-cuando-convienen]]></wp:post_name>
+    <wp:status><![CDATA[publish]]></wp:status>
+    <wp:post_type><![CDATA[post]]></wp:post_type>
+    <category domain="category" nicename="hogar"><![CDATA[Hogar]]></category>
+  </item>  <item>
+    <title>Cómo usar propiedades YAML y Bases en Obsidian</title>
+    <link>https://insightora.blog/articulos/propiedades-yaml-bases-obsidian/</link>
+    <pubDate>2026-12-04 12:00:00 +0000</pubDate>
+    <dc:creator><![CDATA[insightora]]></dc:creator>
+    <guid isPermaLink="false">https://insightora.blog/?p=15</guid>
+    <description>Aprende a escribir propiedades YAML en Obsidian, dominar la sintaxis de archivos .base y bloques base, y crear vistas en tabla, tarjetas o lista.</description>
+    <content:encoded><![CDATA[Acumular cientos de notas en Markdown pierde utilidad cuando no puedes filtrar proyectos vencidos ni ordenar entregas por fecha o prioridad. Aprender <strong>cómo usar propiedades YAML y Bases en Obsidian</strong> te permite convertir cualquier carpeta en vistas de tabla, tarjetas o tablero de forma nativa, sin instalar plugins de terceros ni escribir consultas complejas.
+
+Si te interesa organizar tu trabajo diario con otras apps, revisa [Herramientas](/categoria/herramientas/) o nuestra guía sobre [cómo usar fórmulas 2.0 en Notion con ejemplos](/articulos/como-usar-formulas-2-notion/).
+
+<h2>Obsidian Bases frente a Dataview: qué cambia</h2>
+
+| Aspecto | Obsidian Bases (Nativo) | Dataview (Plugin comunidad) |
+| :--- | :--- | :--- |
+| <strong>Instalación</strong> | Integrado en Obsidian | Requiere plugin externo |
+| <strong>Edición directa</strong> | Permite editar celdas YAML desde la tabla | Solo lectura en tablas estándar |
+| <strong>Configuración</strong> | Interfaz visual + YAML en `.base` | Consultas en DQL o JavaScript |
+| <strong>Vistas nativas</strong> | Tabla, tarjetas, lista, kanban y mapa | Tablas y listas en texto |
+
+<h2>Paso 1: Tipos de propiedades YAML y bloque real</h2>
+
+Las <strong>Propiedades</strong> (*Properties*) se colocan en la parte superior de cada nota entre dos líneas de tres guiones (`---`). Puedes insertarlas con `Ctrl + ;` (`Cmd + ;` en Mac) o editarlas en modo fuente. Obsidian admite seis tipos nativos además de campos especiales como `tags` y `aliases`:
+
+| Tipo | Ejemplo YAML | Uso en Bases |
+| :--- | :--- | :--- |
+| <strong>Texto (`Text`)</strong> | `estado: en-curso` | Categorías, estados o enlaces `"[[Nota]]"` |
+| <strong>Lista (`List`)</strong> | `tags: [proyecto, web]` | Múltiples etiquetas o responsables |
+| <strong>Número (`Number`)</strong> | `presupuesto: 1850` | Montos, puntuaciones y fórmulas |
+| <strong>Casilla (`Checkbox`)</strong> | `aprobado: true` | Filtros binarios (`true` / `false`) |
+| <strong>Fecha (`Date`)</strong> | `entrega: 2026-12-22` | Orden cronológico `AAAA-MM-DD` |
+| <strong>Fecha y hora (`Date & time`)</strong> | `revision: 2026-12-04T09:30:00` | Marca temporal ISO completa |
+
+Copia este bloque YAML real al inicio de una nota de proyecto:
+
+```yaml
+---
+titulo: "Rediseño web Q4"
+estado: en-curso
+prioridad: 1
+presupuesto: 1850
+aprobado: true
+entrega: 2026-12-22
+revision: 2026-12-04T09:30:00
+responsables:
+  - "[[Ana López]]"
+  - "[[Carlos Ruiz]]"
+tags:
+  - proyecto
+  - web
+---
+```
+
+Usa siempre nombres exactos en minúsculas y sin tildes (`estado`, `entrega`). Si mezclas `Estado` y `status`, Bases creará dos columnas separadas.
+
+<h2>Paso 2: Activa Bases y usa archivo `.base` o bloque `base`</h2>
+
+1. Entra a <strong>Ajustes > Plugins principales</strong> y activa <strong>Bases</strong>.
+2. Crea la vista mediante cualquiera de estos dos métodos nativos:
+   - <strong>Archivo `.base`:</strong> ejecuta <strong>Bases: Create new base</strong> desde la paleta de comandos para guardar un archivo independiente (por ejemplo, `Proyectos.base`), reutilizable en cualquier nota con `![[Proyectos.base]]`.
+   - <strong>Bloque `base`:</strong> inserta un bloque cercado etiquetado como `base` directo dentro de una nota Markdown para mostrar la vista ahí mismo sin crear otro archivo.
+
+<h2>Paso 3: Sintaxis completa de `.base` y tipos de vistas</h2>
+
+Tanto los archivos `.base` como los bloques `base` usan la misma estructura YAML con cinco claves posibles: `filters`, `formulas`, `properties`, `summaries` y `views`.
+
+````markdown
+```base
+filters:
+  and:
+    - file.hasTag("proyecto")
+    - aprobado == true
+    - not:
+        - file.inFolder("Archivo")
+
+formulas:
+  costo_prioridad: "(presupuesto / prioridad).toFixed(0)"
+
+properties:
+  file.name:
+    displayName: "Nota"
+  estado:
+    displayName: "Estado"
+  presupuesto:
+    displayName: "Presupuesto"
+  formula.costo_prioridad:
+    displayName: "Índice"
+
+summaries:
+  presupuesto: Sum
+
+views:
+  - type: table
+    name: "Activos"
+    filters:
+      and:
+        - 'estado != "completado"'
+    groupBy:
+      property: estado
+      direction: ASC
+    order:
+      - file.name
+      - estado
+      - entrega
+      - presupuesto
+      - formula.costo_prioridad
+    summaries:
+      presupuesto: Sum
+  - type: cards
+    name: "Tarjetas"
+    order:
+      - file.name
+      - estado
+      - entrega
+```
+````
+
+Dentro de `views` puedes alternar entre cinco diseños cambiando el campo `type`:
+
+- <strong>`table`:</strong> muestra notas como filas y propiedades, atributos (`file.name`, `file.folder`, `file.mtime`) o fórmulas (`formula.*`) como columnas editables.
+- <strong>`cards`:</strong> presenta las notas en cuadrícula visual, ideal para catálogos o libros con imagen de portada.
+- <strong>`list`:</strong> genera listas con viñetas o numeración junto a propiedades clave.
+- <strong>`kanban`:</strong> organiza notas en columnas agrupadas por estado o prioridad.
+- <strong>`map`:</strong> ubica notas como pines geográficos usando coordenadas (requiere instalar el plugin oficial Maps).
+
+<h2>Errores comunes y casos límite</h2>
+
+<h3>Errores comunes al trabajar con YAML y Bases</h3>
+- <strong>Escribir texto antes del primer `---`:</strong> el bloque YAML debe iniciar en la línea 1 del archivo. Si dejas un título o salto arriba, Obsidian no detectará propiedades.
+- <strong>Poner símbolos o comas en números:</strong> escribe `1850` o `1850.50`, nunca `"$1,850"`, o Bases lo tratará como texto y fallarán las sumas en `summaries`.
+- <strong>Confundir filtros globales con filtros de vista:</strong> la clave `filters` en la raíz aplica a todas las pestañas; para filtrar solo una pestaña, coloca `filters` dentro del bloque de esa vista bajo `views`.
+
+<h3>Casos límite a considerar</h3>
+- <strong>Enlaces internos dentro del YAML:</strong> los wikilinks como `"[[Ana López]]"` requieren comillas dobles porque los corchetes sin comillas definen listas en YAML.
+- <strong>Bóvedas con miles de archivos:</strong> como Bases evalúa toda la bóveda por defecto, empieza siempre `filters` con `file.inFolder("Carpeta")` o `file.hasTag("etiqueta")` para mantener la carga rápida.
+- <strong>Convivencia con Dataview:</strong> ambos leen el mismo YAML estándar de tus notas, así que puedes migrar de forma gradual sin tocar tus archivos existentes.
+
+<h2>Preguntas frecuentes (FAQ)</h2>
+
+<h3>¿Las propiedades YAML rompen mis notas si cambio de aplicación?</h3>
+No. El encabezado YAML entre guiones (`---`) es un estándar de texto plano compatible con la mayoría de editores Markdown y generadores de sitios estáticos.
+
+<h3>¿Qué diferencia hay entre un archivo `.base` y un bloque `base`?</h3>
+El archivo `.base` se guarda aparte y puedes incrustarlo en múltiples notas con `![[nombre.base]]`, mientras que el bloque cercado `base` vive dentro de una sola nota. Ambos comparten exactamente la misma sintaxis YAML.
+
+<h3>¿Puedo editar propiedades directamente desde una tabla de Bases?</h3>
+Sí. En la vista `table` puedes hacer clic en celdas de texto, listas, casillas, números o fechas para modificarlos sin abrir la nota, y Obsidian guarda el cambio en el YAML original.
+
+<h3>¿Qué tipos de vistas admite Obsidian Bases?</h3>
+Admite vistas de tabla (`table`), tarjetas (`cards`), lista (`list`), columnas (`kanban`) y mapa (`map` mediante el plugin oficial Maps).
+
+<h3>¿Se pueden hacer cálculos matemáticos en Bases sin usar Dataview?</h3>
+Sí. La sección `formulas` permite calcular diferencias entre fechas o divisiones con `.toFixed(2)` y mostrarlas como columna usando `formula.nombre`.
+
+<h2>Fuentes e Imágenes</h2>
+
+<h3>Fuentes de información</h3>
+- Documentación oficial de Propiedades en Obsidian: [help.obsidian.md/properties](https://help.obsidian.md/properties)
+- Documentación oficial de Obsidian Bases: [help.obsidian.md/bases](https://help.obsidian.md/bases)
+- Sintaxis oficial de Bases: [help.obsidian.md/bases/syntax](https://help.obsidian.md/bases/syntax)
+
+<h3>Créditos de imágenes (Wikimedia Commons)</h3>
+- <strong>Portada (`2023 Obsidian logo`):</strong> Autor: Obsidian · [Ver archivo en Wikimedia Commons](https://commons.wikimedia.org/wiki/File:2023_Obsidian_logo.svg) · Licencia: <strong>CC BY 4.0</strong>.]]></content:encoded>
+    <excerpt:encoded><![CDATA[Aprende a escribir propiedades YAML en Obsidian, dominar la sintaxis de archivos .base y bloques base, y crear vistas en tabla, tarjetas o lista.]]></excerpt:encoded>
+    <wp:post_id>15</wp:post_id>
+    <wp:post_date><![CDATA[2026-12-04 12:00:00]]></wp:post_date>
+    <wp:post_name><![CDATA[propiedades-yaml-bases-obsidian]]></wp:post_name>
+    <wp:status><![CDATA[publish]]></wp:status>
+    <wp:post_type><![CDATA[post]]></wp:post_type>
+    <category domain="category" nicename="herramientas"><![CDATA[Herramientas]]></category>
+  </item>  <item>
+    <title>Cómo generar resumen de audio en español en NotebookLM</title>
+    <link>https://insightora.blog/articulos/resumen-audio-espanol-notebooklm/</link>
+    <pubDate>2026-12-04 12:00:00 +0000</pubDate>
+    <dc:creator><![CDATA[insightora]]></dc:creator>
+    <guid isPermaLink="false">https://insightora.blog/?p=16</guid>
+    <description>Aprende a crear resúmenes de audio en español con NotebookLM, elegir variantes del idioma, trabajar con PDFs escaneados y evitar que salga en inglés.</description>
+    <content:encoded><![CDATA[Convertir un manual de cuarenta páginas o una carpeta de apuntes en una conversación de audio te permite repasar el material mientras caminas o viajas. Saber <strong>cómo generar resumen de audio en español en NotebookLM</strong> sirve para transformar tus documentos en un episodio hablado (*Audio Overview*) anclado directamente a tus fuentes, sin mezclar información externa.
+
+A diferencia de un chat genérico, NotebookLM responde sobre el contenido del cuaderno que armas. Si buscas flujos similares, explora [IA y Productividad](/categoria/ia-y-productividad/) o revisa [cómo automatizar tareas en local con n8n](/articulos/como-instalar-usar-n8n-gratis-local-automatizar-tareas/).
+
+<h2>Capacidad, fuentes y variantes de idioma en NotebookLM</h2>
+
+Antes de cargar documentos conviene conocer los límites del plan gratuito frente a las suscripciones de pago (NotebookLM Plus en Google One AI Premium o Workspace).
+
+| Parámetro | Plan gratuito | Plan de pago (Plus / Workspace) | Detalle práctico |
+| :--- | :--- | :--- | :--- |
+| <strong>Fuentes por cuaderno</strong> | Hasta 50 fuentes | Hasta 300 o más | Incluye PDF, Docs, URLs, YouTube y texto |
+| <strong>Tamaño por fuente</strong> | 500,000 palabras o 200 MB | 500,000 palabras o 200 MB | Aplica a cada archivo individual |
+| <strong>Idioma de salida</strong> | Más de 50 idiomas | Más de 50 idiomas | Incluye variantes de español |
+| <strong>PDFs escaneados</strong> | OCR automático integrado | OCR automático integrado | Conviene revisar la extracción si es viejo |
+
+En el selector de idioma puedes escoger entre <strong>Español (Latinoamérica)</strong>, <strong>Español (México)</strong> y <strong>Español (España)</strong>. Elegir la variante correcta ajusta el acento, el vocabulario y las conjugaciones de las dos voces que narran el episodio.
+
+<h2>Paso 1: Sube tus fuentes sin pasar de 50 ni mezclar temas</h2>
+
+1. Entra a [notebooklm.google.com](https://notebooklm.google.com/) con tu cuenta de Google y crea un <strong>Nuevo cuaderno</strong>.
+2. Carga tus PDF, archivos de Google Docs, URLs o videos de YouTube sin superar <strong>50 fuentes</strong> si usas la versión gratuita.
+3. Crea un cuaderno distinto por proyecto o materia; mezclar temas sin relación en un mismo espacio hace que el resumen intente conectar ideas inconexas.
+4. Si tienes más de 50 apuntes cortos en texto, únelos primero en 4 o 5 documentos por bloque temático antes de subirlos.
+
+<h2>Paso 2: Configura el idioma de salida en español</h2>
+
+1. En la esquina superior derecha del cuaderno, abre <strong>Configuración</strong> (ícono de engranaje).
+2. Entra a <strong>Idioma de salida</strong> (*Output Language*).
+3. Selecciona la variante deseada (<strong>Español (Latinoamérica)</strong>, <strong>Español (México)</strong> o <strong>Español (España)</strong>) y guarda.
+4. Este ajuste aplica a todo el cuaderno: chat escrito, tarjetas de Studio y resúmenes de audio nuevos.
+
+<h2>Paso 3: Qué pasa con los PDFs escaneados</h2>
+
+NotebookLM ejecuta reconocimiento óptico de caracteres (OCR) automático sobre PDFs escaneados como imagen. Como la calidad depende del archivo original, conviene comprobar la lectura antes de generar el audio:
+
+1. Haz clic sobre el nombre del PDF en el panel izquierdo de <strong>Fuentes</strong>.
+2. Revisa el texto extraído en la vista previa central.
+3. Si ves palabras cortadas o columnas mezcladas por baja resolución, inclinación o letra manuscrita, pasa el archivo por un OCR dedicado (o reescanea a 300 DPI) antes de continuar.
+
+<h2>Paso 4: Personaliza el enfoque antes de generar</h2>
+
+1. En el panel derecho <strong>Studio</strong>, ubica la tarjeta <strong>Resumen de audio</strong> (*Audio Overview*).
+2. Pulsa <strong>Personalizar</strong> antes de hacer clic en *Generar*.
+3. Escribe una guía concreta, por ejemplo: *"Enfócate en los cinco puntos prácticos del capítulo 3, explica cada término técnico con un ejemplo cotidiano y mantén la charla en español de México"*.
+4. Haz clic en <strong>Generar</strong> y espera entre 2 y 4 minutos. Al finalizar puedes reproducirlo o descargarlo desde el menú de tres puntos.
+
+<h2>Qué hacer si el resumen de audio sale en inglés</h2>
+
+Si cambiaste el idioma pero el audio sigue saliendo en inglés, revisa estas tres causas frecuentes:
+
+1. <strong>Generaste el audio antes del cambio:</strong> modificar el idioma de salida no traduce un episodio ya creado. Abre el menú del reproductor en Studio, elige <strong>Eliminar</strong>, verifica el ajuste y vuelve a generarlo.
+2. <strong>Todas tus fuentes están en inglés:</strong> cuando subes varios PDFs en inglés y dejas vacío <strong>Personalizar</strong>, el modelo puede volver al inglés por inercia. Regenera escribiendo en <strong>Personalizar</strong>: *"Hablen exclusivamente en español, traduciendo los conceptos de las fuentes"*.
+3. <strong>Cambio sin guardar en caché:</strong> recarga la pestaña después de cambiar el <strong>Idioma de salida</strong> y confirma en Configuración que tu variante siga seleccionada.
+
+<h2>Errores comunes y casos límite</h2>
+
+<h3>Errores comunes al generar el audio</h3>
+- <strong>Dejar activas fuentes que no corresponden:</strong> desmarca en la barra izquierda las casillas de los archivos que no deben entrar en ese episodio específico.
+- <strong>Subir PDFs con contraseña:</strong> los documentos cifrados bloquean la indexación; retira la contraseña antes de importarlos.
+- <strong>Saturar de órdenes contradictorias:</strong> pedir formatos incompatibles en <strong>Personalizar</strong> suele acortar el guion o dejar temas fuera.
+
+<h3>Casos límite a considerar</h3>
+- <strong>Duración extendida y modo interactivo:</strong> opciones como el formato extendido (*Longer*) o las interrupciones de voz en vivo pueden quedar limitadas únicamente al inglés según disponibilidad regional.
+- <strong>Tablas numéricas densas:</strong> el audio resume bien tendencias y conclusiones, pero no reemplaza la lectura directa cuando necesitas validar cifras exactas por fila.
+
+<h2>Preguntas frecuentes (FAQ)</h2>
+
+<h3>¿Cuántas fuentes acepta NotebookLM en un mismo cuaderno?</h3>
+En el plan gratuito permite hasta 50 fuentes por cuaderno, con un tope de 500,000 palabras o 200 MB por archivo. En NotebookLM Plus el límite sube a 300 fuentes o más según el plan.
+
+<h3>¿NotebookLM puede generar audio en español usando fuentes en inglés?</h3>
+Sí. Configura el <strong>Idioma de salida</strong> en español y, si todas tus fuentes están en inglés, añade una indicación explícita de idioma dentro de <strong>Personalizar</strong> antes de pulsar Generar.
+
+<h3>¿Lee archivos PDF escaneados o solo texto seleccionable?</h3>
+Incluye OCR multimodal capaz de extraer texto de PDFs escaneados. En documentos antiguos, torcidos o con letra manuscrita conviene abrir la fuente en el panel izquierdo para comprobar que la extracción fue limpia.
+
+<h3>¿Puedo descargar el resumen de audio para oírlo sin conexión?</h3>
+Sí. Desde el menú de tres puntos junto al reproductor en Studio puedes seleccionar <strong>Descargar</strong> y guardar el archivo de audio en tu equipo o teléfono.
+
+<h3>¿NotebookLM inventa datos durante la conversación?</h3>
+El sistema trabaja anclado a las fuentes del cuaderno y no consulta la web al azar. Aun así, si subes un documento con datos erróneos o fallos de OCR, el audio reproducirá esa información.
+
+<h2>Fuentes e Imágenes</h2>
+
+<h3>Fuentes de información</h3>
+- Sitio oficial de NotebookLM: [notebooklm.google.com](https://notebooklm.google.com)
+- Centro de ayuda oficial de NotebookLM: [support.google.com/notebooklm](https://support.google.com/notebooklm)
+
+<h3>Créditos de imágenes (Wikimedia Commons)</h3>
+- <strong>Portada (`Artificial Neural Network with Chip`):</strong> Autor: mikemacmarketing / Liam Huang · [Ver archivo en Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Artificial_Neural_Network_with_Chip.png) · Licencia: <strong>CC BY 2.0</strong>.]]></content:encoded>
+    <excerpt:encoded><![CDATA[Aprende a crear resúmenes de audio en español con NotebookLM, elegir variantes del idioma, trabajar con PDFs escaneados y evitar que salga en inglés.]]></excerpt:encoded>
+    <wp:post_id>16</wp:post_id>
+    <wp:post_date><![CDATA[2026-12-04 12:00:00]]></wp:post_date>
+    <wp:post_name><![CDATA[resumen-audio-espanol-notebooklm]]></wp:post_name>
+    <wp:status><![CDATA[publish]]></wp:status>
+    <wp:post_type><![CDATA[post]]></wp:post_type>
+    <category domain="category" nicename="ia-y-productividad"><![CDATA[IA y Productividad]]></category>
+  </item>  <item>
+    <title>Cómo resumir hilos largos de Gmail con Gemini paso a paso</title>
+    <link>https://insightora.blog/articulos/resumir-hilos-gmail-con-gemini/</link>
+    <pubDate>2026-12-04 12:00:00 +0000</pubDate>
+    <dc:creator><![CDATA[insightora]]></dc:creator>
+    <guid isPermaLink="false">https://insightora.blog/?p=17</guid>
+    <description>Activa las funciones inteligentes en Gmail, usa prompts en Gemini para extraer decisiones, responsables y fechas, y descubre cómo manejar PDFs adjuntos.</description>
+    <content:encoded><![CDATA[Entrar a una cadena de veinticinco correos para averiguar qué se decidió y quién quedó a cargo de cada entrega consume minutos valiosos cada mañana. Saber <strong>cómo resumir hilos largos de Gmail con Gemini</strong> te permite extraer acuerdos, responsables y fechas límite en segundos sin leer cada respuesta desde cero.
+
+Antes de usar el botón de resumen conviene activar un ajuste específico en Gmail y tener claro qué ocurre con los PDFs adjuntos. Encuentra más guías prácticas en [IA y Productividad](/categoria/ia-y-productividad/) o consulta [cómo crear una base de conocimiento en Claude Projects](/articulos/base-conocimiento-claude-projects/).
+
+<h2>Qué hace cada herramienta de Gemini en Gmail y Docs</h2>
+
+| Función | Ubicación | Qué lee realmente | Limitación principal |
+| :--- | :--- | :--- | :--- |
+| <strong>Resumir este correo</strong> | Arriba del primer mensaje visible | Cuerpo de texto de los correos del hilo | No analiza en profundidad PDFs adjuntos sueltos |
+| <strong>Panel lateral de Gemini</strong> | Ícono de estrella arriba a la derecha | Hilo abierto, bandeja y archivos `@` de Drive | Requiere Funciones inteligentes activadas |
+| <strong>Ayúdame a escribir</strong> | Botón de lápiz al redactar | Tu prompt y contexto básico del mensaje | Conviene revisar datos y fechas antes de enviar |
+| <strong>Borrador desde Docs</strong> | Escribir `@` > Borrador de correo | Texto del documento de Google Docs | Pensado para revisión en equipo previa |
+
+<h2>Paso 1: Activa Funciones inteligentes y personalización en Gmail</h2>
+
+Si tienes una cuenta compatible de Google Workspace o Google One AI Premium pero no ves las tarjetas de resumen ni las opciones de Gemini, normalmente falta habilitar estos ajustes:
+
+1. Abre Gmail en computadora, haz clic en <strong>Configuración</strong> (engranaje arriba a la derecha) y pulsa <strong>Ver toda la configuración</strong>.
+2. En la pestaña <strong>General</strong>, baja hasta las casillas de funciones inteligentes:
+   - Marca <strong>Funciones inteligentes en Gmail, Chat y Meet</strong> para permitir el análisis dentro del correo.
+   - Marca <strong>Funciones inteligentes en Google Workspace</strong> para activar Gemini con Gmail, Drive y Calendar.
+3. Haz clic en <strong>Guardar cambios</strong> al final de la página para recargar Gmail.
+
+En móvil encuentras estos interruptores en <strong>Menú > Ajustes > tu cuenta > Privacidad de los datos</strong>. En cuentas corporativas, el administrador puede restringir este ajuste.
+
+<h2>Paso 2: Extrae decisiones, responsables y fechas con prompts precisos</h2>
+
+El botón superior <strong>Resumir este correo electrónico</strong> ofrece una síntesis general rápida, pero cuando necesitas seguimiento real de un proyecto conviene usar el <strong>panel lateral de Gemini</strong> (ícono de estrella arriba a la derecha) con instrucciones estructuradas:
+
+<h3>Prompt para extraer decisiones, responsables y fechas en tabla</h3>
+
+```text
+Analiza todo este hilo de correos y genera una tabla con cuatro columnas:
+Decisión tomada | Responsable | Fecha límite | Estado (Confirmado o Pendiente).
+Si alguien propuso una fecha sin confirmación explícita de cierre, márcala como Pendiente. Al final lista en viñetas las dudas que quedaron sin responder.
+```
+
+<h3>Prompt para redactar correo de confirmación sin omisiones</h3>
+
+```text
+Con base en los últimos cuatro mensajes del hilo, redacta un correo breve de cierre para todo el grupo. Resume solo los acuerdos aprobados, indica cada responsable con su fecha de entrega y pregunta por los puntos que siguen abiertos. Tono profesional en español neutro.
+```
+
+<h2>Paso 3: Qué pasa con los PDFs adjuntos en Gmail</h2>
+
+La tarjeta rápida <strong>Resumir este correo electrónico</strong> procesa principalmente el texto de los mensajes del hilo y no analiza de forma automática el contenido completo de cada PDF adjunto.
+
+Para incluir esos documentos en tu análisis usa una de estas dos vías:
+
+1. <strong>Guardar en Google Drive y citar con `@`:</strong> pulsa <strong>Añadir a Drive</strong> sobre el PDF dentro del correo, abre el panel lateral de Gemini y cítalo con `@nombre-del-archivo.pdf` (por ejemplo: *"Contrasta los acuerdos del hilo con `@propuesta-2026.pdf`"*).
+2. <strong>Subirlo directo a Gemini web:</strong> si es un adjunto local fuera de Drive, descárgalo y súbelo en [gemini.google.com](https://gemini.google.com/) junto con el resumen del hilo.
+
+<h2>Paso 4: Prepara respuestas largas en equipo con Google Docs</h2>
+
+1. Abre un documento nuevo en Google Docs, escribe `@` y elige <strong>Borrador de correo electrónico</strong>.
+2. Completa *Para*, *Asunto* y el cuerpo (puedes pedirle a Gemini en Docs que reduzca la extensión o ajuste el tono).
+3. Tras aprobar el borrador con tu equipo, haz clic en el ícono de Gmail al lado izquierdo del bloque para abrirlo listo en tu bandeja de salida.
+
+<h2>Errores comunes y casos límite</h2>
+
+<h3>Errores comunes al resumir correos</h3>
+- <strong>Buscar el botón en hilos de un solo mensaje:</strong> Gmail suele mostrar la tarjeta automática en cadenas con varias respuestas extensas; en mensajes cortos usa directamente el panel lateral.
+- <strong>Olvidar las Funciones inteligentes:</strong> sin <strong>Funciones inteligentes en Google Workspace</strong> activas, los resúmenes de Gemini y las referencias entre Gmail y Drive dejan de operar.
+- <strong>No validar el último correo:</strong> si alguien modificó una fecha en el último mensaje de forma ambigua, verifica esa línea en el correo original antes de agendarla.
+
+<h3>Casos límite a considerar</h3>
+- <strong>Cadenas con firmas legales extensas y citas repetidas:</strong> en hilos de más de veinte respuestas el historial citado añade ruido; pide en el panel lateral que ignore firmas legales y se enfoque en mensajes posteriores a una fecha concreta.
+- <strong>Correos con cifrado del lado del cliente o IRM:</strong> los mensajes corporativos protegidos con restricciones de copia o cifrado avanzado quedan excluidos de la lectura automática de Gemini.
+- <strong>Hilos bilingües:</strong> si alternan español e inglés, añade *"Responde íntegramente en español"* en tu prompt para evitar resúmenes mezclados.
+
+<h2>Preguntas frecuentes (FAQ)</h2>
+
+<h3>¿Por qué no aparece el botón de resumir correo con Gemini en Gmail?</h3>
+Generalmente ocurre porque están desactivadas las <strong>Funciones inteligentes en Google Workspace</strong> en <strong>Configuración > General</strong>, porque usas una cuenta gratuita sin licencia compatible o porque el administrador de tu empresa deshabilitó Gemini.
+
+<h3>¿Gemini lee los archivos PDF adjuntos al resumir un hilo?</h3>
+No de forma automática en el botón rápido de resumen del hilo, que lee el cuerpo del correo. Para analizar un PDF adjunto debes guardarlo en Google Drive y mencionarlo con `@` en el panel lateral o subirlo directo a gemini.google.com.
+
+<h3>¿Google usa mis correos para entrenar modelos públicos?</h3>
+En cuentas de Google Workspace con funciones empresariales, el contenido de Gmail y Docs no se utiliza para entrenar modelos públicos ni sale de tu organización.
+
+<h3>¿Puedo resumir hilos largos desde la app móvil de Gmail?</h3>
+Sí. Las aplicaciones de Gmail para Android e iOS muestran el resumen en hilos extensos y permiten abrir Gemini en cuentas elegibles con las funciones inteligentes activadas.
+
+<h3>¿Qué pasa si desactivo las funciones inteligentes en Gmail?</h3>
+Dejan de funcionar los resúmenes de Gemini, la ayuda para redactar, la categorización automática y las tarjetas inteligentes de vuelos o entregas hacia Calendar.
+
+<h2>Fuentes e Imágenes</h2>
+
+<h3>Fuentes de información</h3>
+- Ayuda oficial de Gemini en Gmail: [support.google.com/mail/answer/14355636](https://support.google.com/mail/answer/14355636)
+- Funciones inteligentes y personalización en Gmail: [support.google.com/mail/answer/10079371](https://support.google.com/mail/answer/10079371)
+- Ayuda oficial de Gemini en Google Docs: [support.google.com/docs/answer/13447609](https://support.google.com/docs/answer/13447609)
+
+<h3>Créditos de imágenes (Wikimedia Commons)</h3>
+- <strong>Portada (`Laptop on desk book stacks`):</strong> Autor: Freddie Marriage (Unsplash) · [Ver archivo en Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Laptop_on_desk_book_stacks_(Unsplash).jpg) · Licencia: <strong>CC0 (Dominio Público)</strong>.]]></content:encoded>
+    <excerpt:encoded><![CDATA[Activa las funciones inteligentes en Gmail, usa prompts en Gemini para extraer decisiones, responsables y fechas, y descubre cómo manejar PDFs adjuntos.]]></excerpt:encoded>
+    <wp:post_id>17</wp:post_id>
+    <wp:post_date><![CDATA[2026-12-04 12:00:00]]></wp:post_date>
+    <wp:post_name><![CDATA[resumir-hilos-gmail-con-gemini]]></wp:post_name>
+    <wp:status><![CDATA[publish]]></wp:status>
+    <wp:post_type><![CDATA[post]]></wp:post_type>
+    <category domain="category" nicename="ia-y-productividad"><![CDATA[IA y Productividad]]></category>
+  </item>
+</channel>
+</rss>
