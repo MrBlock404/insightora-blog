@@ -25,7 +25,7 @@ Bitwarden cifra tu bóveda en tu propio dispositivo antes de sincronizarla en la
 
 ## Paso 1: Crear tu cuenta y elegir una contraseña maestra sólida
 
-1. Entra a **vault.bitwarden.com** y selecciona **Crear cuenta**.
+1. Entra a [vault.bitwarden.com](https://vault.bitwarden.com/) y selecciona **Crear cuenta**.
 2. Usa un correo electrónico activo al que tengas acceso permanente.
 3. Crea una **contraseña maestra** que no uses en ningún otro sitio. Lo más recomendable es una frase de cuatro o cinco palabras aleatorias separadas por guiones (por ejemplo, `cafe-montana-reloj-azul-74`), fácil de recordar para ti pero prácticamente imposible de adivinar por fuerza bruta.
 
@@ -35,14 +35,14 @@ Bitwarden cifra tu bóveda en tu propio dispositivo antes de sincronizarla en la
 
 No tienes que escribir tus claves una por una. Puedes migrar todo en menos de dos minutos:
 
-1. En Chrome actual, ve a **Gestor de contraseñas de Google > Configuración > Exportar contraseñas** y descarga el archivo `.csv` (en Firefox, entra a **Ajustes > Privacidad y seguridad > Contraseñas guardadas > Exportar inicios de sesión**).
-2. Abre tu bóveda web en **vault.bitwarden.com**, entra a **Herramientas > Importar datos**.
+1. En Chrome actual, ve a **Gestor de contraseñas de Google > Configuración > Exportar contraseñas** y descarga el archivo `.csv`. En **Microsoft Edge**, entra a `edge://wallet/passwords` (o **Configuración > Perfiles > Contraseñas > ... > Exportar contraseñas**), y en **Firefox**, entra a **Ajustes > Privacidad y seguridad > Contraseñas guardadas > Exportar inicios de sesión**.
+2. Abre tu bóveda web en [vault.bitwarden.com](https://vault.bitwarden.com/), entra a **Herramientas > Importar datos**.
 3. Selecciona el formato exacto de tu navegador (por ejemplo, *Chrome (csv)* o *Firefox (csv)*), sube el archivo y haz clic en **Importar datos**.
 4. **Borra el archivo `.csv` de tu computadora** inmediatamente después de importar, ya que ese archivo guarda tus contraseñas en texto plano sin cifrar.
 
 ## Paso 3: Instalar la extensión y desactivar el guardado del navegador
 
-1. Instala la extensión oficial de Bitwarden en tu navegador (Chrome, Firefox, Edge o Safari) y la app en tu teléfono (Android o iOS).
+1. Instala la extensión oficial desde [bitwarden.com/download/](https://bitwarden.com/download/) en tu navegador (Chrome, Firefox, Edge o Safari) y la app en tu teléfono (Android o iOS).
 2. En la configuración de tu navegador, desactiva la opción **"Ofrecer guardar contraseñas"** para que no haya conflictos ni ventanas duplicadas al iniciar sesión.
 3. Activa el **autocompletado** en Bitwarden: cuando entres a un sitio guardado, puedes rellenar usuario y contraseña con el atajo `Ctrl + Shift + L` (en Windows/Linux) o `Cmd + Shift + L` (en Mac).
 
@@ -58,9 +58,9 @@ No tienes que escribir tus claves una por una. Puedes migrar todo en menos de do
 
 Tu bóveda concentra todas tus claves, así que proteger el acceso con un segundo factor es obligatorio:
 
-1. En la bóveda web, entra a **Configuración de cuenta > Seguridad > Inicio de sesión en dos pasos**.
-2. Elige **Aplicación de autenticación** (compatible con Google Authenticator, Ente Auth o Aegis).
-3. Escanea el código QR desde tu teléfono, introduce el código de 6 dígitos y guarda el **código de recuperación** en un lugar físico seguro.
+1. En la bóveda web, entra a **Ajustes > Seguridad > Inicio de sesión en dos pasos**.
+2. Elige **Aplicación de autenticación** (compatible con Google Authenticator, Ente Auth o Aegis) o una llave física/passkey FIDO2.
+3. Escanea el código QR desde tu teléfono, introduce el código de 6 dígitos y guarda el **código de recuperación** en un papel físico fuera de Bitwarden (nunca lo guardes únicamente dentro de la propia bóveda, o podrías quedar bloqueado si pierdes tu teléfono).
 
 ## Errores comunes al empezar con Bitwarden
 
@@ -77,7 +77,7 @@ No. Puedes almacenar una cantidad ilimitada de contraseñas, notas seguras, tarj
 La aplicación guarda una copia cifrada en caché en tus dispositivos, por lo que puedes seguir consultando tus contraseñas sin conexión. Además, puedes exportar tu bóveda en cualquier momento.
 
 ### ¿Vale la pena pasar al plan Premium?
-El plan gratuito cubre el 95% de las necesidades personales. El plan de pago (10 USD al año) solo añade almacenamiento de archivos adjuntos cifrados (1 GB), autenticador TOTP integrado y reportes avanzados de contraseñas débiles.
+El plan gratuito cubre el 95% de las necesidades personales. El plan Personal Premium ($19.80 USD al año, equivalentes a $1.65 USD/mes) añade 5 GB de almacenamiento cifrado, autenticador TOTP integrado, soporte para llaves físicas FIDO2 y reportes de salud de bóveda.
 
 ## Fuentes e Imágenes
 
