@@ -22,12 +22,12 @@ Esta función resulta especialmente útil para redacción editorial, documentaci
 
 ## Paso 1: Crea el proyecto y define su propósito
 
-1. En el menú lateral de Claude, entra a **Projects** y pulsa **Create Project**.
+1. En el menú lateral de Claude, entra a **Projects** y pulsa **+ New Project**.
 2. Asígnale un nombre claro (por ejemplo, *Manual de estilo blog* o *Documentación técnica*) y una descripción breve.
 
 ## Paso 2: Configura las instrucciones personalizadas
 
-1. Dentro del proyecto, haz clic en **Set custom instructions**.
+1. Dentro del proyecto, haz clic en **Set project instructions**.
 2. Define el rol, el formato de salida y las restricciones que nunca deben romperse (por ejemplo: *"Responde siempre en español neutro, usa tablas comparativas cuando haya más de 3 opciones y no inventes cifras"*).
 3. Mantén las instrucciones cortas y directas; los detalles extensos van mejor en los archivos adjuntos.
 
@@ -52,4 +52,4 @@ Los chats nuevos tomarán la versión actualizada de inmediato; en los chats ya 
 - Qué son los Projects en Claude: [support.claude.com/en/articles/9487352-what-are-projects](https://support.claude.com/en/articles/9487352-what-are-projects)
 
 ### Créditos de imágenes (Wikimedia Commons)
-- **Portada (`Artificial Neural Network with Chip`):** Autor: usuario en Wikimedia Commons · [Ver archivo en Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Artificial_Neural_Network_with_Chip.png) · Licencia: **CC BY 2.0**.
+- **Portada (`Artificial Neural Network with Chip`):** Autor: mikemacmarketing / Liam Huang · [Ver archivo en Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Artificial_Neural_Network_with_Chip.png) · Licencia: **CC BY 2.0**.

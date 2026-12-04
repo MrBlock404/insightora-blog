@@ -51,4 +51,4 @@ Sí. Basta con escribir `Tareas.map(current.Horas).sum()` para obtener el total 
 - Sintaxis oficial de fórmulas en Notion: [notion.so/help/formula-syntax](https://www.notion.so/help/formula-syntax)
 
 ### Créditos de imágenes (Wikimedia Commons)
-- **Portada (`Excel chart`):** Dominio Público · [Ver archivo en Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Excel_chart.PNG) · Licencia: **Dominio Público**.
+- **Portada (`Excel chart`):** Autor: Brews ohare · [Ver archivo en Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Excel_chart.PNG) · Licencia: **Dominio Público**.

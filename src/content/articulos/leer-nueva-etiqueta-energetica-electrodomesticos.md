@@ -7,7 +7,7 @@ readingTime: "6 min"
 image: "https://upload.wikimedia.org/wikipedia/commons/8/8b/EU_washing_machines_label.jpg"
 ---
 
-Desde que desaparecieron los signos `+` (`A+`, `A++`, `A+++`), muchas personas se sorprenden al ver que un refrigerador o una lavadora nueva marca letra **C** o **D**. Saber **cómo leer la nueva etiqueta energética de electrodomésticos** evita que descartes un equipo muy eficiente por simple confusión con la escala anterior.
+Desde que desaparecieron los signos `+` (`A+`, `A++`, `A+++`) en la **etiqueta energética europea (UE / EPREL)**, muchas personas se sorprenden al ver que un refrigerador o una lavadora nueva marca letra **C** o **D**. (En México convive con la etiqueta amarilla **NOM / CONUEE**, que sigue usando sus propios parámetros de ahorro). Saber **cómo leer la nueva etiqueta energética de electrodomésticos** evita que descartes un equipo muy eficiente por simple confusión con la escala anterior.
 
 La escala actual va estrictamente de la **A** (máxima eficiencia, verde oscuro) a la **G** (menor eficiencia, rojo), dejando las letras superiores casi vacías al inicio para dar espacio a futuras mejoras tecnológicas. Puedes complementar esta información con nuestra guía sobre [consumo eléctrico en el hogar](/articulos/como-reducir-consumo-electrico-hogar-electrodomesticos/) y más en [Hogar](/categoria/hogar/).
 

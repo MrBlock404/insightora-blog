@@ -44,4 +44,4 @@ Es una pieza aislante (normalmente de poliamida) colocada entre la cara exterior
 - Guía de ahorro energético en el hogar del IDAE: [idae.es/ahorra-energia](https://www.idae.es/ahorra-energia)
 
 ### Créditos de imágenes (Wikimedia Commons)
-- **Portada (`Condensation drops on window`):** Autor: usuario en Wikimedia Commons · [Ver archivo en Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Closeup_detail_of_Moisture_condensation_problems._Condensation_drops_on_window.jpg) · Licencia: **CC BY 2.0**.
+- **Portada (`Condensation drops on window`):** Autor: Shixart1985 (Nenad Stojković) · [Ver archivo en Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Closeup_detail_of_Moisture_condensation_problems._Condensation_drops_on_window.jpg) · Licencia: **CC BY 2.0**.

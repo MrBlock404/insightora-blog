@@ -4,7 +4,7 @@ description: "Usa el panel lateral de Gemini en Gmail y Google Docs para resumir
 category: "IA y Productividad"
 publishedAt: "2026-12-04"
 readingTime: "5 min"
-image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Comparing_two_tools_for_mobile-device_forensics_%28IA_comparingtwotool1094556153%29.pdf/page1-960px-Comparing_two_tools_for_mobile-device_forensics_%28IA_comparingtwotool1094556153%29.pdf.jpg"
+image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Laptop_on_desk_book_stacks_%28Unsplash%29.jpg/1280px-Laptop_on_desk_book_stacks_%28Unsplash%29.jpg"
 ---
 
 Entrar a una cadena de veinte correos para averiguar qué se decidió al final consume minutos valiosos cada mañana. Saber **cómo resumir hilos largos de Gmail con Gemini** te permite extraer los acuerdos clave en segundos sin tener que leer cada respuesta desde cero.
@@ -47,4 +47,4 @@ El resumen automático y el panel lateral están disponibles en planes compatibl
 - Ayuda oficial de Gemini en Google Docs: [support.google.com/docs/answer/13447609](https://support.google.com/docs/answer/13447609)
 
 ### Créditos de imágenes (Wikimedia Commons)
-- **Portada (`Comparing two tools for mobile-device forensics`):** Dominio Público · [Ver archivo en Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Comparing_two_tools_for_mobile-device_forensics_(IA_comparingtwotool1094556153).pdf) · Licencia: **Dominio Público**.
+- **Portada (`Laptop on desk book stacks`):** Autor: Freddie Marriage (Unsplash) · [Ver archivo en Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Laptop_on_desk_book_stacks_(Unsplash).jpg) · Licencia: **CC0 (Dominio Público)**.

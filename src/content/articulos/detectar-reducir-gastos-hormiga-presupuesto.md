@@ -41,8 +41,8 @@ Revisa el estado de cuenta de los últimos dos meses una vez por trimestre y can
 ## Fuentes e Imágenes
 
 ### Fuentes de información
-- Guía de presupuesto familiar del Portal del Cliente Bancario (Banco de España): [clientebancario.bde.es/f/webcb/RCL/pdf/presupuesto.pdf](https://clientebancario.bde.es/f/webcb/RCL/pdf/presupuesto.pdf)
-- Programa de educación financiera Finanzas para Todos: [finanzasparatodos.es](https://www.finanzasparatodos.es)
+- Guía de presupuesto familiar (CONDUSEF): [gob.mx/condusef](https://www.gob.mx/condusef)
+- Educación financiera Finanzas para Todos: [finanzasparatodos.es](https://www.finanzasparatodos.es)
 
 ### Créditos de imágenes (Wikimedia Commons)
-- **Portada (`Colorful-plastic-chicken-piggy-bank-indonesia`):** Autor: usuario en Wikimedia Commons · [Ver archivo en Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Colorful-plastic-chicken-piggy-bank-indonesia.jpg) · Licencia: **CC BY-SA 4.0**.
+- **Portada (`Colorful-plastic-chicken-piggy-bank-indonesia`):** Autor: Undeka 11 · [Ver archivo en Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Colorful-plastic-chicken-piggy-bank-indonesia.jpg) · Licencia: **CC BY-SA 4.0**.

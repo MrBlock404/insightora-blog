@@ -45,4 +45,4 @@ Sí. En Android 14+ e iOS 17+ puedes elegir Bitwarden como proveedor predetermin
 - Guía oficial para iniciar sesión con passkeys en Bitwarden: [bitwarden.com/help/login-and-unlock-with-passkeys/](https://bitwarden.com/help/login-and-unlock-with-passkeys/)
 
 ### Créditos de imágenes (Wikimedia Commons)
-- **Portada (`Two-factor authentication on Wikimedia as of 2025`):** Autor: Wikimedia · [Ver archivo en Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Two-factor_authentication_on_Wikimedia_as_of_2025_screenshot.webp) · Licencia: **CC BY-SA 4.0**.
+- **Portada (`Two-factor authentication on Wikimedia as of 2025`):** Autor: VulcanSphere (captura) / Wikimedia Foundation (interfaz) · [Ver archivo en Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Two-factor_authentication_on_Wikimedia_as_of_2025_screenshot.webp) · Licencia: **CC BY-SA 4.0**.
