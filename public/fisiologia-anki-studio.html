@@ -1,0 +1,2941 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guyton Anki Studio</title>
+<style>
+  :root {
+    --bg: #0f1117; --card: #181b24; --card-2: #1f2430; --border: #2a3040;
+    --text: #e6e9f0; --muted: #8b94a8; --accent: #6c8cff; --accent-2: #8a5cf6;
+    --again: #ef4444; --hard: #f59e0b; --good: #10b981; --easy: #3b82f6;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+  body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
+  header {
+    background: var(--card); border-bottom: 1px solid var(--border);
+    padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+  }
+  .brand { font-size: 1.15rem; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+  .badge { background: linear-gradient(135deg, var(--accent), var(--accent-2)); padding: 3px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 600; }
+  .nav-tabs { display: flex; gap: 8px; }
+  .tab-btn {
+    background: transparent; border: 1px solid var(--border); color: var(--muted);
+    padding: 7px 14px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: 0.2s;
+  }
+  .tab-btn.active, .tab-btn:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+  main { max-width: 1120px; width: 100%; margin: 24px auto; padding: 0 18px; flex: 1; }
+  .view { display: none; }
+  .view.active { display: block; }
+  .grid-2 { display: grid; grid-template-columns: 290px 1fr; gap: 20px; }
+  @media (max-width: 820px) { .grid-2 { grid-template-columns: 1fr; } }
+  .panel { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+  .panel h3 { font-size: 0.85rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 12px; }
+  .deck-list { display: flex; flex-direction: column; gap: 6px; max-height: 64vh; overflow-y: auto; }
+  .deck-item {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 9px 12px; border-radius: 8px; cursor: pointer; background: var(--card-2); border: 1px solid transparent; font-size: 0.86rem;
+  }
+  .deck-item:hover { border-color: var(--accent); }
+  .deck-item.active { border-color: var(--accent); background: rgba(108,140,255,0.14); }
+  .deck-counts { display: flex; gap: 8px; font-size: 0.75rem; font-weight: 700; }
+  .c-new { color: var(--easy); } .c-learn { color: var(--again); } .c-rev { color: var(--good); }
+  .exam-banner {
+    background: linear-gradient(135deg, rgba(108,140,255,0.14), rgba(138,92,246,0.14));
+    border: 1px solid var(--accent); border-radius: 12px; padding: 12px 18px; margin-bottom: 16px;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+  }
+  .flashcard {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+    min-height: 330px; padding: 34px; display: flex; flex-direction: column; justify-content: center; align-items: center;
+    text-align: center; position: relative; box-shadow: 0 12px 32px rgba(0,0,0,0.28);
+  }
+  .card-meta { position: absolute; top: 14px; left: 20px; right: 20px; display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--muted); }
+  .card-q { font-size: 1.22rem; font-weight: 600; line-height: 1.5; max-width: 680px; }
+  .card-a {
+    margin-top: 22px; padding-top: 22px; border-top: 1px dashed var(--border);
+    font-size: 1.05rem; line-height: 1.6; color: #cfd6e6; max-width: 680px; display: none;
+  }
+  .card-a.show { display: block; }
+  .controls { margin-top: 20px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+  .btn {
+    border: none; padding: 11px 20px; border-radius: 10px; font-weight: 700; cursor: pointer;
+    color: #fff; font-size: 0.9rem; display: flex; flex-direction: column; align-items: center; min-width: 110px; transition: transform 0.1s;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn small { font-weight: 400; font-size: 0.75rem; opacity: 0.9; margin-top: 2px; }
+  .btn-primary { background: var(--accent); min-width: 190px; }
+  .btn-again { background: var(--again); } .btn-hard { background: var(--hard); }
+  .btn-good { background: var(--good); } .btn-easy { background: var(--easy); }
+  .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 20px; }
+  .stat-box { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+  .stat-val { font-size: 1.8rem; font-weight: 800; margin-top: 4px; }
+  .stat-lbl { font-size: 0.8rem; color: var(--muted); }
+  .charts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 820px) { .charts-grid { grid-template-columns: 1fr; } }
+  canvas { width: 100%; height: 240px; }
+  .form-group { margin-bottom: 14px; }
+  .form-group label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 6px; }
+  .form-group input {
+    width: 100%; padding: 9px 12px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--card-2); color: var(--text); font-size: 0.9rem;
+  }
+  .bar-row { margin-bottom: 10px; }
+  .bar-head { display: flex; justify-content: space-between; font-size: 0.82rem; margin-bottom: 4px; }
+  .bar-bg { height: 8px; background: var(--card-2); border-radius: 99px; overflow: hidden; }
+  .bar-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--good)); }
+  .toast { position: fixed; bottom: 20px; right: 20px; background: var(--good); color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; display: none; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">Guyton Anki Studio <span class="badge">Modo Examen</span></div>
+  <div class="nav-tabs">
+    <button class="tab-btn active" onclick="switchTab('study', this)">Estudiar</button>
+    <button class="tab-btn" onclick="switchTab('list', this)">Lista de Flashcards</button>
+    <button class="tab-btn" onclick="switchTab('analytics', this)">Gráficos y Análisis</button>
+    <button class="tab-btn" onclick="switchTab('settings', this)">Configuración</button>
+  </div>
+</header>
+
+<main>
+  <section id="view-study" class="view active">
+    <div class="exam-banner">
+      <div><strong>Tiempo para el examen:</strong> <span id="countdown-text">Calculando...</span></div>
+      <div style="font-size:0.85rem; color:var(--muted);">Compresión de intervalos: <strong id="compress-factor" style="color:var(--text);">1.00x</strong></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="panel">
+        <h3>Capítulos</h3>
+        <div class="deck-list" id="deck-list"></div>
+      </div>
+
+      <div>
+        <div class="flashcard">
+          <div class="card-meta">
+            <span id="c-chapter">Capítulo</span>
+            <span id="c-state">Estado</span>
+          </div>
+          <div class="card-q" id="c-question">Selecciona un capítulo para comenzar</div>
+          <div class="card-a" id="c-answer"></div>
+        </div>
+
+        <div class="controls" id="controls-show">
+          <button class="btn btn-primary" onclick="revealAnswer()">Mostrar Respuesta</button>
+        </div>
+
+        <div class="controls" id="controls-rate" style="display:none;">
+          <button class="btn btn-again" onclick="rateCard(1)">Otra vez <small id="t-again">1m</small></button>
+          <button class="btn btn-hard" onclick="rateCard(2)">Difícil <small id="t-hard">6m</small></button>
+          <button class="btn btn-good" onclick="rateCard(3)">Bien <small id="t-good">10m</small></button>
+          <button class="btn btn-easy" onclick="rateCard(4)">Fácil <small id="t-easy">1d</small></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-list" class="view">
+    <div class="panel">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:16px;">
+        <h3 style="margin:0;">Lista de Flashcards <span id="list-count" style="color:var(--accent);"></span></h3>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; flex:1; max-width:600px;">
+          <select id="list-deck-filter" onchange="renderCardList()" style="padding:8px 12px; border-radius:8px; border:1px solid var(--border); background:var(--card-2); color:var(--text);">
+            <option value="ALL">Todos los Capítulos</option>
+          </select>
+          <input type="text" id="list-search" oninput="renderCardList()" placeholder="Buscar pregunta o respuesta..." style="flex:1; min-width:180px; padding:8px 12px; border-radius:8px; border:1px solid var(--border); background:var(--card-2); color:var(--text);">
+        </div>
+      </div>
+      <div id="cards-list-container" style="display:flex; flex-direction:column; gap:10px; max-height:68vh; overflow-y:auto;"></div>
+    </div>
+  </section>
+
+  <section id="view-analytics" class="view">
+    <div class="stats-grid">
+      <div class="stat-box"><div class="stat-lbl">Total de Tarjetas</div><div class="stat-val" id="st-total">0</div></div>
+      <div class="stat-box"><div class="stat-lbl">Dominadas</div><div class="stat-val" style="color:var(--good)" id="st-mastered">0</div></div>
+      <div class="stat-box"><div class="stat-lbl">En Aprendizaje</div><div class="stat-val" style="color:var(--hard)" id="st-learning">0</div></div>
+      <div class="stat-box"><div class="stat-lbl">Retención</div><div class="stat-val" style="color:var(--accent)" id="st-retention">100%</div></div>
+    </div>
+
+    <div class="charts-grid">
+      <div class="panel">
+        <h3>Distribución de Estados</h3>
+        <canvas id="chart-states" width="420" height="240"></canvas>
+      </div>
+      <div class="panel">
+        <h3>Repasos Proyectados</h3>
+        <canvas id="chart-forecast" width="420" height="240"></canvas>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top:18px;">
+      <h3>Dominio por Capítulo</h3>
+      <div id="chapter-bars"></div>
+    </div>
+  </section>
+
+  <section id="view-settings" class="view">
+    <div class="panel" style="max-width:560px; margin:0 auto;">
+      <h3>Configuración del Algoritmo y Examen</h3>
+      <div class="form-group">
+        <label>Fecha y hora del examen</label>
+        <input type="datetime-local" id="cfg-exam-date">
+      </div>
+      <div class="form-group">
+        <label>Facilidad inicial en porcentaje</label>
+        <input type="number" id="cfg-ease" min="130" max="350">
+      </div>
+      <div class="form-group">
+        <label>Intervalo máximo en días</label>
+        <input type="number" id="cfg-max-ivl" min="1" max="365">
+      </div>
+      <div class="form-group">
+        <label>Modificador de intervalo</label>
+        <input type="number" id="cfg-ivl-mod" step="0.1" min="0.3" max="2.0">
+      </div>
+      <div style="display:flex; gap:10px; margin-top:18px;">
+        <button class="btn btn-primary" onclick="saveSettings()">Guardar Cambios</button>
+        <button class="btn btn-again" onclick="resetProgress()">Reiniciar Progreso</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast">Configuración guardada</div>
+
+<script>
+const DEFAULT_EXAM = "2026-12-07T09:00";
+const STORAGE_KEY = "guyton_anki_v7";
+
+const RAW_CARDS = [
+  [
+    "Fisicoquímica",
+    "¿Qué porcentaje de la masa viva está en estado coloidal y qué efecto óptico produce?",
+    "Aproximadamente 90% en estado coloidal; produce el efecto Tyndall-Faraday."
+  ],
+  [
+    "Fisicoquímica",
+    "¿Qué estabiliza a los emulsoides frente a los suspensoides?",
+    "Emulsoides: hidratación. Suspensoides: carga eléctrica."
+  ],
+  [
+    "Fisicoquímica",
+    "¿Qué es el movimiento browniano y qué lo causa?",
+    "Movimiento irregular continuo de partículas coloidales por choques con las moléculas del disolvente."
+  ],
+  [
+    "Fisicoquímica",
+    "¿Cuál es el tamaño de partícula de disoluciones verdaderas, coloidales y groseras?",
+    "Verdaderas: <10 Å; Coloidales: 10–1,000 Å; Groseras: >1,000 Å."
+  ],
+  [
+    "Fisicoquímica",
+    "¿Qué membranas atraviesan las disoluciones verdaderas, coloidales y groseras?",
+    "Verdaderas: permeables y dialíticas. Coloidales: solo permeables. Groseras: ninguna."
+  ],
+  [
+    "Fisicoquímica",
+    "¿Cuál es el punto crioscópico del plasma sanguíneo y su osmolaridad equivalente?",
+    "-0.553 °C, equivalente a 0.297 Osm/kg (~300 mOsm)."
+  ],
+  [
+    "Fisicoquímica",
+    "¿Cuál es el descenso crioscópico de una solución 1 osmolal?",
+    "-1.86 °C."
+  ],
+  [
+    "Fisicoquímica",
+    "¿A cuántos mmHg equivale 1 miliosmol/kg de agua en presión osmótica?",
+    "17 mmHg (300 mOsm × 17 = 5,100 mmHg en líquidos corporales)."
+  ],
+  [
+    "Fisicoquímica",
+    "¿Cuál es el coeficiente osmótico del NaCl?",
+    "1.85 partículas reales por molécula disuelta."
+  ],
+  [
+    "Fisicoquímica",
+    "¿Qué ocurre con un eritrocito en solución hipotónica vs hipertónica?",
+    "Hipotónica: hemólisis (se hincha y rompe). Hipertónica: crenación (se retrae)."
+  ],
+  [
+    "Fisicoquímica",
+    "¿Cuáles son las 4 propiedades coligativas?",
+    "Descenso de presión de vapor, aumento del punto de ebullición, descenso crioscópico y presión osmótica."
+  ],
+  [
+    "Fisicoquímica",
+    "¿Qué establecen las leyes de Boyle, Charles, Gay-Lussac y Dalton?",
+    "Boyle: P₁V₁=P₂V₂. Charles: V₁/T₁=V₂/T₂. Gay-Lussac: P₁/T₁=P₂/T₂. Dalton: suma de presiones parciales."
+  ],
+  [
+    "Fisicoquímica",
+    "¿Qué establece la Ley de Henry y cuál es el coeficiente de solubilidad del CO₂, O₂ y N₂?",
+    "Solubilidad proporcional a presión parcial. CO₂ = 0.510 ml; O₂ = 0.022 ml; N₂ = 0.013 ml."
+  ],
+  [
+    "Fisicoquímica",
+    "¿Qué es la enfermedad por descompresión y cómo se previene en buzos?",
+    "Liberación de burbujas de N₂ al bajar la presión bruscamente; se previene sustituyendo N₂ por helio."
+  ],
+  [
+    "Fisicoquímica",
+    "¿Cuánto aumenta la velocidad de una reacción química por cada 10 °C de aumento?",
+    "Se duplica (+100%)."
+  ],
+  [
+    "Fisicoquímica",
+    "¿Qué diferencia hay entre absorción y adsorción de gases?",
+    "Absorción: fijación en toda la masa por reacción química. Adsorción: fijación solo en la superficie de un sólido."
+  ],
+  [
+    "Fisicoquímica",
+    "¿Cuál es la presión de vapor del agua a 37 °C y qué volumen tiene el espacio muerto?",
+    "Presión de vapor = 47 mmHg; espacio muerto = ~150 cc."
+  ],
+  [
+    "Fisicoquímica",
+    "¿Qué sustancia disminuye la tensión superficial alveolar y qué ocurre si falta?",
+    "Surfactante pulmonar; su déficit causa enfermedad de la membrana hialina."
+  ],
+  [
+    "Fisicoquímica",
+    "¿Qué porcentaje de agua tiene el cuerpo en niños, hombres jóvenes, mujeres jóvenes y ancianos?",
+    "Niños: 80%; hombres jóvenes: 60%; mujeres jóvenes: 50%; ancianos: 45%."
+  ],
+  [
+    "Fisicoquímica",
+    "¿Cuáles son los coeficientes relativos de difusión de CO₂, O₂, He y N₂?",
+    "CO₂ = 20.3; O₂ = 1.00; He = 0.95; N₂ = 0.53."
+  ],
+  [
+    "Fisicoquímica",
+    "¿Qué es un átomo según Demócrito, Lavoisier y Dalton?",
+    "Demócrito: sin división. Lavoisier: materia no se crea ni destruye. Dalton: partículas indivisibles con peso igual por elemento."
+  ],
+  [
+    "Fisicoquímica",
+    "¿Qué descubrieron Thomson, Rutherford, Bohr, Chadwick y Gell-Mann?",
+    "Thomson: electrón. Rutherford: núcleo. Bohr: órbitas. Chadwick: neutrón. Gell-Mann: quarks."
+  ],
+  [
+    "Fisicoquímica",
+    "¿Qué diferencia hay entre sustancia pura, compuesto y mezcla?",
+    "Sustancia pura: moléculas iguales. Compuesto: elementos combinados químicamente. Mezcla: interposición mecánica separable físicamente."
+  ],
+  [
+    "Fisicoquímica",
+    "¿Cuántas calorías libera el último y penúltimo enlace del ATP?",
+    "Último enlace: 7,000 cal/mol; penúltimo enlace: 8,300 cal/mol."
+  ],
+  [
+    "Fisicoquímica",
+    "¿Qué es la energía de activación y cómo actúan los catalizadores?",
+    "Suplemento de energía para iniciar la reacción; los catalizadores la disminuyen sin consumirse."
+  ],
+  [
+    "Fisicoquímica",
+    "¿Qué establece la Primera, Segunda y Tercera Ley de la termodinámica en el cuerpo?",
+    "1ª: energía se transforma. 2ª: mayor T° aumenta entropía y velocidad. 3ª: menor T° frena metabolismo (<20 °C detiene el corazón)."
+  ],
+  [
+    "Fisicoquímica",
+    "¿Qué diferencia hay entre evaporación y ebullición?",
+    "Evaporación: solo en la superficie libre. Ebullición: en toda la masa cuando presión de vapor iguala la atmosférica."
+  ],
+  [
+    "Fisicoquímica",
+    "¿En qué unidad se mide la viscosidad y cómo cambia con la temperatura?",
+    "En poises o milipoises (10⁻³ poises); disminuye al aumentar la temperatura."
+  ],
+  [
+    "Fisicoquímica",
+    "¿Qué sustancias disminuyen vs aumentan la tensión superficial del agua?",
+    "Disminuyen: jabones, sales biliares, surfactante. Aumentan: sales inorgánicas y compuestos polares."
+  ],
+  [
+    "Fisicoquímica",
+    "¿Qué es un equivalente (Eq) y una solución 1 Normal (1 N)?",
+    "1 mol ionizado dividido por su valencia (1 Eq = 1,000 mEq); 1 N = 1 gramo-equivalente por litro."
+  ],
+  [
+    "Fisicoquímica",
+    "¿Cuáles son las 5 capas de la barrera alvéolo-capilar?",
+    "Membrana alveolar, capa intersticial, membrana capilar, plasma sanguíneo y membrana del eritrocito."
+  ],
+  [
+    "Fisicoquímica",
+    "¿Cuál es el área de difusión pulmonar y la capacidad de difusión de O₂ en reposo?",
+    "Área: 50–70 m²; capacidad: 21 ml/min/mmHg (≈250 ml O₂/min con gradiente de 11 mmHg)."
+  ],
+  [
+    "Fisicoquímica",
+    "¿Qué es la Ley de acción de masas (LAM)?",
+    "Relación cuantitativa de equilibrios químicos entre concentraciones de reactivos y productos."
+  ],
+  [
+    "Fisicoquímica",
+    "¿Qué es el calor específico del agua y por qué estabiliza la temperatura?",
+    "Calorías para elevar 1 °C a 1 g de agua; su alto valor evita cambios bruscos de temperatura corporal."
+  ],
+  [
+    "Fisicoquímica",
+    "¿Qué es la presión de vapor saturante en el experimento de Torricelli?",
+    "Descenso de la columna de Hg (760 mmHg) por moléculas vaporizadas en equilibrio con el líquido."
+  ],
+  [
+    "Fisicoquímica",
+    "¿Por qué la temperatura de ebullición baja en las montañas?",
+    "Porque disminuye la presión atmosférica externa y la presión de vapor del líquido la iguala antes."
+  ],
+  [
+    "Fisicoquímica",
+    "¿Qué es un osmol y un miliosmol?",
+    "1 osmol = 1 mol de partículas no disociables (6.023×10²³); 1 mOsm = 10⁻³ osmoles."
+  ],
+  [
+    "Fisicoquímica",
+    "¿Cuál es la composición aproximada del aire alveolar respirando O₂ puro a 1 atm?",
+    "O₂: 673 mmHg, CO₂: 40 mmHg, H₂O: 47 mmHg (total 760 mmHg)."
+  ],
+  [
+    "Cap 1: Homeostasis",
+    "¿Quién introdujo el término 'medio interno' y quién 'homeostasis'?",
+    "Claude Bernard ('milieu intérieur', s. XIX) y Walter Cannon ('homeostasis', 1929)."
+  ],
+  [
+    "Cap 1: Homeostasis",
+    "¿Cuántas células tiene el cuerpo humano y cuántas son eritrocitos?",
+    "35 a 40 billones de células; ~25 billones son eritrocitos."
+  ],
+  [
+    "Cap 1: Homeostasis",
+    "¿Cuántas especies de microorganismos habitan normalmente el aparato digestivo?",
+    "Entre 400 y 1,000 especies."
+  ],
+  [
+    "Cap 1: Homeostasis",
+    "¿Qué porcentaje del cuerpo adulto es líquido y cómo se divide?",
+    "50–70% líquido: 2/3 intracelular y 1/3 extracelular."
+  ],
+  [
+    "Cap 1: Homeostasis",
+    "¿Cuáles son los iones principales del LEC vs LIC?",
+    "LEC: Na⁺, Cl⁻, HCO₃⁻. LIC: K⁺, Mg²⁺, PO₄³⁻."
+  ],
+  [
+    "Cap 1: Homeostasis",
+    "¿Con qué frecuencia recorre la sangre toda la circulación?",
+    "1 vez por minuto en reposo y hasta 6 veces por minuto en actividad intensa."
+  ],
+  [
+    "Cap 1: Homeostasis",
+    "¿Cuál es la distancia máxima habitual entre una célula y un capilar?",
+    "50 µm, lo que garantiza difusión en pocos segundos."
+  ],
+  [
+    "Cap 1: Homeostasis",
+    "¿Qué grosor tiene la membrana alveolar?",
+    "0.4 a 2 µm."
+  ],
+  [
+    "Cap 1: Homeostasis",
+    "¿Qué porcentaje del peso corporal representa el sistema tegumentario?",
+    "12% a 15% del peso corporal."
+  ],
+  [
+    "Cap 1: Homeostasis",
+    "¿Cuál es la fórmula de la ganancia de un sistema de control y su valor en barorreceptores vs temperatura?",
+    "Ganancia = Corrección / Error. Barorreceptores = -2; Temperatura = -33."
+  ],
+  [
+    "Cap 1: Homeostasis",
+    "¿Cuándo es útil la retroalimentación positiva en el organismo?",
+    "Coagulación sanguínea, parto y generación de potenciales de acción."
+  ],
+  [
+    "Cap 1: Homeostasis",
+    "¿Qué volumen de hemorragia supera la compensación y causa círculo vicioso mortal?",
+    "2 litros de sangre (1 litro suele ser compensado por retroalimentación negativa)."
+  ],
+  [
+    "Cap 1: Homeostasis",
+    "¿Qué es el control anterógrado y el control adaptativo?",
+    "Anterógrado: orden motora rápida sin esperar retroalimentación. Adaptativo: corrección en movimientos sucesivos si hubo error."
+  ],
+  [
+    "Cap 1: Homeostasis",
+    "¿Cuáles son los valores normales en LEC de Na⁺, K⁺, Ca²⁺, Cl⁻ y HCO₃⁻?",
+    "Na⁺: 142; K⁺: 4.2; Ca²⁺: 1.2; Cl⁻: 106; HCO₃⁻: 24 mmol/l."
+  ],
+  [
+    "Cap 1: Homeostasis",
+    "¿Cuáles son los valores normales y límites mortales de glucosa, temperatura y pH?",
+    "Glucosa: 90 mg/dl (límite 20–1,500); Temp: 37 °C (+7 °C mortal); pH: 7.4 (mortal ±0.5)."
+  ],
+  [
+    "Cap 1: Homeostasis",
+    "¿Qué diferencia hay entre líquido intracelular y extracelular en proporción corporal?",
+    "50–70% del cuerpo es líquido: 2/3 intracelular y 1/3 extracelular."
+  ],
+  [
+    "Cap 1: Homeostasis",
+    "¿Qué ocurre en la hipocalcemia e hiperpotasemia extremas según el Cap 1?",
+    "Ca²⁺ a la mitad causa contracciones tetánicas; K⁺ 2 veces mayor deprime el corazón y K⁺ <1/3 causa parálisis."
+  ],
+  [
+    "Cap 1: Homeostasis",
+    "¿Cuáles son las 3 partes principales del sistema nervioso?",
+    "Porción de aferencia sensitiva, sistema nervioso central (integradora) y porción eferente motora."
+  ],
+  [
+    "Cap 1: Homeostasis",
+    "¿Qué función cumplen los barorreceptores carotídeos y aórticos cuando sube la presión?",
+    "Inhiben el centro vasomotor bulbar, bajan la actividad simpática, causan vasodilatación y reducen el bombeo cardíaco."
+  ],
+  [
+    "Cap 1: Homeostasis",
+    "¿Qué porcentaje de agua tiene un hombre joven promedio y qué pasa al envejecer?",
+    "~60% en el joven; disminuye al envejecer por pérdida de masa muscular y aumento de grasa."
+  ],
+  [
+    "Cap 1: Homeostasis",
+    "¿Cuál es la función amortiguadora de oxígeno de la hemoglobina?",
+    "Capta O₂ en pulmones y solo lo libera en capilares tisulares cuando la concentración de O₂ en el tejido es baja."
+  ],
+  [
+    "Cap 1: Homeostasis",
+    "¿Qué diferencia hay entre fisiología general y fisiopatología?",
+    "Fisiología: mecanismos normales de la vida. Fisiopatología: alteraciones funcionales durante la enfermedad."
+  ],
+  [
+    "Cap 1: Homeostasis",
+    "¿Qué órganos eliminan productos metabólicos finales del cuerpo?",
+    "Pulmones (CO₂), riñones (urea, ácido úrico, creatinina, iones), digestivo (heces) e hígado (bilis/tóxicos)."
+  ],
+  [
+    "Cap 1: Homeostasis",
+    "¿Qué es el sistema nervioso autónomo (vegetativo)?",
+    "Parte del SN que opera de forma subconsciente controlando corazón, músculo liso y glándulas."
+  ],
+  [
+    "Cap 1: Homeostasis",
+    "¿Qué funciones regulan insulina, hormona tiroidea, cortisol y paratiroidea?",
+    "Tiroidea: velocidad metabólica; Insulina: glucosa; Corticosuprarrenales: Na⁺/K⁺/proteínas; Paratiroidea: Ca²⁺/fosfato óseo."
+  ],
+  [
+    "Cap 1: Homeostasis",
+    "¿Por qué el aumento de presión arterial en enfermedad renal crónica es un compromiso homeostático?",
+    "Ayuda a mantener la excreción de sal y agua a corto plazo, pero a largo plazo daña más los riñones."
+  ],
+  [
+    "Cap 2: La Célula",
+    "¿Cuáles son las 5 sustancias básicas del protoplasma y sus porcentajes?",
+    "Agua (70–85%), iones, proteínas (10–20%), lípidos (~2%; 95% en adipocitos) e hidratos de carbono (~1%)."
+  ],
+  [
+    "Cap 2: La Célula",
+    "¿Qué diferencia hay entre proteínas estructurales y funcionales?",
+    "Estructurales: polímeros/microtúbulos y colágeno. Funcionales: principalmente enzimas."
+  ],
+  [
+    "Cap 2: La Célula",
+    "¿Cuál es el grosor y composición porcentual de la membrana celular?",
+    "7.5–10 nm; 55% proteínas, 25% fosfolípidos, 13% colesterol, 4% otros lípidos, 3% carbohidratos."
+  ],
+  [
+    "Cap 2: La Célula",
+    "¿Qué función cumple el colesterol en la bicapa lipídica?",
+    "Determina el grado de permeabilidad a hidrosolubles y controla la fluidez de la membrana."
+  ],
+  [
+    "Cap 2: La Célula",
+    "¿Qué funciones cumple el glucocáliz?",
+    "Carga negativa, adhesión celular, receptor hormonal (ej. insulina) y reacciones inmunitarias."
+  ],
+  [
+    "Cap 2: La Célula",
+    "¿Qué función cumple el retículo endoplásmico rugoso vs liso?",
+    "RE rugoso: síntesis de proteínas. RE liso: síntesis de lípidos, glucógeno y detoxificación."
+  ],
+  [
+    "Cap 2: La Célula",
+    "¿Cuántas capas tiene el aparato de Golgi y qué forma?",
+    "4 o más capas apiladas; forma lisosomas y vesículas secretoras."
+  ],
+  [
+    "Cap 2: La Célula",
+    "¿Qué enzimas contienen los lisosomas y qué diámetro tienen?",
+    "Hasta 40 hidrolasas ácidas; diámetro de 250–750 nm."
+  ],
+  [
+    "Cap 2: La Célula",
+    "¿Qué contienen los peroxisomas y de dónde proceden?",
+    "Oxidasas y catalasa (oxidan tóxicos); proceden del RE liso."
+  ],
+  [
+    "Cap 2: La Célula",
+    "¿Cuáles son las 3 estructuras principales del citoesqueleto?",
+    "Microfilamentos (actina), filamentos intermedios y microtúbulos (tubulina)."
+  ],
+  [
+    "Cap 2: La Célula",
+    "¿Qué diámetro tienen los poros nucleares y qué hace el nucléolo?",
+    "Complejo de ~100 nm con abertura de ~9 nm; el nucléolo forma subunidades ribosómicas."
+  ],
+  [
+    "Cap 2: La Célula",
+    "¿Qué proteína recubre las vesículas de pinocitosis y qué requiere?",
+    "Clatrina; requiere Ca²⁺ y ATP."
+  ],
+  [
+    "Cap 2: La Célula",
+    "¿Qué es la opsonización en la fagocitosis?",
+    "Unión de anticuerpos a partículas extrañas para facilitar su ingestión por macrófagos."
+  ],
+  [
+    "Cap 2: La Célula",
+    "¿Qué es la autofagia?",
+    "Digestión y reciclaje de orgánulos celulares desgastados mediante autofagosomas y lisosomas."
+  ],
+  [
+    "Cap 2: La Célula",
+    "¿Cuántos ATP netos produce la glucólisis vs la fosforilación oxidativa?",
+    "Glucólisis: 2 ATP. Oxidación mitocondrial completa: hasta 38 ATP por glucosa."
+  ],
+  [
+    "Cap 2: La Célula",
+    "¿Cuál es la estructura de un cilio y qué proteína motora usa?",
+    "9 pares periféricos + 2 centrales (9+2), impulsados por brazos de dineína (ATPasa)."
+  ],
+  [
+    "Cap 2: La Célula",
+    "¿Cuáles son las 5 sustancias básicas del protoplasma?",
+    "Agua (70–85%), iones, proteínas (10–20%), lípidos (~2%; 95% en adipocitos) e hidratos de carbono (~1%)."
+  ],
+  [
+    "Cap 2: La Célula",
+    "¿Cuántas capas tiene el aparato de Golgi y qué orgánulos forma?",
+    "4 o más capas apiladas; forma lisosomas y vesículas secretoras."
+  ],
+  [
+    "Cap 2: La Célula",
+    "¿Qué es un cuerpo residual en la digestión celular?",
+    "Material no digerido que queda en la vesícula digestiva y se excreta por exocitosis."
+  ],
+  [
+    "Cap 2: La Célula",
+    "¿Cuáles son los 3 usos principales del ATP en la célula?",
+    "Transporte activo a través de membranas, síntesis química y trabajo mecánico."
+  ],
+  [
+    "Cap 2: La Célula",
+    "¿Qué impulsa el movimiento amebiano y qué lo guía?",
+    "Formación de seudópodos por polimerización de actina (con ATP y Ca²⁺), guiado por quimiotaxia."
+  ],
+  [
+    "Cap 2: La Célula",
+    "¿Qué diferencia hay entre membrana celular, citosol y protoplasma?",
+    "Protoplasma: toda la sustancia celular; Citosol: líquido gelatinoso del citoplasma; Membrana: bicapa que rodea la célula."
+  ],
+  [
+    "Cap 2: La Célula",
+    "¿Qué función tienen las proteínas integrales vs periféricas de membrana?",
+    "Integrales: canales, transportadores, receptores, enzimas. Periféricas: enzimas internas o reguladores de transporte."
+  ],
+  [
+    "Cap 2: La Célula",
+    "¿Qué es la heterofagia frente a la autofagia?",
+    "Heterofagia: digestión de material externo (fagocitosis/pinocitosis). Autofagia: digestión de orgánulos propios."
+  ],
+  [
+    "Cap 2: La Célula",
+    "¿Dónde ocurre la glucólisis vs el ciclo del ácido cítrico vs fosforilación oxidativa?",
+    "Glucólisis: citosol. Ciclo ácido cítrico: matriz mitocondrial. Fosforilación oxidativa: crestas mitocondriales."
+  ],
+  [
+    "Cap 2: La Célula",
+    "¿Qué estructura tienen las crestas mitocondriales y qué enzima contienen?",
+    "Plegamientos de la membrana interna con ATP sintetasa y cadena respiratoria."
+  ],
+  [
+    "Cap 3: Genética",
+    "¿Cuáles son los 3 componentes básicos de un nucleótido de ADN?",
+    "Ácido fosfórico, desoxirribosa y una base nitrogenada."
+  ],
+  [
+    "Cap 3: Genética",
+    "¿Cuáles son las purinas y pirimidinas del ADN y cómo se emparejan?",
+    "Purinas: Adenina y Guanina. Pirimidinas: Timina y Citosina (A-T, G-C)."
+  ],
+  [
+    "Cap 3: Genética",
+    "¿Qué es un triplete y un codón?",
+    "3 bases sucesivas en el ADN (triplete) o ARNm (codón) que especifican un aminoácido."
+  ],
+  [
+    "Cap 3: Genética",
+    "¿Qué diferencias tiene el ARN frente al ADN?",
+    "Azúcar ribosa en vez de desoxirribosa, y uracilo (U) en vez de timina (T)."
+  ],
+  [
+    "Cap 3: Genética",
+    "¿Qué enzima sintetiza el ARN y dónde se une?",
+    "ARN polimerasa; se une al promotor del gen."
+  ],
+  [
+    "Cap 3: Genética",
+    "¿Qué hace el espliceosoma durante la maduración del pre-ARNm?",
+    "Elimina los intrones (no codificantes) y empalma los exones (corte y empalme / splicing)."
+  ],
+  [
+    "Cap 3: Genética",
+    "¿Qué función cumplen ARNm, ARNt, ARNr y miARN?",
+    "ARNm: lleva codones; ARNt: lleva aminoácidos (anticodón); ARNr: forma ribosoma; miARN: regula/bloquea traducción."
+  ],
+  [
+    "Cap 3: Genética",
+    "¿Qué es un polirribosoma?",
+    "Varios ribosomas leyendo simultáneamente una misma cadena de ARNm."
+  ],
+  [
+    "Cap 3: Genética",
+    "¿Qué enzimas replican y unen la cadena retrasada del ADN?",
+    "ADN helicasa (abre hélice), ADN polimerasa (sintetiza) y ADN ligasa (une fragmentos de Okazaki)."
+  ],
+  [
+    "Cap 3: Genética",
+    "¿En qué fase de la interfase se duplica el ADN?",
+    "En la fase S (entre G₁ y G₂)."
+  ],
+  [
+    "Cap 3: Genética",
+    "¿Cuáles son las 5 fases de la mitosis y qué ocurre en la metafase?",
+    "Profase, Prometafase, Metafase (alineación en plano ecuatorial), Anafase, Telofase (+ citocinesis)."
+  ],
+  [
+    "Cap 3: Genética",
+    "¿Qué son los telómeros y qué hace la telomerasa?",
+    "Secuencias repetitivas en extremos cromosómicos que se acortan al dividirse; la telomerasa los mantiene."
+  ],
+  [
+    "Cap 3: Genética",
+    "¿Qué enzimas ejecutan la apoptosis y en qué se diferencia de la necrosis?",
+    "Caspasas; la apoptosis es muerte ordenada sin inflamación."
+  ],
+  [
+    "Cap 3: Genética",
+    "¿Qué dos tipos de genes mutan para originar cáncer?",
+    "Oncogenes (activación) y genes supresores de tumores (pérdida de función)."
+  ],
+  [
+    "Cap 3: Genética",
+    "¿Cómo se controla la actividad enzimática además de la transcripción?",
+    "Por inhibición por retroalimentación y activación enzimática (segundos mensajeros)."
+  ],
+  [
+    "Cap 3: Genética",
+    "¿Dónde se une la ARN polimerasa para iniciar la transcripción?",
+    "En el promotor del gen."
+  ],
+  [
+    "Cap 3: Genética",
+    "¿Qué modificaciones sufre el pre-ARNm en eucariotas además del splicing?",
+    "Adición de una caperuza en el extremo 5' y una cola poli-A en el extremo 3'."
+  ],
+  [
+    "Cap 3: Genética",
+    "¿Qué ocurre en la metafase y anafase de la mitosis?",
+    "Metafase: cromosomas se alinean en el plano ecuatorial. Anafase: cromátidas hermanas se separan a polos opuestos."
+  ],
+  [
+    "Cap 3: Genética",
+    "¿Qué ocurre en la telofase y citocinesis?",
+    "Se forman 2 nuevos núcleos, se descondensan cromosomas y el anillo contráctil divide el citoplasma."
+  ],
+  [
+    "Cap 3: Genética",
+    "¿Qué es la diferenciación celular?",
+    "Activación selectiva de genes distintos para formar tejidos especializados."
+  ],
+  [
+    "Cap 3: Genética",
+    "¿En qué se diferencia la apoptosis de la necrosis?",
+    "Apoptosis: muerte programada ordenada por caspasas sin inflamación. Necrosis: muerte traumática con inflamación."
+  ],
+  [
+    "Cap 3: Genética",
+    "¿Cómo se controla la actividad enzimática además de la síntesis génica?",
+    "Por inhibición por retroalimentación (producto final inhibe primera enzima) y activación por segundos mensajeros."
+  ],
+  [
+    "Cap 3: Genética",
+    "¿Qué son exones e intrones?",
+    "Exones: secuencias codificantes que permanecen en el ARNm maduro. Intrones: secuencias no codificantes eliminadas."
+  ],
+  [
+    "Cap 3: Genética",
+    "¿Qué es la replicación semiconservativa del ADN?",
+    "Cada nueva doble hélice conserva una cadena original y una cadena recién sintetizada."
+  ],
+  [
+    "Cap 3: Genética",
+    "¿Qué son los fragmentos de Okazaki?",
+    "Segmentos cortos sintetizados en la cadena retrasada durante la replicación del ADN."
+  ],
+  [
+    "Cap 3: Genética",
+    "¿Qué es la inhibición por contacto en el crecimiento celular?",
+    "Mecanismo normal que detiene la división celular cuando las células tocan a sus vecinas (se pierde en el cáncer)."
+  ],
+  [
+    "Cap 3: Genética",
+    "¿Qué ocurre en la profase y prometafase de la mitosis?",
+    "Profase: condensación de cromosomas y migración de centríolos. Prometafase: ruptura nuclear y unión al cinetocoro."
+  ],
+  [
+    "Cap 4: Membrana",
+    "¿Cuál es la concentración en LEC y LIC de Na⁺, K⁺ y Cl⁻?",
+    "LEC: Na⁺ 142, K⁺ 4, Cl⁻ 103 mEq/l. LIC: Na⁺ 10, K⁺ 140, Cl⁻ 4 mEq/l."
+  ],
+  [
+    "Cap 4: Membrana",
+    "¿Qué moléculas atraviesan directamente la bicapa lipídica?",
+    "Sustancias liposolubles como O₂, CO₂, nitrógeno y alcohol."
+  ],
+  [
+    "Cap 4: Membrana",
+    "¿Qué son las acuaporinas?",
+    "Canales proteicos específicos que permiten el paso rápido de agua (ej. AQP-2 renal)."
+  ],
+  [
+    "Cap 4: Membrana",
+    "¿Qué dos tipos de compuertas tienen los canales proteicos?",
+    "Activación por voltaje y activación química (por ligando, ej. acetilcolina)."
+  ],
+  [
+    "Cap 4: Membrana",
+    "¿Qué diferencia la difusión simple de la facilitada?",
+    "La facilitada usa proteína transportadora, sufre cambio conformacional y presenta saturación (V_máx)."
+  ],
+  [
+    "Cap 4: Membrana",
+    "¿Qué ejemplos clásicos usan difusión facilitada?",
+    "Glucosa y la mayoría de aminoácidos."
+  ],
+  [
+    "Cap 4: Membrana",
+    "¿Cuál es la ecuación de Nernst a 37 °C?",
+    "FEM (mV) = ±61 · log(C₁ / C₂) para iones monovalentes."
+  ],
+  [
+    "Cap 4: Membrana",
+    "¿De qué depende la presión osmótica?",
+    "Del número de partículas osmóticamente activas por unidad de volumen, no de su masa."
+  ],
+  [
+    "Cap 4: Membrana",
+    "¿Cuál es la osmolaridad normal de los líquidos corporales?",
+    "~300 mOsm/l (~5,500 mmHg)."
+  ],
+  [
+    "Cap 4: Membrana",
+    "¿Cuántos Na⁺ y K⁺ mueve la bomba Na⁺/K⁺ ATPasa por cada ATP?",
+    "3 Na⁺ hacia el exterior y 2 K⁺ hacia el interior."
+  ],
+  [
+    "Cap 4: Membrana",
+    "¿Por qué la bomba Na⁺/K⁺ controla el volumen celular?",
+    "Al expulsar 3 Na⁺ por cada 2 K⁺ que entran, evita la entrada excesiva de agua y la lisis osmótica."
+  ],
+  [
+    "Cap 4: Membrana",
+    "¿Dónde actúa la bomba de H⁺ (transporte activo primario)?",
+    "En glándulas gástricas (células parietales, HCl) y túbulos renales (células intercaladas)."
+  ],
+  [
+    "Cap 4: Membrana",
+    "¿Qué es el cotransporte (simporte) y qué ejemplos hay?",
+    "Na⁺ y otra sustancia entran en la misma dirección (ej. Na⁺-glucosa y Na⁺-aminoácidos)."
+  ],
+  [
+    "Cap 4: Membrana",
+    "¿Qué es el contratransporte (antiporte) y qué ejemplos hay?",
+    "Na⁺ entra y otra sustancia sale en dirección opuesta (ej. Na⁺/Ca²⁺ y Na⁺/H⁺)."
+  ],
+  [
+    "Cap 4: Membrana",
+    "¿Cómo ocurre el transporte transcelular en epitelios?",
+    "Entrada por borde luminal (difusión/cotransporte) y salida por borde basolateral (transporte activo)."
+  ],
+  [
+    "Cap 4: Membrana",
+    "¿Qué es una bomba electrógena?",
+    "Bomba que genera un potencial eléctrico neto al mover más cargas en una dirección (ej. Na⁺/K⁺ ATPasa)."
+  ],
+  [
+    "Cap 4: Membrana",
+    "¿Dónde actúa la bomba de Ca²⁺ y cuál es la concentración citosólica de Ca²⁺?",
+    "Bombea Ca²⁺ al exterior o al retículo sarcoplásmico; en citosol es ~10⁻⁴ mEq/l."
+  ],
+  [
+    "Cap 4: Membrana",
+    "¿Qué 3 factores determinan la tasa neta de difusión?",
+    "Diferencia de concentración, potencial eléctrico (Nernst) y diferencia de presión."
+  ],
+  [
+    "Cap 4: Membrana",
+    "¿Qué es el filtro de selectividad de los canales de K⁺?",
+    "Anillo de oxígenos carbonílicos que deshidrata el K⁺ para dejarlo pasar pero impide el paso del Na⁺."
+  ],
+  [
+    "Cap 4: Membrana",
+    "¿Qué es la V_máx en la difusión facilitada?",
+    "Velocidad máxima de transporte limitada por la saturación de todas las proteínas transportadoras."
+  ],
+  [
+    "Cap 4: Membrana",
+    "¿Qué diferencia hay entre osmolalidad y osmolaridad?",
+    "Osmolalidad: osmoles por kg de agua. Osmolaridad: osmoles por litro de solución."
+  ],
+  [
+    "Cap 4: Membrana",
+    "¿Por qué el transporte activo secundario no consume ATP directamente?",
+    "Usa la energía potencial del gradiente de Na⁺ generado previamente por la bomba Na⁺/K⁺ ATPasa."
+  ],
+  [
+    "Cap 5: Potenciales",
+    "¿Qué calcula la ecuación de Nernst vs la de Goldman-Hodgkin-Katz?",
+    "Nernst: equilibrio de 1 ion. Goldman: potencial resultante de varios iones (Na⁺, K⁺, Cl⁻) según su permeabilidad."
+  ],
+  [
+    "Cap 5: Potenciales",
+    "¿Cuál es el potencial de Nernst del K⁺ y del Na⁺ en fibras nerviosas?",
+    "K⁺ ≈ -94 mV; Na⁺ ≈ +61 mV."
+  ],
+  [
+    "Cap 5: Potenciales",
+    "¿Cuál es el potencial de membrana en reposo neuronal y qué lo genera?",
+    "-90 mV: -86 mV por canales de fuga de K⁺ y -4 mV por la bomba Na⁺/K⁺."
+  ],
+  [
+    "Cap 5: Potenciales",
+    "¿Qué tanto más permeable es la membrana en reposo al K⁺ que al Na⁺?",
+    "Aproximadamente 100 veces más permeable al K⁺."
+  ],
+  [
+    "Cap 5: Potenciales",
+    "¿Qué ocurre en la fase de despolarización del potencial de acción?",
+    "Se abren canales rápidos de Na⁺ activados por voltaje; entra Na⁺ y el potencial sube hasta +35 mV."
+  ],
+  [
+    "Cap 5: Potenciales",
+    "¿Qué ocurre en la fase de repolarización?",
+    "Se inactivan los canales de Na⁺ y se abren los canales de K⁺ activados por voltaje; sale K⁺."
+  ],
+  [
+    "Cap 5: Potenciales",
+    "¿Cuántas compuertas tiene el canal de Na⁺ activado por voltaje?",
+    "2 compuertas: activación (exterior, rápida) e inactivación (interior, lenta)."
+  ],
+  [
+    "Cap 5: Potenciales",
+    "¿Cuál es el umbral aproximado para disparar un potencial de acción nervioso?",
+    "-65 mV (subida de 15–30 mV desde -90 mV)."
+  ],
+  [
+    "Cap 5: Potenciales",
+    "¿Qué es el principio del todo o nada?",
+    "Si se alcanza el umbral el potencial se propaga completo; si no, no se produce."
+  ],
+  [
+    "Cap 5: Potenciales",
+    "¿En qué dirección se propaga un potencial de acción desde un punto estimulado?",
+    "En ambas direcciones a lo largo de toda la membrana."
+  ],
+  [
+    "Cap 5: Potenciales",
+    "¿Qué causa la meseta del potencial de acción cardíaco y cuánto dura?",
+    "Canales lentos de Ca²⁺-Na⁺; dura 0.2–0.3 segundos."
+  ],
+  [
+    "Cap 5: Potenciales",
+    "¿Qué permite la ritmicidad espontánea en corazón o intestino?",
+    "Permeabilidad basal suficiente al Na⁺ (o Ca²⁺) para despolarizarse hasta el umbral de forma rítmica."
+  ],
+  [
+    "Cap 5: Potenciales",
+    "¿Qué células forman la mielina periférica y qué son los nódulos de Ranvier?",
+    "Células de Schwann (esfingomielina); los nódulos son interrupciones cada 1–3 mm donde se generan potenciales."
+  ],
+  [
+    "Cap 5: Potenciales",
+    "¿Qué ventajas tiene la conducción saltatoria?",
+    "Aumenta la velocidad (hasta 100 m/s vs 0.25 m/s) y ahorra energía."
+  ],
+  [
+    "Cap 5: Potenciales",
+    "¿Qué diferencia hay entre período refractario absoluto y relativo?",
+    "Absoluto: canales de Na⁺ inactivados, imposible reexcitar. Relativo: requiere estímulo mayor al normal."
+  ],
+  [
+    "Cap 5: Potenciales",
+    "¿Cómo actúan el Ca²⁺ elevado y los anestésicos locales (lidocaína)?",
+    "Ca²⁺ reduce permeabilidad al Na⁺ (estabilizador). Anestésicos bloquean compuertas de activación de Na⁺."
+  ],
+  [
+    "Cap 5: Potenciales",
+    "¿Qué es el sobretiro en un potencial de acción?",
+    "Cuando el potencial supera los 0 mV y alcanza valores positivos (hasta +35 mV)."
+  ],
+  [
+    "Cap 5: Potenciales",
+    "¿Qué células forman la mielina periférica y qué distancia hay entre nódulos de Ranvier?",
+    "Células de Schwann (esfingomielina); nódulos cada 1 a 3 mm."
+  ],
+  [
+    "Cap 5: Potenciales",
+    "¿Cuál es la velocidad de conducción en fibras mielínicas grandes vs amielínicas pequeñas?",
+    "Mielínicas grandes: hasta 100 m/s. Amielínicas pequeñas: ~0.25 m/s."
+  ],
+  [
+    "Cap 5: Potenciales",
+    "¿Qué electrodo excita (despolariza) y cuál inhibe (hiperpolariza)?",
+    "El cátodo (-) despolariza y excita; el ánodo (+) hiperpolariza e inhibe."
+  ],
+  [
+    "Cap 5: Potenciales",
+    "¿Cómo afectan la hipocalcemia y la hipercalcemia a la excitabilidad nerviosa?",
+    "Hipocalcemia aumenta permeabilidad al Na⁺ (tetania); hipercalcemia estabiliza la membrana."
+  ],
+  [
+    "Cap 5: Potenciales",
+    "¿Cómo actúan los anestésicos locales como la lidocaína o procaína?",
+    "Bloquean las compuertas de activación de los canales de Na⁺."
+  ],
+  [
+    "Cap 5: Potenciales",
+    "¿Qué función cumple la bomba Na⁺/K⁺ después de múltiples potenciales de acción?",
+    "Restablece lentamente los gradientes iónicos consumiendo ATP (produce calor)."
+  ],
+  [
+    "Cap 5: Potenciales",
+    "¿Qué es la conducción electrotónica vs potencial de acción?",
+    "Electrotónica: propagación pasiva decreciente sin umbral. Potencial de acción: regenerativo todo o nada."
+  ],
+  [
+    "Cap 5: Potenciales",
+    "¿Qué es el período refractario y qué lo causa?",
+    "Tiempo en que una membrana excitable no puede volver a disparar por inactivación de canales de Na⁺."
+  ],
+  [
+    "Cap 5: Potenciales",
+    "¿Qué es la hiperpolarización post-potencial?",
+    "Descenso transitorio por debajo de -90 mV al final de la repolarización porque los canales de K⁺ cierran lento."
+  ],
+  [
+    "Cap 6: Músculo Esquelético",
+    "¿Cuántos filamentos de miosina y actina tiene cada miofibrilla?",
+    "~1,500 de miosina (gruesos) y ~3,000 de actina (delgados)."
+  ],
+  [
+    "Cap 6: Músculo Esquelético",
+    "¿Qué hay en la banda I, la banda A y el disco Z?",
+    "Banda I: solo actina. Banda A: miosina + actina superpuesta. Disco Z: une la actina."
+  ],
+  [
+    "Cap 6: Músculo Esquelético",
+    "¿Qué es el sarcómero y cuál es su longitud en reposo?",
+    "Segmento entre dos discos Z (~2 µm en reposo)."
+  ],
+  [
+    "Cap 6: Músculo Esquelético",
+    "¿Qué función cumple la titina?",
+    "Proteína elástica que mantiene en su lugar los filamentos de miosina y actina."
+  ],
+  [
+    "Cap 6: Músculo Esquelético",
+    "¿Qué proteínas forman el filamento delgado?",
+    "F-actina, tropomiosina (cubre sitios activos en reposo) y troponina (TnI, TnT, TnC)."
+  ],
+  [
+    "Cap 6: Músculo Esquelético",
+    "¿Qué hace el Ca²⁺ al unirse a la troponina C?",
+    "Desplaza la tropomiosina y expone los sitios activos de la actina para las cabezas de miosina."
+  ],
+  [
+    "Cap 6: Músculo Esquelético",
+    "¿Qué actividad enzimática tiene la cabeza de miosina?",
+    "Actividad ATPasa."
+  ],
+  [
+    "Cap 6: Músculo Esquelético",
+    "¿Qué papel cumple el ATP nuevo en el ciclo de puentes cruzados (teoría de la cremallera)?",
+    "Permite que la cabeza de miosina se separe de la actina (sin ATP ocurre rigor mortis)."
+  ],
+  [
+    "Cap 6: Músculo Esquelético",
+    "¿Cuál es la longitud óptima del sarcómero para generar tensión máxima?",
+    "2.0 a 2.2 µm (máxima superposición de puentes cruzados)."
+  ],
+  [
+    "Cap 6: Músculo Esquelético",
+    "¿Cuáles son las 3 fuentes de ATP durante la contracción muscular?",
+    "1) Fosfocreatina (5–8 s), 2) Glucólisis anaerobia (~1 min), 3) Metabolismo oxidativo (>95% en ejercicio largo)."
+  ],
+  [
+    "Cap 6: Músculo Esquelético",
+    "¿Qué porcentaje de la energía muscular se convierte en trabajo mecánico?",
+    "Menos del 25% (el resto se libera como calor)."
+  ],
+  [
+    "Cap 6: Músculo Esquelético",
+    "¿Qué diferencia hay entre contracción isométrica e isotónica?",
+    "Isométrica: tensión sin acortamiento. Isotónica: acortamiento con tensión constante."
+  ],
+  [
+    "Cap 6: Músculo Esquelético",
+    "¿En qué se diferencian las fibras rápidas (blancas) de las lentas (rojas)?",
+    "Rápidas: grandes, glucólisis rápida. Lentas: pequeñas, muchas mitocondrias, mioglobina y capilares."
+  ],
+  [
+    "Cap 6: Músculo Esquelético",
+    "¿Qué es una unidad motora y el principio del tamaño?",
+    "1 motoneurona + sus fibras; primero se reclutan unidades pequeñas y luego las grandes."
+  ],
+  [
+    "Cap 6: Músculo Esquelético",
+    "¿Qué es la tetanización?",
+    "Fusión de contracciones sucesivas por alta frecuencia de estimulación."
+  ],
+  [
+    "Cap 6: Músculo Esquelético",
+    "¿Qué diferencia hay entre hipertrofia, atrofia e hiperplasia?",
+    "Hipertrofia: aumento del tamaño de fibras. Atrofia: reducción por desuso. Hiperplasia: aumento en número de fibras."
+  ],
+  [
+    "Cap 6: Músculo Esquelético",
+    "¿Cuáles son las 3 subunidades de la troponina y a qué se une cada una?",
+    "TnI (actina), TnT (tropomiosina), TnC (Ca²⁺)."
+  ],
+  [
+    "Cap 6: Músculo Esquelético",
+    "¿Qué papel cumple el golpe activo en la teoría de la cremallera?",
+    "Flexión de la cabeza de miosina que tira del filamento de actina hacia el centro del sarcómero."
+  ],
+  [
+    "Cap 6: Músculo Esquelético",
+    "¿Cómo cambia la velocidad de contracción al aumentar la carga?",
+    "Disminuye; cuando la carga iguala la fuerza máxima, la velocidad es cero."
+  ],
+  [
+    "Cap 6: Músculo Esquelético",
+    "¿Qué es la sumación de fibras múltiples vs sumación de frecuencia?",
+    "Fibras múltiples: reclutar más unidades motoras. Frecuencia: aumentar disparos hasta llegar a tetanización."
+  ],
+  [
+    "Cap 6: Músculo Esquelético",
+    "¿Qué es el tono muscular y qué lo mantiene?",
+    "Tensión residual basal en reposo mantenida por impulsos continuos desde la médula espinal."
+  ],
+  [
+    "Cap 6: Músculo Esquelético",
+    "¿Qué causa la fatiga muscular?",
+    "Agotamiento del glucógeno muscular y falla progresiva de la transmisión neuromuscular en esfuerzo intenso."
+  ],
+  [
+    "Cap 7: Excitación Esquelética",
+    "¿Qué es la placa motora terminal y cuánto mide la hendidura sináptica?",
+    "Invaginación del sarcolema (gotiera sináptica + hendiduras subneurales); hendidura de 20–30 nm."
+  ],
+  [
+    "Cap 7: Excitación Esquelética",
+    "¿Qué ion desencadena la exocitosis de acetilcolina en la placa motora?",
+    "Entrada de Ca²⁺ por canales activados por voltaje en el terminal axónico."
+  ],
+  [
+    "Cap 7: Excitación Esquelética",
+    "¿A qué receptores se une la ACh en el músculo y qué ion entra principalmente?",
+    "Receptores nicotínicos de ACh; entra principalmente Na⁺."
+  ],
+  [
+    "Cap 7: Excitación Esquelética",
+    "¿Qué es el potencial de la placa terminal?",
+    "Despolarización local (+50 a +75 mV) que dispara el potencial de acción muscular."
+  ],
+  [
+    "Cap 7: Excitación Esquelética",
+    "¿Qué enzima destruye la ACh en la hendidura sináptica?",
+    "Acetilcolinesterasa (en milisegundos, evitando reexcitación)."
+  ],
+  [
+    "Cap 7: Excitación Esquelética",
+    "¿Cómo actúan la metacolina, carbacol y nicotina en la placa motora?",
+    "Simulan la ACh pero no son destruidos por acetilcolinesterasa (causan espasmo muscular)."
+  ],
+  [
+    "Cap 7: Excitación Esquelética",
+    "¿Cómo actúan la neostigmina y el gas nervioso (DFP)?",
+    "Inhiben la acetilcolinesterasa, acumulando ACh."
+  ],
+  [
+    "Cap 7: Excitación Esquelética",
+    "¿Cómo actúan el curare y la toxina botulínica?",
+    "Curare: bloquea receptores de ACh. Toxina botulínica: impide liberación de ACh."
+  ],
+  [
+    "Cap 7: Excitación Esquelética",
+    "¿Qué es la miastenia grave y con qué fármaco mejora?",
+    "Anticuerpos contra receptores nicotínicos de ACh; mejora con neostigmina."
+  ],
+  [
+    "Cap 7: Excitación Esquelética",
+    "¿Cuál es el potencial de reposo y duración del potencial de acción muscular?",
+    "Reposo: -80 a -90 mV; duración: 1–5 ms; velocidad: 3–5 m/s."
+  ],
+  [
+    "Cap 7: Excitación Esquelética",
+    "¿Qué forman los túbulos T y las cisternas terminales?",
+    "Tríadas (1 túbulo T + 2 cisternas terminales)."
+  ],
+  [
+    "Cap 7: Excitación Esquelética",
+    "¿Qué receptores acoplan el túbulo T con la liberación de Ca²⁺?",
+    "Receptores de dihidropiridina (DHP, voltaje) abren canales de rianodina en el retículo sarcoplásmico."
+  ],
+  [
+    "Cap 7: Excitación Esquelética",
+    "¿Qué proteína bombea el Ca²⁺ de vuelta al retículo sarcoplásmico y cuál lo fija adentro?",
+    "Bomba SERCA (Ca²⁺ ATPasa) lo devuelve; calsecuestrina lo almacena dentro."
+  ],
+  [
+    "Cap 7: Excitación Esquelética",
+    "¿Qué es el potencial de la placa terminal y cuánto despolariza?",
+    "Despolarización local (+50 a +75 mV) que supera el umbral y dispara el potencial de acción muscular."
+  ],
+  [
+    "Cap 7: Excitación Esquelética",
+    "¿Qué enzima destruye la ACh en la hendidura sináptica y dónde está ubicada?",
+    "Acetilcolinesterasa, ubicada en la lámina basal de la hendidura sináptica."
+  ],
+  [
+    "Cap 7: Excitación Esquelética",
+    "¿Cómo actúan la neostigmina, fisostigmina y el gas nervioso (DFP)?",
+    "Inhiben la acetilcolinesterasa, acumulando ACh en la hendidura."
+  ],
+  [
+    "Cap 7: Excitación Esquelética",
+    "¿Qué es el factor de seguridad de la unión neuromuscular?",
+    "Cada impulso produce un potencial de placa terminal ~3 veces mayor al necesario para excitar la fibra."
+  ],
+  [
+    "Cap 7: Excitación Esquelética",
+    "¿Qué función tienen los túbulos transversos (túbulos T)?",
+    "Invaginaciones del sarcolema que llevan el potencial de acción hacia el interior hasta las miofibrillas."
+  ],
+  [
+    "Cap 7: Excitación Esquelética",
+    "¿Qué es una tríada muscular?",
+    "1 túbulo T flanqueado por 2 cisternas terminales del retículo sarcoplásmico."
+  ],
+  [
+    "Cap 7: Excitación Esquelética",
+    "¿Qué proteína bombea Ca²⁺ de vuelta al retículo sarcoplásmico y cuál lo fija adentro?",
+    "Bomba SERCA (Ca²⁺ ATPasa) lo devuelve; calsecuestrina lo almacena dentro."
+  ],
+  [
+    "Cap 7: Excitación Esquelética",
+    "¿Cuál es la concentración aproximada de Ca²⁺ que alcanza el sarcoplasma durante la contracción?",
+    "~2 × 10⁻⁴ mol/l."
+  ],
+  [
+    "Cap 7: Excitación Esquelética",
+    "¿Qué ocurre en la fatiga de la unión neuromuscular?",
+    "Agotamiento transitorio de vesículas de ACh tras estimulación muy rápida y prolongada."
+  ],
+  [
+    "Cap 7: Excitación Esquelética",
+    "¿Qué diferencia temporal hay entre el potencial de acción muscular y la sacudida mecánica?",
+    "El potencial dura 1–5 ms; la contracción comienza justo después y dura mucho más."
+  ],
+  [
+    "Cap 7: Excitación Esquelética",
+    "¿Qué pasa con el músculo esquelético si se bloquea la bomba SERCA?",
+    "No puede bombear Ca²⁺ de regreso al retículo sarcoplásmico y permanece contraído (sin relajación)."
+  ],
+  [
+    "Cap 7: Excitación Esquelética",
+    "¿Por qué la neostigmina alivia la miastenia grave?",
+    "Inhibe la acetilcolinesterasa, aumentando la ACh disponible para los pocos receptores funcionales."
+  ],
+  [
+    "Cap 8: Músculo Liso",
+    "¿Qué diferencia el músculo liso multiunitario del unitario?",
+    "Multiunitario: fibras independientes (iris, ciliar). Unitario: unido por gap junctions (intestino, útero, vasos)."
+  ],
+  [
+    "Cap 8: Músculo Liso",
+    "¿Qué sustituye a los discos Z y a la troponina en el músculo liso?",
+    "Cuerpos densos (en lugar de discos Z) y calmodulina (en lugar de troponina)."
+  ],
+  [
+    "Cap 8: Músculo Liso",
+    "¿Cuánto ATP consume el músculo liso respecto al esquelético?",
+    "De 1/10 a 1/300 del ATP del músculo esquelético."
+  ],
+  [
+    "Cap 8: Músculo Liso",
+    "¿Qué es el mecanismo de 'cerrojo'?",
+    "Mantiene contracción tónica prolongada durante horas con mínimo consumo de ATP."
+  ],
+  [
+    "Cap 8: Músculo Liso",
+    "¿De dónde proviene la mayor parte del Ca²⁺ para contraer el músculo liso?",
+    "Del líquido extracelular (el retículo sarcoplásmico es poco desarrollado)."
+  ],
+  [
+    "Cap 8: Músculo Liso",
+    "¿Qué enzima activa el complejo Ca²⁺-calmodulina y qué hace para relajar?",
+    "Activa la miosina cinasa de cadena ligera (MLCK); la relajación la realiza la miosina fosfatasa."
+  ],
+  [
+    "Cap 8: Músculo Liso",
+    "¿Cómo se llaman las estructuras donde liberan neurotransmisores los nervios autónomos en músculo liso?",
+    "Varicosidades (uniones neuromusculares difusas)."
+  ],
+  [
+    "Cap 8: Músculo Liso",
+    "¿Qué factores químicos locales causan vasodilatación (relajación)?",
+    "Falta de O₂, exceso de CO₂, H⁺, adenosina, lactato y óxido nítrico (NO)."
+  ],
+  [
+    "Cap 8: Músculo Liso",
+    "¿Cuál es el potencial de reposo del músculo liso?",
+    "-50 a -60 mV."
+  ],
+  [
+    "Cap 8: Músculo Liso",
+    "¿Qué ion genera principalmente los potenciales de acción en espiga del músculo liso?",
+    "Canales lentos de Ca²⁺ (no de Na⁺)."
+  ],
+  [
+    "Cap 8: Músculo Liso",
+    "¿Qué son las ondas lentas del músculo liso visceral?",
+    "Oscilaciones rítmicas espontáneas que al llegar a -35 mV disparan potenciales en espiga."
+  ],
+  [
+    "Cap 8: Músculo Liso",
+    "¿Qué ocurre al estirar bruscamente un músculo liso unitario?",
+    "Se despolariza y genera contracción automática (base del peristaltismo)."
+  ],
+  [
+    "Cap 8: Músculo Liso",
+    "¿Cómo pueden las hormonas contraer el músculo liso sin potencial de acción?",
+    "Mediante acoplamiento farmacomecánico (segundos mensajeros que liberan Ca²⁺ interno)."
+  ],
+  [
+    "Cap 8: Músculo Liso",
+    "¿Qué dimensiones tienen las fibras de músculo liso frente a las esqueléticas?",
+    "1–5 µm de diámetro y 20–500 µm de longitud (mucho más pequeñas que las esqueléticas)."
+  ],
+  [
+    "Cap 8: Músculo Liso",
+    "¿Qué sustituye a los discos Z en el músculo liso?",
+    "Cuerpos densos (unidos a la membrana o dispersos en el citoplasma)."
+  ],
+  [
+    "Cap 8: Músculo Liso",
+    "¿Qué porcentaje de su longitud puede acortarse el músculo liso frente al esquelético?",
+    "Hasta dos tercios (66%) de su longitud, frente a ~1/3 en el esquelético."
+  ],
+  [
+    "Cap 8: Músculo Liso",
+    "¿Qué enzima fosforila la miosina y qué enzima la desfosforila para relajar?",
+    "Miosina cinasa de cadena ligera (MLCK) fosforila; miosina fosfatasa desfosforila."
+  ],
+  [
+    "Cap 8: Músculo Liso",
+    "¿Qué son las caveolas en el músculo liso?",
+    "Pequeñas invaginaciones de la membrana análogas a los túbulos T rudimentarios."
+  ],
+  [
+    "Cap 8: Músculo Liso",
+    "¿Qué determina que la noradrenalina o ACh excite o inhiba un músculo liso?",
+    "El tipo de receptor de membrana (excitador o inhibidor) presente en ese órgano."
+  ],
+  [
+    "Cap 8: Músculo Liso",
+    "¿Qué factores químicos locales causan relajación vascular (vasodilatación)?",
+    "Falta de O₂, exceso de CO₂, H⁺, adenosina, lactato y óxido nítrico (NO)."
+  ],
+  [
+    "Cap 8: Músculo Liso",
+    "¿Qué hormonas actúan frecuentemente sobre el músculo liso?",
+    "Noradrenalina, adrenalina, angiotensina II, endotelina, vasopresina, oxitocina, serotonina e histamina."
+  ],
+  [
+    "Cap 8: Músculo Liso",
+    "¿Qué tipos de potenciales de acción presenta el músculo liso unitario?",
+    "En espiga (10–50 ms) y con meseta (0.2–1 s, ej. útero, uréter)."
+  ],
+  [
+    "Cap 8: Músculo Liso",
+    "¿Por qué el músculo liso tarda más en relajarse que el esquelético?",
+    "Porque su bomba de Ca²⁺ es mucho más lenta y depende de la miosina fosfatasa."
+  ],
+  [
+    "Cap 8: Músculo Liso",
+    "¿Qué ejemplo de músculo liso es multiunitario y qué ejemplo es unitario?",
+    "Multiunitario: iris, músculo ciliar, piloerectores. Unitario: tubo digestivo, útero, uréteres, vasos."
+  ],
+  [
+    "Cap 46: Org. SN",
+    "¿Cuántas neuronas tiene el SNC y cuántas fibras aferentes?",
+    "100,000 millones de neuronas y ~200,000 fibras aferentes."
+  ],
+  [
+    "Cap 46: Org. SN",
+    "¿Qué porcentaje de la información sensitiva descarta el encéfalo?",
+    "99% de la información sensitiva."
+  ],
+  [
+    "Cap 46: Org. SN",
+    "¿Qué es la facilitación sináptica?",
+    "Cuando se recuperan repetidamente las mismas vías, la respuesta se vuelve tan grande que transmite casi sin estímulo."
+  ],
+  [
+    "Cap 46: Org. SN",
+    "¿Cuáles son los 3 niveles de función del SNC?",
+    "Medular (reflejos, marcha), inferior/subcortical (equilibrio, respiración, TA) y encefálico/cortical (almacén y coordinación)."
+  ],
+  [
+    "Cap 46: Org. SN",
+    "¿Qué diferencia hay entre sinapsis química y eléctrica?",
+    "Química: neurotransmisor, unidireccional. Eléctrica: uniones en hendidura (GAP), instantánea y rara."
+  ],
+  [
+    "Cap 46: Org. SN",
+    "¿Qué iones pasan por canales catiónicos excitadores vs aniónicos inhibidores?",
+    "Catiónicos: Na⁺, Ca²⁺, K⁺ (excitadores). Aniónicos: Cl⁻ (inhibidores)."
+  ],
+  [
+    "Cap 46: Org. SN",
+    "¿Cuáles son las 4 clases de neurotransmisores de acción rápida y molécula pequeña?",
+    "I: ACh; II (aminas): NA, Adrenalina, Dopamina, Serotonina, Histamina; III (aa): GABA, Glicina, Glutamato, Aspartato; IV: ATP, NO, CO."
+  ],
+  [
+    "Cap 46: Org. SN",
+    "¿Dónde se sintetizan los neuropéptidos vs los de molécula pequeña?",
+    "Neuropéptidos: en ribosomas del soma (acción lenta/prolongada). Molécula pequeña: citoplasma del terminal presináptico."
+  ],
+  [
+    "Cap 46: Org. SN",
+    "¿Dónde se secreta principalmente la noradrenalina y cuál es su efecto en vigilia?",
+    "Locus coeruleus de la protuberancia; aumenta la vigilia."
+  ],
+  [
+    "Cap 46: Org. SN",
+    "¿Qué función y signo tienen Dopamina, Glicina, GABA y Glutamato?",
+    "Dopamina (inhibidora, sustancia negra), Glicina (inhibidora, médula), GABA (inhibidora, encéfalo/médula), Glutamato (excitadora)."
+  ],
+  [
+    "Cap 46: Org. SN",
+    "¿Qué funciones cumple la serotonina y dónde se sintetiza NO?",
+    "Serotonina: inhibe dolor, regula ánimo y sueño. NO: memoria y conducta en hipocampo."
+  ],
+  [
+    "Cap 46: Org. SN",
+    "¿Cuál es el potencial de reposo del soma neuronal y a cuánto sube para excitarse?",
+    "-65 mV; sube a -45 mV (por entrada de Na⁺). GABA baja a -70 mV (por Cl⁻)."
+  ],
+  [
+    "Cap 46: Org. SN",
+    "¿Qué es sumación espacial vs temporal y cuánto miden las dendritas de motoneuronas?",
+    "Espacial: varias sinapsis simultáneas. Temporal: impulsos repetitivos en 1 sinapsis. Dendritas: 500–1,000 µm (conducción electrotónica decreciente)."
+  ],
+  [
+    "Cap 46: Org. SN",
+    "¿Cómo modifican la excitabilidad acidosis, alcalosis, hipoxia y cafeína?",
+    "Acidosis/fatiga: disminuyen; Hipoxia: interrumpe; Alcalosis y cafeína/teofilina/teobromina: aumentan."
+  ],
+  [
+    "Cap 46: Org. SN",
+    "¿Cómo actúa el sistema de segundo mensajero (metabotrópico)?",
+    "Mediante proteína G, permite excitación o inhibición a largo plazo."
+  ],
+  [
+    "Cap 46: Org. SN",
+    "¿Cómo se sintetiza y degrada la acetilcolina?",
+    "Acetil-CoA + colina por acetiltransferasa; degradada por colinesterasa en acetato y colina."
+  ],
+  [
+    "Cap 46: Org. SN",
+    "¿A cuánto sube el potencial del soma al excitarse y a cuánto baja con GABA?",
+    "Sube de -65 mV a -45 mV (por Na⁺); GABA baja hasta -70 mV (por Cl⁻)."
+  ],
+  [
+    "Cap 46: Org. SN",
+    "¿Por qué el potencial de acción inicia en el cono axónico y no en el soma?",
+    "Porque en el soma casi no hay canales de Na⁺ dependientes de voltaje."
+  ],
+  [
+    "Cap 46: Org. SN",
+    "¿Cuánto miden las dendritas de motoneuronas y cómo conducen?",
+    "500 a 1,000 µm; conducen corrientes electrotónicas con conducción decreciente."
+  ],
+  [
+    "Cap 46: Org. SN",
+    "¿Qué mecanismo libera los neurotransmisores de las vesículas presinápticas?",
+    "Exocitosis en milisegundos desencadenada por el potencial de acción."
+  ],
+  [
+    "Cap 46: Org. SN",
+    "¿Qué es el retículo de proteoglicano en la hendidura sináptica?",
+    "Estructura donde se fija la colinesterasa para degradar la acetilcolina en acetato y colina."
+  ],
+  [
+    "Cap 46: Org. SN",
+    "¿Dónde se segrega principalmente la acetilcolina en el SNC y SNP?",
+    "Células piramidales, ganglios basales, motoneuronas esqueléticas, preganglionares y posganglionares parasimpáticas."
+  ],
+  [
+    "Cap 47: Receptores",
+    "¿Cuáles son los 5 tipos principales de receptores sensitivos?",
+    "Mecanorreceptores, termorreceptores, nociceptores, electromagnéticos (luz) y quimiorreceptores."
+  ],
+  [
+    "Cap 47: Receptores",
+    "¿Qué es la modalidad sensitiva y la ley de líneas marcadas?",
+    "Todas las fibras conducen igual; la modalidad depende de la zona del SNC adonde llega el impulso."
+  ],
+  [
+    "Cap 47: Receptores",
+    "¿Qué características tiene el corpúsculo de Pacini?",
+    "Macroscópico (4 mm), cápsula concéntrica viscoelástica, extremo amielínico, adaptación rapidísima (presión/vibración)."
+  ],
+  [
+    "Cap 47: Receptores",
+    "¿Qué receptores se adaptan en centésimas de segundo, 1 s, 2 días o nunca del todo?",
+    "Pacini: centésimas de s; pelos: 1 s; barorreceptores: 2 días; dolor y quimiorreceptores: nunca del todo."
+  ],
+  [
+    "Cap 47: Receptores",
+    "¿Qué diferencia hay entre receptores tónicos y fásicos?",
+    "Tónicos: intensidad continua (huso, Golgi, barorreceptores). Fásicos: cambios rápidos/función predictiva (Pacini)."
+  ],
+  [
+    "Cap 47: Receptores",
+    "¿Qué estructuras cumplen función predictiva?",
+    "Conductos semicirculares (giro de cabeza) y receptores articulares (correr)."
+  ],
+  [
+    "Cap 47: Receptores",
+    "¿Qué transmiten las fibras Aα (Ia y Ib) y Aβ (II)?",
+    "Ia: propiocepción/huso (120 m/s); Ib: fuerza/Golgi; II: presión, tacto, vibración."
+  ],
+  [
+    "Cap 47: Receptores",
+    "¿Qué transmiten las fibras Aγ, Aδ (III), B y C (IV)?",
+    "Aγ: intrafusales; Aδ: dolor rápido/temp; B: preganglionar simpático; C: dolor lento/temp (única amielínica)."
+  ],
+  [
+    "Cap 47: Receptores",
+    "¿Qué diferencia hay entre código de población y código de frecuencia?",
+    "Población (sumación espacial): reclutar más fibras. Frecuencia (sumación temporal): más impulsos/s."
+  ],
+  [
+    "Cap 47: Receptores",
+    "¿Qué es la zona de descarga liminal vs zona facilitada subliminal?",
+    "Liminal (centro): neuronas descargan. Subliminal (periferia): facilitadas pero no excitadas."
+  ],
+  [
+    "Cap 47: Receptores",
+    "¿Cuáles son los 2 tipos de divergencia?",
+    "Amplificadora (10,000 fibras en mismo fascículo) y múltiples fascículos (2 direcciones: cerebelo y tálamo)."
+  ],
+  [
+    "Cap 47: Receptores",
+    "¿Qué es la convergencia?",
+    "Señales de múltiples orígenes se reúnen en una sola neurona para sumar o promediar."
+  ],
+  [
+    "Cap 47: Receptores",
+    "¿Qué es un circuito de inhibición recíproca?",
+    "Señal excita una vía e inhibe la opuesta (control de músculos antagonistas)."
+  ],
+  [
+    "Cap 47: Receptores",
+    "¿Qué genera un circuito reverberante u oscilatorio?",
+    "Retroalimentación positiva que reexcita el estímulo prolongando la descarga."
+  ],
+  [
+    "Cap 47: Receptores",
+    "¿Qué es la sensibilidad diferencial de un receptor?",
+    "Cada receptor es muy sensible al estímulo específico para el que está diseñado."
+  ],
+  [
+    "Cap 47: Receptores",
+    "¿Qué es la modalidad sensitiva y de qué depende?",
+    "Todas las fibras conducen igual; la modalidad depende de la zona del SNC adonde llega el impulso."
+  ],
+  [
+    "Cap 47: Receptores",
+    "¿Qué relación hay entre potencial de receptor y frecuencia de disparo?",
+    "Cuanto más supera el potencial de receptor al umbral, mayor es la frecuencia de disparo de potenciales de acción."
+  ],
+  [
+    "Cap 47: Receptores",
+    "¿Qué receptores se adaptan en 1 s y cuáles en 2 días?",
+    "Receptores de pelos: 1 s; barorreceptores carotídeos y aórticos: 2 días."
+  ],
+  [
+    "Cap 47: Receptores",
+    "¿Qué transmiten las fibras Aγ, Aδ (III) y B?",
+    "Aγ: intrafusales; Aδ: dolor rápido/temp/tacto; B: preganglionar simpático."
+  ],
+  [
+    "Cap 47: Receptores",
+    "¿Qué es el campo receptor de una fibra sensitiva?",
+    "Zona cubierta por las terminaciones de una sola fibra (hasta 5 cm de diámetro; más sensible en el centro)."
+  ],
+  [
+    "Cap 47: Receptores",
+    "¿Qué es la zona inhibidora en un grupo neuronal?",
+    "Fibras que inhiben en vez de excitar; máxima en el centro de entrada."
+  ],
+  [
+    "Cap 47: Receptores",
+    "¿Qué características tienen las fibras tipo C (IV)?",
+    "Únicas amielínicas, conducción lenta, más de la mitad de sensitivas periféricas y todas las autónomas posganglionares."
+  ],
+  [
+    "Cap 47: Receptores",
+    "¿Qué es el potencial de receptor y cómo se genera en el corpúsculo de Pacini?",
+    "Deformación mecánica abre canales de Na⁺ en la fibra central, despolarizando la membrana hasta superar el umbral."
+  ],
+  [
+    "Cap 48: Somáticas I",
+    "¿Cuáles son las clasificaciones de sensibilidad somática?",
+    "Mecanorreceptora (tacto/posición), termorreceptora (frío/calor), dolor; exterroceptora, propioceptiva, visceral, profunda."
+  ],
+  [
+    "Cap 48: Somáticas I",
+    "¿Qué diferencia hay entre corpúsculo de Meissner y discos de Merkel?",
+    "Meissner: adaptación rápida, zonas lampiñas, baja frecuencia (Aβ). Merkel: adaptación lenta, cúpula de Iggo, contacto continuo."
+  ],
+  [
+    "Cap 48: Somáticas I",
+    "¿Qué detectan la terminación de Ruffini y el corpúsculo de Pacini?",
+    "Ruffini: adaptación lenta, rotación articular/deformación continua. Pacini: vibración 30–800 Hz (Aβ)."
+  ],
+  [
+    "Cap 48: Somáticas I",
+    "¿Qué fibras transmiten coquilleo y picor?",
+    "Terminaciones libres de adaptación rápida por fibras C."
+  ],
+  [
+    "Cap 48: Somáticas I",
+    "¿Cuál es el recorrido de la vía columna dorsal-lemnisco medial?",
+    "Receptor → raíz dorsal → fascículo grácil/cuneiforme ipsilateral → núcleos bulbares → cruce fibras arqueadas → lemnisco medial → tálamo VPL → corteza."
+  ],
+  [
+    "Cap 48: Somáticas I",
+    "¿Qué fibras usa el sistema dorsal-lemnisco y qué transmite?",
+    "Fibras Aα y Aβ (30–110 m/s); tacto fino, vibración, propiocepción consciente y presión fina."
+  ],
+  [
+    "Cap 48: Somáticas I",
+    "¿Cuál es el recorrido de la vía anterolateral (espinotalámica)?",
+    "Asta dorsal (láminas I, IV, V, VI) → cruce comisura blanca anterior → tálamo VPL → corteza (fibras Aδ y C, hasta 40 m/s)."
+  ],
+  [
+    "Cap 48: Somáticas I",
+    "¿Dónde está la corteza somatosensitiva y qué áreas de Brodmann son?",
+    "Lóbulo parietal; áreas 1, 2 y 3 de Brodmann (área somatosensitiva I y II)."
+  ],
+  [
+    "Cap 48: Somáticas I",
+    "¿Qué entra por la capa IV y qué sale por las capas V y VI corticales?",
+    "Capa IV: entrada talámica. Capa V: hacia ganglios basales, tronco y médula. Capa VI: hacia tálamo."
+  ],
+  [
+    "Cap 48: Somáticas I",
+    "¿Qué diámetro y cuántas neuronas tiene cada columna vertical cortical?",
+    "0.4 mm de diámetro con ~10,000 neuronas."
+  ],
+  [
+    "Cap 48: Somáticas I",
+    "¿Qué causa la lesión del área somatosensitiva I y qué función tienen las áreas 5 y 7?",
+    "Incapacidad de localizar sensaciones y astereognosia; áreas 5 y 7 (asociación) integran el significado."
+  ],
+  [
+    "Cap 48: Somáticas I",
+    "¿Dónde ocurre la inhibición lateral y para qué sirve?",
+    "En los núcleos de la columna dorsal; mejora la discriminación de dos puntos."
+  ],
+  [
+    "Cap 48: Somáticas I",
+    "¿Qué expresa la Ley de la potencia?",
+    "Estímulos débiles aumentan mucho el potencial percibido y los intensos aumentan levemente."
+  ],
+  [
+    "Cap 48: Somáticas I",
+    "¿Qué son los dermatomas?",
+    "Segmentos cutáneos inervados por un par de nervios raquídeos."
+  ],
+  [
+    "Cap 48: Somáticas I",
+    "¿Qué receptor rodea la base de los folículos pilosos y qué detecta?",
+    "Receptor de folículo piloso; detecta el movimiento del pelo."
+  ],
+  [
+    "Cap 48: Somáticas I",
+    "¿Qué fibras usa el sistema dorsal-lemnisco y a qué velocidad conducen?",
+    "Fibras mielínicas grandes Aα y Aβ de 30 a 110 m/s."
+  ],
+  [
+    "Cap 48: Somáticas I",
+    "¿Qué es el homúnculo sensitivo cortical?",
+    "Mapa corporal en la corteza somatosensitiva que recibe señales del lado contrario del cuerpo."
+  ],
+  [
+    "Cap 48: Somáticas I",
+    "¿Qué función tienen las capas I a III de la corteza?",
+    "Capa I recibe señales difusas; capas I–III conectan el hemisferio opuesto vía cuerpo calloso."
+  ],
+  [
+    "Cap 48: Somáticas I",
+    "¿Qué causa la lesión del área somatosensitiva I?",
+    "Incapacidad de localizar sensaciones y valorar peso/presión (astereognosia)."
+  ],
+  [
+    "Cap 48: Somáticas I",
+    "¿Qué función tienen las áreas de asociación somatosensitiva (5 y 7 de Brodmann)?",
+    "Combinan múltiples puntos del área somatosensitiva para descubrir el significado de la sensación."
+  ],
+  [
+    "Cap 48: Somáticas I",
+    "¿Qué es la sensibilidad posicional estática vs cinética?",
+    "Estática: orientación de partes del cuerpo. Cinética: propiocepción dinámica/movimiento articular (Pacini/Ruffini)."
+  ],
+  [
+    "Cap 48: Somáticas I",
+    "¿Qué papel cumple el tálamo si se destruye la corteza somatosensitiva?",
+    "Permite conservar un ligero tacto grosero y percepción básica."
+  ],
+  [
+    "Cap 48: Somáticas I",
+    "¿Qué es la astereognosia?",
+    "Incapacidad de reconocer objetos por el tacto (peso, forma, textura) tras lesión del área somatosensitiva I."
+  ],
+  [
+    "Cap 49: Somáticas II",
+    "¿Qué receptores son los nociceptores y dónde se ubican?",
+    "Terminaciones nerviosas libres en piel, periostio, paredes arteriales, superficies articulares y meninges."
+  ],
+  [
+    "Cap 49: Somáticas II",
+    "¿Qué sustancias activan el dolor químico y cuál es la más dolorosa?",
+    "Bradicinina (la más dolorosa), serotonina, histamina, K⁺, ácidos, ACh y enzimas proteolíticas."
+  ],
+  [
+    "Cap 49: Somáticas II",
+    "¿Qué papel juegan prostaglandinas y sustancia P, y cómo actúan los AINE?",
+    "Sensibilizan al nociceptor (no lo activan directo); los AINE inhiben prostaglandinas."
+  ],
+  [
+    "Cap 49: Somáticas II",
+    "¿Qué diferencia hay entre dolor rápido y dolor lento?",
+    "Rápido (0.1 s): agudo/punzante, Aδ (5–30 m/s), glutamato. Lento (1 s): urente/crónico, C (0.5–2 m/s), sustancia P."
+  ],
+  [
+    "Cap 49: Somáticas II",
+    "¿Qué fascículos llevan dolor rápido vs lento?",
+    "Rápido: neoespinotalámico (VPL, buena localización). Lento: paleoespinotalámico (láminas I-II, difuso, solo 15% al tálamo)."
+  ],
+  [
+    "Cap 49: Somáticas II",
+    "¿Cuáles son los 3 componentes del sistema de analgesia?",
+    "1) Región gris periacueductal/periventricular, 2) Núcleo magno del rafe (serotonina), 3) Complejo inhibidor medular (encefalina)."
+  ],
+  [
+    "Cap 49: Somáticas II",
+    "¿Cuáles son los 3 precursores de opioides cerebrales?",
+    "Pro-opiomelanocortina (β-endorfina), proencefalina y prodinorfina."
+  ],
+  [
+    "Cap 49: Somáticas II",
+    "¿Qué explica la teoría de la compuerta (acupuntura/frotar)?",
+    "Fibras táctiles Aβ inhiben lateralmente la transmisión dolorosa en la médula."
+  ],
+  [
+    "Cap 49: Somáticas II",
+    "¿En qué se diferencian dolor referido, visceral verdadero y parietal?",
+    "Referido: visceral sentido en piel (origen embriológico). Visceral: isquemia/distensión/espasmo. Parietal: peritoneo/pleura, agudo y localizado."
+  ],
+  [
+    "Cap 49: Somáticas II",
+    "¿Qué diferencia hay entre hiperalgesia primaria y secundaria?",
+    "Primaria: en receptores (prostaglandinas/histamina, mejora con AINE). Secundaria: facilitación central (requiere pregabalina)."
+  ],
+  [
+    "Cap 49: Somáticas II",
+    "¿Qué caracteriza al herpes zóster y a la neuralgia del trigémino?",
+    "Zóster: dolor segmentario por dermatoma (ganglio raíz dorsal). Trigémino: descarga eléctrica facial por zona gatillo."
+  ],
+  [
+    "Cap 49: Somáticas II",
+    "¿Qué ocurre en el síndrome de Brown-Séquard (hemisección medular)?",
+    "Ipsilateral: pérdida de tacto fino/vibración/propiocepción. Contralateral: pérdida de dolor y temperatura."
+  ],
+  [
+    "Cap 49: Somáticas II",
+    "¿Dónde duele una lesión supratentorial vs infratentorial?",
+    "Supratentorial: cefalea anterior. Infratentorial: cefalea occipital."
+  ],
+  [
+    "Cap 49: Somáticas II",
+    "¿Qué fibras transmiten frío vs calor y en qué proporción existen?",
+    "Frío: Aδ (20 m/s); Calor: C (0.4–2 m/s). Hay 3 a 10 veces más puntos para el frío."
+  ],
+  [
+    "Cap 49: Somáticas II",
+    "¿A qué temperaturas aparece dolor por frío y por calor?",
+    "Dolor por frío: <10–15 °C. Dolor por calor: >45 °C."
+  ],
+  [
+    "Cap 49: Somáticas II",
+    "¿A partir de qué temperatura aparece dolor térmico?",
+    "Por encima de 45 °C (y por frío debajo de 10–15 °C)."
+  ],
+  [
+    "Cap 49: Somáticas II",
+    "¿Por qué los receptores del dolor casi no tienen adaptación?",
+    "Ventaja biológica: mantiene informada a la persona mientras persista el daño tisular (hiperalgesia)."
+  ],
+  [
+    "Cap 49: Somáticas II",
+    "¿Qué causa el dolor por isquemia y el dolor por espasmo muscular?",
+    "Isquemia: ácido láctico, bradicinina y enzimas proteolíticas. Espasmo: estimula mecanorreceptores y comprime vasos."
+  ],
+  [
+    "Cap 49: Somáticas II",
+    "¿Qué es una cordotomía anterolateral?",
+    "Sección quirúrgica del cuadrante anterolateral contralateral para aliviar dolor intenso (puede volver por vías alternas)."
+  ],
+  [
+    "Cap 49: Somáticas II",
+    "¿Qué es el bloqueo de puerta de entrada por encefalina?",
+    "Inhibición presináptica y postsináptica de fibras C y Aδ en astas dorsales."
+  ],
+  [
+    "Cap 49: Somáticas II",
+    "¿Qué causa la jaqueca (migraña)?",
+    "Origen vascular: vasoespasmo con isquemia seguido de dilatación y latido; componente genético 75–90%."
+  ],
+  [
+    "Cap 49: Somáticas II",
+    "¿Por qué vía ascienden las señales térmicas?",
+    "Fascículo anterolateral, suben/bajan por fascículo de Lissauer (láminas I-III) hacia formación reticular y complejo ventrobasal."
+  ],
+  [
+    "Cap 49: Somáticas II",
+    "¿Qué es la sustancia gelatinosa del asta dorsal?",
+    "Láminas I y II de la médula espinal donde hacen sinapsis las fibras C del dolor lento (sustancia P)."
+  ],
+  [
+    "Cap 50: El Ojo I",
+    "¿Qué es el índice de refracción y cuánto vale en el aire vs vidrio?",
+    "Relación entre velocidad de la luz en el vacío y en el medio; aire = 1.00, vidrio = 1.50."
+  ],
+  [
+    "Cap 50: El Ojo I",
+    "¿Qué diferencia óptica hay entre lente convexa, cóncava y cilíndrica?",
+    "Convexa: converge rayos a un punto focal. Cóncava: diverge rayos. Cilíndrica: desvía en un solo plano (línea focal)."
+  ],
+  [
+    "Cap 50: El Ojo I",
+    "¿Cuál es la fórmula del poder dióptrico?",
+    "Dioptrías (D) = 1 / distancia focal (en metros)."
+  ],
+  [
+    "Cap 50: El Ojo I",
+    "¿Cuál es el poder dióptrico total del ojo en reposo y qué estructura aporta más?",
+    "+59 D en total; la cara anterior de la córnea aporta ~2/3 (+48 D) por la interfase aire-córnea."
+  ],
+  [
+    "Cap 50: El Ojo I",
+    "¿Cuánto poder dióptrico aporta el cristalino en reposo?",
+    "Aproximadamente +20 D (rodeado de líquido a ambos lados)."
+  ],
+  [
+    "Cap 50: El Ojo I",
+    "¿Cómo se proyecta la imagen en la retina?",
+    "Invertida y al revés respecto al objeto real."
+  ],
+  [
+    "Cap 50: El Ojo I",
+    "¿Qué es la acomodación y cuántas dioptrías puede ganar el cristalino en niños?",
+    "Aumento del poder dióptrico del cristalino para enfocar de cerca (de +20 D a +34 D, ganancia de +14 D)."
+  ],
+  [
+    "Cap 50: El Ojo I",
+    "¿Qué nervio y músculo producen la acomodación y qué pasa con los ligamentos?",
+    "Parasimpático (NC III) contrae el músculo ciliar → relaja los ligamentos suspensorios → cristalino se vuelve esférico."
+  ],
+  [
+    "Cap 50: El Ojo I",
+    "¿Qué es la presbicia y cuál es su causa?",
+    "Pérdida progresiva de la acomodación con la edad por endurecimiento del cristalino (<1 D a los 70 años)."
+  ],
+  [
+    "Cap 50: El Ojo I",
+    "¿Qué músculos del iris producen miosis vs midriasis?",
+    "Miosis: esfínter circular (parasimpático). Midriasis: fibras radiales (simpático)."
+  ],
+  [
+    "Cap 50: El Ojo I",
+    "¿Entre qué diámetros varía la pupila y cómo afecta a la profundidad de foco?",
+    "De 1.5 a 8 mm; menor diámetro pupilar da mayor profundidad de foco."
+  ],
+  [
+    "Cap 50: El Ojo I",
+    "¿Qué es la emetropía?",
+    "Visión normal: rayos paralelos enfocan exactamente en la retina con el músculo ciliar relajado."
+  ],
+  [
+    "Cap 50: El Ojo I",
+    "¿Dónde enfocan los rayos en la hipermetropía y con qué lente se corrige?",
+    "Detrás de la retina (ojo corto o lente débil); se corrige con lente convexa (+)."
+  ],
+  [
+    "Cap 50: El Ojo I",
+    "¿Dónde enfocan los rayos en la miopía y con qué lente se corrige?",
+    "Delante de la retina (ojo largo o poder excesivo); se corrige con lente cóncava (-)."
+  ],
+  [
+    "Cap 50: El Ojo I",
+    "¿Qué es el astigmatismo y con qué lente se corrige?",
+    "Curvatura desigual de la córnea en distintos planos; se corrige con lente cilíndrica."
+  ],
+  [
+    "Cap 50: El Ojo I",
+    "¿Qué causa las cataratas?",
+    "Desnaturalización y coagulación de las proteínas del cristalino produciendo opacidad."
+  ],
+  [
+    "Cap 50: El Ojo I",
+    "¿Qué define la agudeza visual normal (20/20)?",
+    "Distinguir 2 puntos separados por 1 minuto de arco (conos de ~1.5 µm en la fóvea)."
+  ],
+  [
+    "Cap 50: El Ojo I",
+    "¿Cuáles son los 3 mecanismos para percibir profundidad/distancia?",
+    "Tamaño de imágenes conocidas, paralaje de movimiento y estereopsia (visión binocular, útil hasta ~60 m)."
+  ],
+  [
+    "Cap 50: El Ojo I",
+    "¿Dónde se produce el humor acuoso y a qué velocidad?",
+    "En los procesos ciliares a razón de 2–3 µl/min por secreción activa de Na⁺."
+  ],
+  [
+    "Cap 50: El Ojo I",
+    "¿Cuál es la vía de drenaje del humor acuoso?",
+    "Pupila → cámara anterior → ángulo iridocorneal → malla trabecular → conducto de Schlemm → venas epiesclerales."
+  ],
+  [
+    "Cap 50: El Ojo I",
+    "¿Cuál es la presión intraocular normal y con qué instrumento se mide?",
+    "12–20 mmHg (promedio 15 mmHg), medida con tonómetro."
+  ],
+  [
+    "Cap 50: El Ojo I",
+    "¿Qué es el glaucoma y por qué causa ceguera?",
+    "Aumento patológico de la PIO (>60–70 mmHg) por obstrucción trabecular que comprime el nervio óptico."
+  ],
+  [
+    "Cap 51: El Ojo II",
+    "¿Qué función tienen los conos vs los bastones?",
+    "Conos: visión en color y detalles agudos. Bastones: visión en blanco y negro con poca luz."
+  ],
+  [
+    "Cap 51: El Ojo II",
+    "¿Qué función cumple la capa pigmentaria de la retina?",
+    "Contiene melanina (evita reflexión interna de luz) y almacena vitamina A."
+  ],
+  [
+    "Cap 51: El Ojo II",
+    "¿Qué es la fóvea y por qué tiene máxima agudeza visual?",
+    "Área central (<0.5 mm) con solo conos delgados y capas internas desplazadas lateralmente para paso directo de luz."
+  ],
+  [
+    "Cap 51: El Ojo II",
+    "¿Qué es el punto ciego (disco óptico)?",
+    "Sitio de salida del nervio óptico, carente de fotorreceptores."
+  ],
+  [
+    "Cap 51: El Ojo II",
+    "¿Qué compone la rodopsina?",
+    "Escotopsina + 11-cis-retinal."
+  ],
+  [
+    "Cap 51: El Ojo II",
+    "¿Cuál es la forma activada de la rodopsina que inicia la cascada eléctrica?",
+    "Metarrodopsina II (tras isomerización de 11-cis-retinal a todo-trans-retinal)."
+  ],
+  [
+    "Cap 51: El Ojo II",
+    "¿Qué enzima reconvierte el todo-trans-retinal en 11-cis-retinal?",
+    "La isomerasa (o vía vitamina A / retinol)."
+  ],
+  [
+    "Cap 51: El Ojo II",
+    "¿Qué causa la ceguera nocturna (nictalopía)?",
+    "Déficit grave de vitamina A, que reduce la síntesis de retinal y rodopsina."
+  ],
+  [
+    "Cap 51: El Ojo II",
+    "¿Qué efecto eléctrico produce la luz sobre el fotorreceptor?",
+    "Hiperpolarización (de -40 mV en oscuridad a -70 / -80 mV)."
+  ],
+  [
+    "Cap 51: El Ojo II",
+    "¿Qué mantiene abiertos los canales de Na⁺ en la oscuridad (corriente oscura)?",
+    "Niveles elevados de GMPc en el segmento externo."
+  ],
+  [
+    "Cap 51: El Ojo II",
+    "¿Qué proteína G y qué enzima activa la rodopsina?",
+    "Proteína G transducina → activa GMPc fosfodiesterasa → hidroliza GMPc → cierra canales de Na⁺."
+  ],
+  [
+    "Cap 51: El Ojo II",
+    "¿Qué neurotransmisor liberan los fotorreceptores y cómo cambia con la luz?",
+    "Glutamato; su liberación disminuye cuando la luz hiperpolariza al fotorreceptor."
+  ],
+  [
+    "Cap 51: El Ojo II",
+    "¿Cuáles son los 3 tipos de conos y sus picos de longitud de onda?",
+    "Azul (445 nm), Verde (535 nm) y Rojo (570 nm)."
+  ],
+  [
+    "Cap 51: El Ojo II",
+    "¿Cómo se hereda el daltonismo y qué son protanopía y deuteranopía?",
+    "Ligado al cromosoma X; protanopía = falta de conos rojos, deuteranopía = falta de conos verdes."
+  ],
+  [
+    "Cap 51: El Ojo II",
+    "¿Cuánto puede aumentar la sensibilidad retiniana tras adaptación completa a la oscuridad?",
+    "Hasta 25,000 veces en ~40 minutos."
+  ],
+  [
+    "Cap 51: El Ojo II",
+    "¿Qué neuronas retinianas generan potenciales de acción?",
+    "Únicamente las células ganglionares (las demás usan conducción electrotónica graduada)."
+  ],
+  [
+    "Cap 51: El Ojo II",
+    "¿Qué función cumplen las células horizontales en la retina?",
+    "Transmiten señales inhibitorias laterales en la capa plexiforme externa para aumentar el contraste."
+  ],
+  [
+    "Cap 51: El Ojo II",
+    "¿Qué función cumplen las células amacrinas?",
+    "En capa plexiforme interna, procesan cambios rápidos de iluminación y detección de movimiento."
+  ],
+  [
+    "Cap 51: El Ojo II",
+    "¿Qué función tienen las células ganglionares W, X e Y?",
+    "W: bastones/movimiento direccional; X: más numerosas, color y detalles finos; Y: grandes/rápidas, cambios rápidos de luz."
+  ],
+  [
+    "Cap 51: El Ojo II",
+    "¿Para qué sirven los campos receptores centro-periferia (ON-OFF)?",
+    "Para detectar contrastes y bordes espaciales con alta precisión."
+  ],
+  [
+    "Cap 51: El Ojo II",
+    "¿Qué pigmento tienen los conos?",
+    "Fotopsinas (distintas para rojo, verde y azul) unidas a 11-cis-retinal."
+  ],
+  [
+    "Cap 51: El Ojo II",
+    "¿Qué diferencia hay entre velocidad de adaptación de conos vs bastones?",
+    "Los conos se adaptan rápido (en minutos), mientras los bastones tardan más pero alcanzan mucha mayor sensibilidad."
+  ],
+  [
+    "Cap 52: El Ojo III",
+    "¿Qué fibras cruzan en el quiasma óptico y cuáles siguen ipsilaterales?",
+    "Hemirretina nasal cruza al lado opuesto; hemirretina temporal sigue ipsilateral."
+  ],
+  [
+    "Cap 52: El Ojo III",
+    "¿Dónde hacen sinapsis las fibras del tracto óptico antes de ir a la corteza?",
+    "En el núcleo geniculado lateral dorsal (NGL) del tálamo."
+  ],
+  [
+    "Cap 52: El Ojo III",
+    "¿Qué funciones tienen las vías secundarias hacia núcleo supraquiasmático, pretectal y colículo superior?",
+    "Supraquiasmático: ritmos circadianos. Pretectal: reflejos pupilares. Colículo superior: movimientos oculares rápidos."
+  ],
+  [
+    "Cap 52: El Ojo III",
+    "¿Qué capas del NGL reciben de la retina ipsilateral vs contralateral?",
+    "Capas II, III y V: temporal ipsilateral. Capas I, IV y VI: nasal contralateral."
+  ],
+  [
+    "Cap 52: El Ojo III",
+    "¿Qué diferencia hay entre capas magnocelulares y parvocelulares del NGL?",
+    "Magnocelulares (I–II): células Y, blanco/negro, movimiento rápido. Parvocelulares (III–VI): células X, color y detalles finos."
+  ],
+  [
+    "Cap 52: El Ojo III",
+    "¿Dónde se localiza la corteza visual primaria (V1)?",
+    "Área 17 de Brodmann en la cisura calcarina del lóbulo occipital."
+  ],
+  [
+    "Cap 52: El Ojo III",
+    "¿Qué parte de la retina tiene la mayor representación en la corteza visual primaria?",
+    "La mácula (en el polo occipital)."
+  ],
+  [
+    "Cap 52: El Ojo III",
+    "¿Qué son las columnas de dominancia ocular y los blobs (manchas de color)?",
+    "Columnas que alternan entrada de ojo derecho/izquierdo; manchas en capas II-III que analizan el color."
+  ],
+  [
+    "Cap 52: El Ojo III",
+    "¿Cuáles son las 2 vías de análisis visual secundario ('dónde' vs 'qué')?",
+    "'Dónde' (posición/movimiento): hacia parietal posterior (magnocelular). 'Qué' (detalle/color): hacia temporal inferior (parvocelular)."
+  ],
+  [
+    "Cap 52: El Ojo III",
+    "¿Qué detectan las células simples vs complejas de la corteza visual?",
+    "Simples (capa IV): líneas/bordes con orientación fija. Complejas: líneas orientadas aunque se desplacen lateralmente."
+  ],
+  [
+    "Cap 52: El Ojo III",
+    "¿Qué es un escotoma?",
+    "Punto ciego patológico en el campo visual fuera del disco óptico."
+  ],
+  [
+    "Cap 52: El Ojo III",
+    "¿Qué defecto visual produce una lesión del nervio óptico vs del quiasma óptico?",
+    "Nervio óptico: ceguera total del ojo afectado. Quiasma óptico: hemianopsia bitemporal."
+  ],
+  [
+    "Cap 52: El Ojo III",
+    "¿Qué defecto visual produce una lesión del tracto óptico o radiaciones ópticas completas?",
+    "Hemianopsia homónima contralateral."
+  ],
+  [
+    "Cap 52: El Ojo III",
+    "¿Qué pares craneales inervan los músculos extraoculares?",
+    "NC III (oculomotor), NC IV (troclear) y NC VI (abducens)."
+  ],
+  [
+    "Cap 52: El Ojo III",
+    "¿Qué son los movimientos sacádicos y qué hace el cerebro durante ellos?",
+    "Saltos oculares rápidos al explorar o leer; el cerebro suprime la visión durante el salto."
+  ],
+  [
+    "Cap 52: El Ojo III",
+    "¿Qué estructuras controlan la fijación voluntaria vs involuntaria?",
+    "Voluntaria: campo ocular frontal. Involuntaria: corteza visual secundaria y colículo superior."
+  ],
+  [
+    "Cap 52: El Ojo III",
+    "¿Por qué los microtemblores de fijación evitan que la imagen desaparezca?",
+    "Porque mueven la imagen entre conos vecinos evitando la adaptación retiniana total."
+  ],
+  [
+    "Cap 52: El Ojo III",
+    "¿Qué es el estrabismo y a qué puede conducir en niños?",
+    "Falta de fusión de ambos ojos; puede causar supresión cortical y ambliopía (ojo perezoso)."
+  ],
+  [
+    "Cap 52: El Ojo III",
+    "¿Cuál es la vía del reflejo pupilar fotomotor?",
+    "Retina → tracto óptico → núcleo pretectal → núcleo de Edinger-Westphal (NC III) → ganglio ciliar → esfínter del iris."
+  ],
+  [
+    "Cap 52: El Ojo III",
+    "¿Qué 3 respuestas ocurren en el reflejo de acomodación al mirar de cerca?",
+    "Contracción del músculo ciliar, miosis y convergencia ocular."
+  ],
+  [
+    "Cap 52: El Ojo III",
+    "¿Qué caracteriza a la pupila de Argyll Robertson?",
+    "Ausencia de reflejo fotomotor con conservación del reflejo de acomodación (lesión mesencefálica)."
+  ],
+  [
+    "Cap 52: El Ojo III",
+    "¿Qué signos caracterizan al síndrome de Horner y qué vía está lesionada?",
+    "Lesión simpática ocular: miosis, ptosis palpebral, anhidrosis facial y enoftalmos aparente."
+  ],
+  [
+    "Cap 55: Funciones Motoras",
+    "¿Qué inervan las motoneuronas alfa vs gamma?",
+    "Alfa (14 µm): fibras extrafusales (unidad motora). Gamma (5 µm): fibras intrafusales del huso."
+  ],
+  [
+    "Cap 55: Funciones Motoras",
+    "¿Qué función cumplen las células de Renshaw?",
+    "Inhibición lateral en la médula para controlar los impulsos motores."
+  ],
+  [
+    "Cap 55: Funciones Motoras",
+    "¿Cuántas fibras intrafusales tiene un huso muscular y cuáles son sus dos tipos?",
+    "3 a 12 fibras: bolsa nuclear (núcleos agregados) y cadena nuclear (núcleos alineados)."
+  ],
+  [
+    "Cap 55: Funciones Motoras",
+    "¿Qué diferencia hay entre terminación primaria (Ia) y secundaria (II) del huso?",
+    "Ia (17 µm, 120 m/s): centro, respuesta dinámica y estática. II (8 µm): periferia, solo respuesta estática."
+  ],
+  [
+    "Cap 55: Funciones Motoras",
+    "¿Qué fibras excitan los gamma dinámicos vs gamma estáticos?",
+    "Dinámicos: bolsa nuclear. Estáticos: cadena nuclear."
+  ],
+  [
+    "Cap 55: Funciones Motoras",
+    "¿Qué es el reflejo miotático muscular y qué vía usa?",
+    "Estiramiento brusco → contracción refleja oponente vía fibras Ia → sinapsis directa en asta anterior."
+  ],
+  [
+    "Cap 55: Funciones Motoras",
+    "¿Qué función cumple el sistema aferente gamma en marcha y carrera?",
+    "Amortigua movimientos gracias a señales de la región facilitadora bulboreticular."
+  ],
+  [
+    "Cap 55: Funciones Motoras",
+    "¿Qué detecta el órgano tendinoso de Golgi y qué fibras usa?",
+    "Tensión muscular (10–15 fibras); usa fibras rápidas Ib."
+  ],
+  [
+    "Cap 55: Funciones Motoras",
+    "¿Qué hace el reflejo tendinoso de Golgi (reacción de alargamiento)?",
+    "A través de interneurona inhibidora relaja todo el músculo para evitar desgarros por tensión excesiva."
+  ],
+  [
+    "Cap 55: Funciones Motoras",
+    "¿Qué es el reflejo flexor (de retirada) y cuánto dura?",
+    "Contracción de flexores ante estímulo nociceptivo para retirar la extremidad (0.2–0.5 s)."
+  ],
+  [
+    "Cap 55: Funciones Motoras",
+    "¿Qué es el reflejo extensor cruzado?",
+    "Extensión de la extremidad contraria tras el reflejo flexor para empujar el cuerpo lejos del estímulo."
+  ],
+  [
+    "Cap 55: Funciones Motoras",
+    "¿Por dónde entran las señales sensitivas a la médula y por dónde salen las motoras?",
+    "Entran por raíces dorsales; salen por raíces anteriores."
+  ],
+  [
+    "Cap 55: Funciones Motoras",
+    "¿Cuál es la diferencia clave entre respuesta estática y dinámica del huso?",
+    "Estática: estiramiento lento/sostenido. Dinámica: cambio rápido y brusco (solo Ia)."
+  ],
+  [
+    "Cap 55: Funciones Motoras",
+    "¿Hacia dónde suben las fibras Ib además de hacer reflejo medular local?",
+    "Hacia cerebelo y corteza por los fascículos espinocerebelosos."
+  ],
+  [
+    "Cap 55: Funciones Motoras",
+    "¿Qué función cumple la sustancia gris medular?",
+    "Zona de integración para reflejos medulares segmentarios."
+  ],
+  [
+    "Cap 55: Funciones Motoras",
+    "¿Qué diámetro tienen las motoneuronas alfa vs gamma?",
+    "Alfa: 14 µm (tipo Aα). Gamma: 5 µm (tipo Aγ)."
+  ],
+  [
+    "Cap 55: Funciones Motoras",
+    "¿Por qué el centro del huso muscular no se contrae?",
+    "Porque carece de filamentos de actina y miosina (es puramente sensitivo; solo los extremos se contraen por fibras gamma)."
+  ],
+  [
+    "Cap 55: Funciones Motoras",
+    "¿Qué diferencia hay entre respuesta estática y dinámica del huso?",
+    "Estática: estiramiento lento/sostenido. Dinámica: cambio rápido y brusco (solo Ia)."
+  ],
+  [
+    "Cap 55: Funciones Motoras",
+    "¿Qué diferencia hay entre componente dinámico y estático del reflejo miotático?",
+    "Dinámico: estiramiento rápido (potente). Estático: le sigue al dinámico, más débil y prolongado."
+  ],
+  [
+    "Cap 55: Funciones Motoras",
+    "¿Con cuántas fibras musculares se conecta un órgano tendinoso de Golgi?",
+    "Con 10 a 15 fibras musculares que lo estimulan al tensarse."
+  ],
+  [
+    "Cap 55: Funciones Motoras",
+    "¿Qué fibras transmiten las señales del órgano de Golgi y hacia dónde van?",
+    "Fibras rápidas Ib hacia médula (interneurona inhibidora) y luego cerebelo/corteza por fascículos espinocerebelosos."
+  ],
+  [
+    "Cap 55: Funciones Motoras",
+    "¿Qué es la reacción de alargamiento del órgano tendinoso de Golgi?",
+    "Relajación refleja de todo el músculo ante tensión excesiva para evitar desgarros."
+  ],
+  [
+    "Cap 55: Funciones Motoras",
+    "¿Qué tipo de retroalimentación sensitiva requieren los músculos para un control adecuado?",
+    "Retroalimentación sensitiva permanente desde husos musculares y órganos tendinosos de Golgi."
+  ],
+  [
+    "Cap 55: Funciones Motoras",
+    "¿Qué porcentaje de la respuesta motora en el reflejo miotático es monosináptico?",
+    "La vía principal Ia hace sinapsis directa (monosináptica) con las motoneuronas anteriores del asta anterior."
+  ],
+  [
+    "Cap 55: Funciones Motoras",
+    "¿Qué es la inervación recíproca en el reflejo flexor?",
+    "Mientras se excitan los flexores del lado estimulado, se inhiben sus extensores antagonistas."
+  ],
+  [
+    "Cap 56: Control Motor",
+    "¿Cuáles son las 3 subáreas de la corteza motora?",
+    "Corteza motora primaria, área premotora (patrones complejos) y área motora suplementaria (posturales)."
+  ],
+  [
+    "Cap 56: Control Motor",
+    "¿Cómo se distribuye el mapa somatotópico de la corteza motora primaria?",
+    "Lateral: cara/boca/manos; superior: tronco; cisura longitudinal: piernas y pies."
+  ],
+  [
+    "Cap 56: Control Motor",
+    "¿Qué zonas especializadas están delante de la corteza motora?",
+    "Área de Broca (habla), movimientos oculares voluntarios, rotación de cabeza y habilidades manuales."
+  ],
+  [
+    "Cap 56: Control Motor",
+    "¿Cuál es el recorrido de la vía corticoespinal (piramidal)?",
+    "Corteza → brazo posterior cápsula interna → pirámides bulbares (cruce) → fascículos corticoespinales laterales."
+  ],
+  [
+    "Cap 56: Control Motor",
+    "¿Qué vía accesoria forma el núcleo rojo del mesencéfalo?",
+    "Fascículo rubroespinal (cruza al lado opuesto adyacente a la vía piramidal)."
+  ],
+  [
+    "Cap 56: Control Motor",
+    "¿Qué hacen los núcleos reticulares pontinos vs bulbares?",
+    "Pontinos: fascículo reticuloespinal pontino, excitador (extensores/axiales). Bulbares: inhibidor (contra gravedad)."
+  ],
+  [
+    "Cap 56: Control Motor",
+    "¿Qué función tienen los núcleos vestibulares en el control motor?",
+    "Junto con reticulares pontinos controlan musculatura antigravitatoria y equilibrio."
+  ],
+  [
+    "Cap 56: Control Motor",
+    "¿Qué compone el laberinto membranoso del aparato vestibular?",
+    "Cóclea, conductos semicirculares, utrículo y sáculo."
+  ],
+  [
+    "Cap 56: Control Motor",
+    "¿Qué detecta la mácula del utrículo y del sáculo?",
+    "Orientación de la cabeza (horizontal y vertical) y aceleración lineal mediante otolitos."
+  ],
+  [
+    "Cap 56: Control Motor",
+    "¿Qué detectan los conductos semicirculares?",
+    "Aceleración angular (giro de la cabeza) y predicen pérdida de equilibrio."
+  ],
+  [
+    "Cap 56: Control Motor",
+    "¿Cómo despolarizan o hiperpolarizan las células pilosas vestibulares?",
+    "Inclinación hacia el cinetocilio abre canales catiónicos (despolariza); en sentido opuesto los cierra (hiperpolariza)."
+  ],
+  [
+    "Cap 56: Control Motor",
+    "¿Qué lesión produce sección de la vía piramidal por encima de las pirámides?",
+    "Parálisis/déficit motor contralateral."
+  ],
+  [
+    "Cap 56: Control Motor",
+    "¿Dónde se ubica la corteza motora?",
+    "Delante del surco cortical central, en el tercio posterior de los lóbulos frontales."
+  ],
+  [
+    "Cap 56: Control Motor",
+    "¿Qué funciones motoras controla el tronco del encéfalo?",
+    "Respiración, cardiovascular, digestivo, movimientos estereotipados, equilibrio, movimientos oculares, gravedad y postura."
+  ],
+  [
+    "Cap 56: Control Motor",
+    "¿Qué es la mácula del utrículo y del sáculo?",
+    "Órgano sensitivo que determina la orientación de la cabeza en posición horizontal (utrículo) y vertical (sáculo)."
+  ],
+  [
+    "Cap 56: Control Motor",
+    "¿Qué cubre la mácula y qué son los otolitos?",
+    "Una capa gelatinosa con cristales de calcio (otolitos) cuyo peso dobla los cilios al inclinar la cabeza."
+  ],
+  [
+    "Cap 56: Control Motor",
+    "¿Qué función cumple el fascículo vestibuloespinal lateral y medial?",
+    "Transmite señales de equilibrio desde los núcleos vestibulares a la médula para mantener postura."
+  ],
+  [
+    "Cap 56: Control Motor",
+    "¿Qué diferencia funcional hay entre área premotora y área motora suplementaria?",
+    "Premotora: patrones complejos de movimiento. Suplementaria: movimientos posturales bilaterales."
+  ],
+  [
+    "Cap 56: Control Motor",
+    "¿Qué neurotransmisor o señal envía el fascículo corticorrubro?",
+    "Lleva fibras de la corteza motora primaria a la porción magnocelular del núcleo rojo."
+  ],
+  [
+    "Cap 56: Control Motor",
+    "¿Por qué los conductos semicirculares no detectan posición estática?",
+    "Porque responden únicamente a cambios de velocidad angular (aceleración de giro de la cabeza)."
+  ],
+  [
+    "Cap 56: Control Motor",
+    "¿Qué músculos estimula principalmente el fascículo reticuloespinal pontino?",
+    "Músculos axiales de la columna vertebral y extensores de las extremidades."
+  ],
+  [
+    "Cap 56: Control Motor",
+    "¿Qué es el aparato vestibular y qué 2 funciones cumple?",
+    "Órgano del equilibrio en el oído interno (utrículo, sáculo y conductos semicirculares); detecta posición y giro de la cabeza."
+  ],
+  [
+    "Cap 57: Cerebelo y Ganglios Basales",
+    "¿Cuáles son las 3 divisiones funcionales del cerebelo?",
+    "Vestibulocerebelo (equilibrio), espinocerebelo (ejecución/tono) y cerebrocerebelo (planificación motora)."
+  ],
+  [
+    "Cap 57: Cerebelo y Ganglios Basales",
+    "¿Qué función cumple el circuito de las células de Purkinje en el cerebelo?",
+    "Envían señales exclusivamente inhibidoras (GABA) a los núcleos cerebelosos profundos."
+  ],
+  [
+    "Cap 57: Cerebelo y Ganglios Basales",
+    "¿Qué es la dismetría y la ataxia cerebelosa?",
+    "Dismetría: errores al calcular distancia/alcance del movimiento. Ataxia: descoordinación motora."
+  ],
+  [
+    "Cap 57: Cerebelo y Ganglios Basales",
+    "¿Qué es el temblor de intención vs el temblor de reposo?",
+    "Intención (cerebelo): al realizar movimiento voluntario. Reposo (ganglios basales/Parkinson): en reposo."
+  ],
+  [
+    "Cap 57: Cerebelo y Ganglios Basales",
+    "¿Qué estructuras conforman los ganglios basales?",
+    "Núcleo caudado, putamen, globo pálido, sustancia negra y núcleo subtalámico."
+  ],
+  [
+    "Cap 57: Cerebelo y Ganglios Basales",
+    "¿Qué función tiene el circuito del putamen vs circuito del caudado?",
+    "Putamen: ejecución subconsciente de patrones aprendidos. Caudado: planificación cognitiva de secuencias motoras."
+  ],
+  [
+    "Cap 57: Cerebelo y Ganglios Basales",
+    "¿Qué neurotransmisores predominan en los ganglios basales?",
+    "Dopamina (sustancia negra → estriado), GABA (inhibidor), acetilcolina y glutamato."
+  ],
+  [
+    "Cap 57: Cerebelo y Ganglios Basales",
+    "¿Qué causa la enfermedad de Parkinson y sus síntomas cardinales?",
+    "Destrucción de neuronas dopaminérgicas de la sustancia negra; rigidez, acinesia y temblor de reposo."
+  ],
+  [
+    "Cap 57: Cerebelo y Ganglios Basales",
+    "¿Qué causa la enfermedad de Huntington?",
+    "Pérdida de neuronas GABAérgicas/colinérgicas en el estriado; movimientos coreicos involuntarios y demencia."
+  ],
+  [
+    "Cap 57: Cerebelo y Ganglios Basales",
+    "¿Qué causa el hemibalismo?",
+    "Lesión del núcleo subtalámico (movimientos violentos de lanzamiento contralateral)."
+  ],
+  [
+    "Cap 57: Cerebelo y Ganglios Basales",
+    "¿Qué causa la atetosis?",
+    "Lesión del globo pálido (movimientos lentos y reptantes)."
+  ],
+  [
+    "Cap 57: Cerebelo y Ganglios Basales",
+    "¿Qué es la adiadococinesia?",
+    "Incapacidad para realizar movimientos alternantes rápidos (lesión cerebelosa)."
+  ],
+  [
+    "Cap 57: Cerebelo y Ganglios Basales",
+    "¿Cuáles son los 4 pares de núcleos cerebelosos profundos?",
+    "Dentado, interpósito (emboliforme y globoso) y del fastigio."
+  ],
+  [
+    "Cap 57: Cerebelo y Ganglios Basales",
+    "¿Qué es la dismetría, ataxia y adiadococinesia?",
+    "Dismetría: error de distancia. Ataxia: descoordinación. Adiadococinesia: incapacidad de movimientos alternantes rápidos."
+  ],
+  [
+    "Cap 57: Cerebelo y Ganglios Basales",
+    "¿Qué es el nistagmo cerebeloso?",
+    "Temblor de los ojos al fijar la mirada hacia un lado tras lesión del lóbulo floculonodular."
+  ],
+  [
+    "Cap 57: Cerebelo y Ganglios Basales",
+    "¿Qué función tiene la vía directa vs vía indirecta de los ganglios basales?",
+    "Vía directa: facilita el movimiento deseado. Vía indirecta: inhibe movimientos no deseados."
+  ],
+  [
+    "Cap 57: Cerebelo y Ganglios Basales",
+    "¿Qué causa la enfermedad de Parkinson y por qué se usa L-Dopa?",
+    "Destrucción dopaminérgica de sustancia negra (rigidez, acinesia, temblor reposo); L-Dopa cruza la barrera hematoencefálica."
+  ],
+  [
+    "Cap 57: Cerebelo y Ganglios Basales",
+    "¿Qué lesiones causan Huntington, hemibalismo y atetosis?",
+    "Huntington: estriado (GABA/ACh, corea). Hemibalismo: núcleo subtalámico. Atetosis: globo pálido."
+  ],
+  [
+    "Cap 57: Cerebelo y Ganglios Basales",
+    "¿Cuál es la única salida de la corteza cerebelosa?",
+    "Los axones inhibidores (GABAérgicos) de las células de Purkinje hacia los núcleos profundos."
+  ],
+  [
+    "Cap 58: Corteza y Memoria",
+    "¿Qué grosor tiene la corteza cerebral y qué neuronas predominan?",
+    "2–5 mm; células granulares (estrelladas), fusiformes y piramidales."
+  ],
+  [
+    "Cap 58: Corteza y Memoria",
+    "¿Qué entra por la capa IV y qué sale por las capas V y VI?",
+    "Capa IV: señales sensitivas. Capa V: tronco/médula. Capa VI: tálamo."
+  ],
+  [
+    "Cap 58: Corteza y Memoria",
+    "¿Qué función tiene el área de Wernicke y dónde se ubica?",
+    "Comprensión del lenguaje e inteligencia; detrás de la corteza auditiva primaria."
+  ],
+  [
+    "Cap 58: Corteza y Memoria",
+    "¿Qué función tiene la circunvolución angular?",
+    "Procesamiento visual de las palabras (lectura)."
+  ],
+  [
+    "Cap 58: Corteza y Memoria",
+    "¿Qué funciones cumple el área de asociación prefrontal?",
+    "Planificación motora compleja, pensamiento, memoria operativa, resolución de problemas y conducta."
+  ],
+  [
+    "Cap 58: Corteza y Memoria",
+    "¿Qué es la prosopagnosia y qué área está dañada?",
+    "Incapacidad de reconocer rostros; lesión en cara inferior medial occipital-temporal."
+  ],
+  [
+    "Cap 58: Corteza y Memoria",
+    "¿Qué porcentaje de personas tiene hemisferio izquierdo dominante?",
+    "~95% (lenguaje y funciones lógico-analíticas)."
+  ],
+  [
+    "Cap 58: Corteza y Memoria",
+    "¿Qué conecta el fascículo arqueado?",
+    "El área de Wernicke con el área de Broca."
+  ],
+  [
+    "Cap 58: Corteza y Memoria",
+    "¿Qué diferencia hay entre afasia de Wernicke, de Broca y global?",
+    "Wernicke: fluida sin sentido, mala comprensión. Broca: comprende, no articula fluido. Global: ambas."
+  ],
+  [
+    "Cap 58: Corteza y Memoria",
+    "¿Qué diferencia hay entre memoria positiva (facilitación) y negativa (habituación)?",
+    "Positiva: refuerza vías importantes. Negativa: ignora estímulos repetitivos irrelevantes."
+  ],
+  [
+    "Cap 58: Corteza y Memoria",
+    "¿Qué mecanismo media la memoria a corto plazo?",
+    "Circuitos reverberantes y facilitación/inhibición presináptica (dura segundos a minutos)."
+  ],
+  [
+    "Cap 58: Corteza y Memoria",
+    "¿Qué ocurre en la memoria a largo plazo?",
+    "Cambios estructurales reales en sinapsis (más vesículas, sitios de liberación y espinas dendríticas)."
+  ],
+  [
+    "Cap 58: Corteza y Memoria",
+    "¿Cuánto tarda en consolidarse la memoria y qué estructura es esencial?",
+    "5–60 minutos con repetición; el hipocampo es esencial para memoria declarativa."
+  ],
+  [
+    "Cap 58: Corteza y Memoria",
+    "¿Qué causa la lesión bilateral del hipocampo?",
+    "Amnesia anterógrada (incapacidad de formar nuevos recuerdos a largo plazo)."
+  ],
+  [
+    "Cap 58: Corteza y Memoria",
+    "¿Qué grosor tiene la corteza cerebral y cuántas neuronas contiene?",
+    "2 a 5 mm de grosor; ~100,000 millones de neuronas."
+  ],
+  [
+    "Cap 58: Corteza y Memoria",
+    "¿Qué 3 tipos principales de neuronas tiene la corteza cerebral?",
+    "Células granulares (estrelladas), fusiformes y piramidales."
+  ],
+  [
+    "Cap 58: Corteza y Memoria",
+    "¿Qué neurotransmisores usan las células granulares?",
+    "Glutamato (excitadoras) o GABA (inhibidoras)."
+  ],
+  [
+    "Cap 58: Corteza y Memoria",
+    "¿Qué subáreas forman el área de asociación parietooccipitotemporal?",
+    "Coordenadas espaciales, área de Wernicke, circunvolución angular y nominación de objetos."
+  ],
+  [
+    "Cap 58: Corteza y Memoria",
+    "¿Qué función cumple el área de asociación límbica?",
+    "Comportamiento, emociones y motivación (polo temporal, ventral frontal y cíngulo)."
+  ],
+  [
+    "Cap 58: Corteza y Memoria",
+    "¿Qué porcentaje de personas tiene hemisferio izquierdo dominante y en qué destaca el derecho?",
+    "~95% izquierdo dominante (lenguaje/lógica); derecho destaca en música, espacio, rostros y lenguaje corporal."
+  ],
+  [
+    "Cap 58: Corteza y Memoria",
+    "¿Qué estructuras conectan ambos hemisferios?",
+    "Cuerpo calloso y comisura anterior."
+  ],
+  [
+    "Cap 58: Corteza y Memoria",
+    "¿Qué mecanismo media la memoria a corto plazo y cuánto dura?",
+    "Circuitos reverberantes y facilitación/inhibición presináptica (segundos a minutos)."
+  ],
+  [
+    "Cap 58: Corteza y Memoria",
+    "¿Qué ocurre en la memoria a mediano plazo?",
+    "Cambios químicos temporales en terminales presinápticos o postsinápticos (dura días a semanas)."
+  ],
+  [
+    "Cap 58: Corteza y Memoria",
+    "¿Cuánto tarda en consolidarse la memoria y qué causa la lesión bilateral del hipocampo?",
+    "5–60 minutos con repetición; lesión del hipocampo causa amnesia anterógrada."
+  ],
+  [
+    "Cap 58: Corteza y Memoria",
+    "¿Qué es la memoria operativa (de trabajo)?",
+    "Capacidad del área prefrontal para mantener información temporalmente mientras se resuelve un problema o se planifica."
+  ]
+];
+
+let state = {
+  cards: [],
+  settings: { examDate: DEFAULT_EXAM, ease: 250, maxIvl: 30, ivlMod: 1.0 },
+  stats: { reviews: 0, passed: 0 },
+  currentDeck: "ALL",
+  queue: [],
+  currentCard: null
+};
+
+function init() {
+  let saved = null;
+  try { saved = localStorage.getItem(STORAGE_KEY); } catch (e) {}
+  if (!saved && window.name && window.name.startsWith("ANKI_STATE:")) {
+    saved = window.name.slice(11);
+  }
+  let oldMap = {};
+  if (saved) {
+    try {
+      const parsed = JSON.parse(saved);
+      if (parsed && Array.isArray(parsed.cards)) {
+        state.settings = parsed.settings || state.settings;
+        state.stats = parsed.stats || state.stats;
+        state.currentDeck = parsed.currentDeck || "ALL";
+        parsed.cards.forEach(oc => { if (oc.q) oldMap[oc.q] = oc; });
+      }
+    } catch (e) {}
+  }
+  state.cards = RAW_CARDS.map((c, i) => {
+    const prev = oldMap[c[1]];
+    if (prev) return { ...prev, id: i, deck: c[0], q: c[1], a: c[2] };
+    return { id: i, deck: c[0], q: c[1], a: c[2], status: "new", ivl: 0, ease: 2.5, reps: 0, lapses: 0, due: 0 };
+  });
+  saveState();
+  if (!state.settings) state.settings = { examDate: DEFAULT_EXAM, ease: 250, maxIvl: 30, ivlMod: 1.0 };
+  if (!state.settings.examDate) state.settings.examDate = DEFAULT_EXAM;
+  document.getElementById("cfg-exam-date").value = state.settings.examDate;
+  document.getElementById("cfg-ease").value = state.settings.ease;
+  document.getElementById("cfg-max-ivl").value = state.settings.maxIvl;
+  document.getElementById("cfg-ivl-mod").value = state.settings.ivlMod;
+  renderDecks();
+  loadQueue();
+  updateCountdown();
+  setInterval(updateCountdown, 30000);
+}
+
+function saveState() {
+  const str = JSON.stringify(state);
+  try { localStorage.setItem(STORAGE_KEY, str); } catch (e) {}
+  try { window.name = "ANKI_STATE:" + str; } catch (e) {}
+}
+
+function getCompressionFactor() {
+  if (!state.settings.examDate) return 1.0;
+  const daysLeft = Math.max(0.05, (new Date(state.settings.examDate).getTime() - Date.now()) / 86400000);
+  if (daysLeft >= 15) return 1.0;
+  return Math.max(0.1, Math.min(1.0, daysLeft / 15));
+}
+
+function updateCountdown() {
+  const el = document.getElementById("countdown-text");
+  const cfEl = document.getElementById("compress-factor");
+  cfEl.textContent = getCompressionFactor().toFixed(2) + "x";
+  const diff = new Date(state.settings.examDate).getTime() - Date.now();
+  if (diff <= 0) { el.textContent = "Examen en curso o finalizado"; return; }
+  const d = Math.floor(diff / 86400000);
+  const h = Math.floor((diff % 86400000) / 3600000);
+  const m = Math.floor((diff % 3600000) / 60000);
+  el.textContent = `${d}d ${h}h ${m}m restantes`;
+}
+
+function renderDecks() {
+  const list = document.getElementById("deck-list");
+  const decks = ["ALL", ...new Set(state.cards.map(c => c.deck))];
+  const now = Date.now();
+  list.innerHTML = decks.map(d => {
+    const sub = d === "ALL" ? state.cards : state.cards.filter(c => c.deck === d);
+    const nNew = sub.filter(c => c.status === "new").length;
+    const nLearn = sub.filter(c => c.status === "learning" && c.due <= now).length;
+    const nRev = sub.filter(c => c.status === "review" && c.due <= now).length;
+    return `<div class="deck-item ${state.currentDeck===d?'active':''}" onclick="selectDeck('${d}')">
+      <span>${d === "ALL" ? "Todos los Capítulos" : d}</span>
+      <span class="deck-counts"><span class="c-new">${nNew}</span> <span class="c-learn">${nLearn}</span> <span class="c-rev">${nRev}</span></span>
+    </div>`;
+  }).join("");
+}
+
+function selectDeck(d) {
+  state.currentDeck = d;
+  renderDecks();
+  loadQueue();
+}
+
+function loadQueue() {
+  const now = Date.now();
+  const pool = state.currentDeck === "ALL" ? state.cards : state.cards.filter(c => c.deck === state.currentDeck);
+  state.queue = pool.filter(c => c.status === "new" || c.due <= now);
+  state.queue.sort((a, b) => a.due - b.due);
+  nextCard();
+}
+
+function nextCard() {
+  document.getElementById("c-answer").classList.remove("show");
+  document.getElementById("controls-show").style.display = "flex";
+  document.getElementById("controls-rate").style.display = "none";
+  if (state.queue.length === 0) {
+    state.currentCard = null;
+    document.getElementById("c-chapter").textContent = "Completado";
+    document.getElementById("c-state").textContent = "0 pendientes";
+    document.getElementById("c-question").textContent = "No hay tarjetas pendientes en este mazo.";
+    document.getElementById("controls-show").style.display = "none";
+    return;
+  }
+  state.currentCard = state.queue[0];
+  document.getElementById("c-chapter").textContent = state.currentCard.deck;
+  document.getElementById("c-state").textContent = state.currentCard.status.toUpperCase();
+  document.getElementById("c-question").textContent = state.currentCard.q;
+  document.getElementById("c-answer").textContent = state.currentCard.a;
+}
+
+function calcNextInterval(card, rating) {
+  const cf = getCompressionFactor() * (Number(state.settings.ivlMod) || 1.0);
+  const maxD = Math.max(0.2, (new Date(state.settings.examDate).getTime() - Date.now()) / 86400000 * 0.7);
+  let ease = card.ease, ivl = card.ivl;
+  if (rating === 1) return { ivlDays: 1/1440, ease: Math.max(1.3, ease - 0.2), status: "learning", label: "1m" };
+  if (card.status === "new" || card.status === "learning") {
+    if (rating === 2) return { ivlDays: 6/1440, ease, status: "learning", label: "6m" };
+    if (rating === 3) { let d = Math.min(maxD, Math.max(0.05, 1 * cf)); return { ivlDays: d, ease, status: "review", label: formatDays(d) }; }
+    if (rating === 4) { let d = Math.min(maxD, Math.max(0.1, 3 * cf)); return { ivlDays: d, ease: ease + 0.15, status: "review", label: formatDays(d) }; }
+  } else {
+    if (rating === 2) { ease = Math.max(1.3, ease - 0.15); ivl = ivl * 1.2 * cf; }
+    if (rating === 3) { ivl = ivl * ease * cf; }
+    if (rating === 4) { ease += 0.15; ivl = ivl * ease * 1.3 * cf; }
+    ivl = Math.min(maxD, Math.max(0.05, ivl));
+    return { ivlDays: ivl, ease, status: "review", label: formatDays(ivl) };
+  }
+}
+
+function formatDays(d) {
+  if (d < 1/24) return Math.max(1, Math.round(d * 1440)) + "m";
+  if (d < 1) return Math.round(d * 24) + "h";
+  return Math.round(d * 10) / 10 + "d";
+}
+
+function revealAnswer() {
+  if (!state.currentCard) return;
+  document.getElementById("c-answer").classList.add("show");
+  document.getElementById("controls-show").style.display = "none";
+  document.getElementById("controls-rate").style.display = "flex";
+  document.getElementById("t-again").textContent = calcNextInterval(state.currentCard, 1).label;
+  document.getElementById("t-hard").textContent = calcNextInterval(state.currentCard, 2).label;
+  document.getElementById("t-good").textContent = calcNextInterval(state.currentCard, 3).label;
+  document.getElementById("t-easy").textContent = calcNextInterval(state.currentCard, 4).label;
+}
+
+function rateCard(rating) {
+  const c = state.currentCard;
+  const res = calcNextInterval(c, rating);
+  c.ease = res.ease; c.ivl = res.ivlDays; c.status = res.status;
+  c.due = Date.now() + res.ivlDays * 86400000; c.reps++;
+  if (rating === 1) c.lapses++;
+  state.stats.reviews++;
+  if (rating >= 3) state.stats.passed++;
+  saveState(); renderDecks(); loadQueue();
+}
+
+function switchTab(tab, btn) {
+  document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+  document.getElementById("view-" + tab).classList.add("active");
+  btn.classList.add("active");
+  if (tab === "analytics") renderAnalytics();
+  if (tab === "list") { populateListFilter(); renderCardList(); }
+}
+
+function populateListFilter() {
+  const sel = document.getElementById("list-deck-filter");
+  const cur = sel.value || "ALL";
+  const decks = [...new Set(state.cards.map(c => c.deck))];
+  sel.innerHTML = `<option value="ALL">Todos los Capítulos</option>` + decks.map(d => `<option value="${d}">${d}</option>`).join("");
+  sel.value = decks.includes(cur) ? cur : "ALL";
+}
+
+function renderCardList() {
+  const deck = document.getElementById("list-deck-filter").value;
+  const q = (document.getElementById("list-search").value || "").toLowerCase().trim();
+  const filtered = state.cards.filter(c => {
+    if (deck !== "ALL" && c.deck !== deck) return false;
+    if (q && !c.q.toLowerCase().includes(q) && !c.a.toLowerCase().includes(q)) return false;
+    return true;
+  });
+  document.getElementById("list-count").textContent = filtered.length;
+  const stateColors = { new: "var(--easy)", learning: "var(--hard)", review: "var(--good)" };
+  document.getElementById("cards-list-container").innerHTML = filtered.map(c => `
+    <div style="background:var(--card-2); border:1px solid var(--border); border-radius:10px; padding:12px 16px;">
+      <div style="display:flex; justify-content:space-between; font-size:0.75rem; color:var(--muted); margin-bottom:6px;">
+        <span>${c.deck}</span>
+        <span style="color:${stateColors[c.status] || 'var(--muted)'}; font-weight:700;">${c.status.toUpperCase()}</span>
+      </div>
+      <div style="font-weight:600; font-size:0.95rem; margin-bottom:6px;">${c.q}</div>
+      <div style="font-size:0.88rem; color:#cfd6e6;">${c.a}</div>
+    </div>
+  `).join("");
+}
+
+function renderAnalytics() {
+  const total = state.cards.length;
+  const mastered = state.cards.filter(c => c.status === "review").length;
+  const learning = state.cards.filter(c => c.status === "learning").length;
+  const nNew = state.cards.filter(c => c.status === "new").length;
+  const ret = state.stats.reviews ? Math.round((state.stats.passed / state.stats.reviews) * 100) : 100;
+  document.getElementById("st-total").textContent = total;
+  document.getElementById("st-mastered").textContent = mastered;
+  document.getElementById("st-learning").textContent = learning;
+  document.getElementById("st-retention").textContent = ret + "%";
+
+  drawBarChart("chart-states", ["Nuevas", "Aprendiendo", "Dominadas"], [nNew, learning, mastered], ["#3b82f6", "#f59e0b", "#10b981"]);
+  const now = Date.now();
+  const examMs = state.settings.examDate ? new Date(state.settings.examDate).getTime() : now + 6 * 86400000;
+  const totalDays = Math.max(1, Math.min(7, Math.ceil((examMs - now) / 86400000)));
+  const dayNames = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
+  const days = [];
+  const counts = [];
+  for (let i = 0; i <= totalDays; i++) {
+    const dObj = new Date(now + i * 86400000);
+    days.push(i === 0 ? "Hoy" : (i === totalDays ? dayNames[dObj.getDay()] + " Ex" : dayNames[dObj.getDay()]));
+    const start = i === 0 ? 0 : now + i * 86400000;
+    const end = now + (i + 1) * 86400000;
+    counts.push(state.cards.filter(c => c.status !== "new" && c.due >= start && c.due < end).length);
+  }
+  drawBarChart("chart-forecast", days, counts, Array(days.length).fill("#6c8cff"));
+
+  const decks = [...new Set(state.cards.map(c => c.deck))];
+  document.getElementById("chapter-bars").innerHTML = decks.map(d => {
+    const sub = state.cards.filter(c => c.deck === d);
+    const mast = sub.filter(c => c.status === "review").length;
+    const pct = Math.round((mast / sub.length) * 100);
+    return `<div class="bar-row">
+      <div class="bar-head"><span>${d}</span><span>${mast}/${sub.length} · ${pct}%</span></div>
+      <div class="bar-bg"><div class="bar-fill" style="width:${pct}%"></div></div>
+    </div>`;
+  }).join("");
+}
+
+function drawBarChart(id, labels, values, colors) {
+  const cv = document.getElementById(id), ctx = cv.getContext("2d");
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  const max = Math.max(1, ...values), pad = 35, w = (cv.width - pad * 2) / labels.length;
+  labels.forEach((lbl, i) => {
+    const h = (values[i] / max) * (cv.height - 65), x = pad + i * w + w * 0.2, y = cv.height - 30 - h;
+    ctx.fillStyle = colors[i]; ctx.fillRect(x, y, w * 0.6, h);
+    ctx.fillStyle = "#e6e9f0"; ctx.font = "12px sans-serif"; ctx.textAlign = "center";
+    ctx.fillText(values[i], x + w * 0.3, y - 6);
+    ctx.fillStyle = "#8b94a8"; ctx.fillText(lbl, x + w * 0.3, cv.height - 10);
+  });
+}
+
+function saveSettings() {
+  state.settings.examDate = document.getElementById("cfg-exam-date").value || DEFAULT_EXAM;
+  state.settings.ease = Number(document.getElementById("cfg-ease").value) || 250;
+  state.settings.maxIvl = Number(document.getElementById("cfg-max-ivl").value) || 30;
+  state.settings.ivlMod = Number(document.getElementById("cfg-ivl-mod").value) || 1.0;
+  saveState();
+  updateCountdown();
+  const t = document.getElementById("toast");
+  t.style.display = "block";
+  setTimeout(() => t.style.display = "none", 2000);
+}
+
+function resetProgress() {
+  if (!confirm("¿Reiniciar todo el progreso?")) return;
+  localStorage.removeItem(STORAGE_KEY);
+  location.reload();
+}
+
+document.addEventListener("keydown", e => {
+  if (e.code === "Space" && document.getElementById("view-study").classList.contains("active")) {
+    e.preventDefault();
+    if (document.getElementById("controls-show").style.display !== "none") revealAnswer();
+  }
+});
+
+init();
+</script>
+
+<div id="syncBar" style="position:fixed;bottom:12px;right:12px;z-index:9999;display:flex;gap:6px;background:rgba(20,20,30,0.88);padding:6px 10px;border-radius:8px;border:1px solid rgba(255,255,255,0.15);">
+  <button onclick="exportProgress()" style="font-size:12px;padding:5px 9px;border-radius:5px;border:none;background:#4f46e5;color:#fff;cursor:pointer;">Exportar avance</button>
+  <button onclick="importProgress()" style="font-size:12px;padding:5px 9px;border-radius:5px;border:none;background:#059669;color:#fff;cursor:pointer;">Importar avance</button>
+</div>
+<script>
+function exportProgress(){
+  const data = JSON.stringify(localStorage);
+  navigator.clipboard?.writeText(data).then(()=>alert('Avance copiado al portapapeles.')).catch(()=>prompt('Copia este código de avance:', data));
+}
+function importProgress(){
+  const raw = prompt('Pega aquí el código de avance exportado:');
+  if(!raw) return;
+  try{
+    const obj = JSON.parse(raw);
+    Object.keys(obj).forEach(k => localStorage.setItem(k, obj[k]));
+    alert('Avance importado correctamente.');
+    location.reload();
+  }catch(e){ alert('Código inválido.'); }
+}
+</script>
+</body>
+</html>
