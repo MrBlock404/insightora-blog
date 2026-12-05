@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fisiología General — Exámenes Departamentales (301 preguntas)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: #f6f6f4;
+    color: #1a1a1a;
+    padding: 24px 16px;
+    display: flex;
+    justify-content: center;
+  }
+  .app {
+    width: 100%;
+    max-width: 620px;
+  }
+  h1 {
+    font-size: 19px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    color: #111;
+  }
+  .card {
+    background: #fff;
+    border: 1px solid #e2e2de;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 14px;
+  }
+  .grid2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .btn {
+    display: inline-block;
+    padding: 10px 16px;
+    border-radius: 7px;
+    border: 1px solid #d0d0ca;
+    background: #fff;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all .1s ease;
+    text-align: center;
+  }
+  .btn:hover { background: #f0f0ec; }
+  .btn.primary {
+    background: #1e1b4b;
+    color: #fff;
+    border-color: #1e1b4b;
+  }
+  .btn.primary:hover { background: #312e81; }
+  .modes {
+    display: flex;
+    gap: 8px;
+  }
+  .modes .btn {
+    flex: 1;
+    padding: 12px;
+  }
+  .progress-bar {
+    height: 4px;
+    background: #e5e5df;
+    border-radius: 2px;
+    overflow: hidden;
+    margin-bottom: 14px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: #1e1b4b;
+    transition: width .15s ease;
+  }
+  .stat {
+    font-size: 13px;
+    color: #666;
+    margin-bottom: 8px;
+  }
+  .qnum {
+    font-size: 12px;
+    font-weight: 600;
+    color: #6366f1;
+    margin-bottom: 8px;
+    letter-spacing: .5px;
+  }
+  .qtext {
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.45;
+    margin-bottom: 18px;
+    color: #111;
+  }
+  .opt {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 12px 14px;
+    border-radius: 7px;
+    border: 1px solid #dcdcd6;
+    background: #fff;
+    cursor: pointer;
+    font-size: 14px;
+    margin-bottom: 8px;
+    line-height: 1.35;
+    transition: border-color .1s;
+  }
+  .opt:hover { border-color: #999; }
+  .opt.correct {
+    background: #edf7ed !important;
+    border-color: #4caf50 !important;
+    color: #1e4620 !important;
+    font-weight: 500;
+  }
+  .opt.wrong {
+    background: #fdeded !important;
+    border-color: #ef5350 !important;
+    color: #5f2120 !important;
+  }
+  .opt.dim { opacity: .45; }
+  .kbd {
+    display: inline-block;
+    background: #f0f0ec;
+    border: 1px solid #d5d5cf;
+    border-radius: 3px;
+    padding: 0 5px;
+    font-size: 11px;
+    font-weight: 600;
+    margin-right: 8px;
+    color: #555;
+  }
+  .scale-row {
+    display: flex;
+    gap: 6px;
+    margin-top: 14px;
+  }
+  .scale-btn {
+    flex: 1;
+    padding: 10px 4px;
+    border-radius: 6px;
+    border: 1px solid #dcdcd6;
+    background: #fff;
+    cursor: pointer;
+    font-size: 12px;
+    text-align: center;
+  }
+  .scale-btn strong { display: block; font-size: 14px; margin-bottom: 2px; }
+  .scale-btn:hover { background: #f0f0ec; border-color: #6366f1; }
+  .back-btn {
+    background: none;
+    border: none;
+    color: #777;
+    cursor: pointer;
+    font-size: 13px;
+    padding: 6px 0;
+  }
+  .back-btn:hover { color: #111; text-decoration: underline; }
+  .hidden { display: none; }
+  .final {
+    text-align: center;
+    padding: 36px 16px;
+  }
+  .final .score {
+    font-size: 44px;
+    font-weight: 700;
+    color: #1e1b4b;
+    margin: 10px 0 16px;
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <h1>Fisiología General — Exámenes Departamentales</h1>
+
+  <div id="menu" class="card">
+    <div class="grid2" id="blockButtons"></div>
+    <div class="modes">
+      <button class="btn primary" onclick="startMode('estudio')">Modo Estudio</button>
+      <button class="btn" onclick="startMode('ensayo')">Modo Examen</button>
+      <button class="btn" onclick="showList()">Lista de Respuestas</button>
+    </div>
+    <div style="margin-top:12px;padding-top:12px;border-top:1px solid #eee;display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="btn" onclick="exportProgress()" style="font-size:12px;padding:6px 10px;">Exportar avance</button>
+      <button class="btn" onclick="importProgress()" style="font-size:12px;padding:6px 10px;">Importar avance</button>
+    </div>
+  </div>
+
+  <div id="quizArea" class="hidden">
+    <div class="stat" id="statLine"></div>
+    <div class="progress-bar"><div class="progress-fill" id="progFill" style="width:0%"></div></div>
+    <div class="card">
+      <div class="qnum" id="qnum"></div>
+      <div class="qtext" id="qtext"></div>
+      <div id="options"></div>
+      <div id="scaleBox" class="hidden">
+        <div class="scale-row">
+          <div class="scale-btn" onclick="rate(0)"><strong>0</strong>No la sé</div>
+          <div class="scale-btn" onclick="rate(1)"><strong>1</strong>Dudé</div>
+          <div class="scale-btn" onclick="rate(2)"><strong>2</strong>Bien</div>
+          <div class="scale-btn" onclick="rate(3)"><strong>3</strong>Fácil</div>
+        </div>
+      </div>
+    </div>
+    <button class="back-btn" onclick="backToMenu()">← Volver</button>
+  </div>
+
+  <div id="finalArea" class="hidden card final">
+    <div style="font-size:14px;color:#777;">Resultado</div>
+    <div class="score" id="finalScore"></div>
+    <button class="btn primary" onclick="backToMenu()">Volver</button>
+  </div>
+
+  <div id="listArea" class="hidden">
+    <button class="back-btn" onclick="backToMenu()" style="margin-bottom:12px;">← Volver</button>
+    <div class="card" id="listContent"></div>
+    <button class="back-btn" onclick="backToMenu()">← Volver</button>
+  </div>
+</div>
+
+<script>
+const QUESTIONS = [["La masa del atomo depende de la cantidad de protones y neutrones que forman el nucleo y se llama:", ["Masa molecular", "Numero atomico", "Peso Atomico", "Ion"], 2], ["Atomo que tiene el mismo numero de protones y electrones perodistinto numero de neutrones.", ["Masa molecular", "Numero atomico", "Peso Atomico", "Isotopo"], 3], [".Representa a la cantidad de protones (particulas con carga positiva) contenidas en el nucleo.", ["Masa molecular", "Numero atomico", "Peso Atomico", "l6n"], 1], ["Esta dadopor el numero de atomos que componenla moleculay la suma de sus pesos atomicos.", ["Masa molecular", "Peso Atomico", "1on", "Peso molecular"], 3], ["Es una cantidad de Materia que pesa en gramos una cifra igual a la de su peso molecular", ["Masa molecular", "Peso Atomico", "lon", "Mol La presion ejercida o registrada cuando la velocidad de condensacion igual a a la de evaporacion se llega a un punto en que ya no se observadisminucion delnivel liquido"], 3], ["En una sustancia es la temperatura en la cual su presion de vapor es igual a una atmosfera de presion (760 mm. de Hg.)", ["Presion Osmotica", "Punto crioscopico", "Presion de licuefaccion", "Punto de ebullicion"], 3], ["Cuando se encuentra separada una solucion de un solvente puro, por una membrana permeable al solvente pero no al soluto,a la presion hidrostatica que se debera aplicar a la solucion para impedir el paso del solvente.", ["Presion Osmotica", "Punto crioscopico", "Presion de licuefaccion", "Punto de ebullicion"], 0], ["Cuando un liquido se enfria la energia cinetica de las moleculas disminuye de tal manera que conforme baja la temperatura,lasmoleculas adquierenelaspectodeun solido,a esto se ledenomina:", ["Presion Osmotica", "Punto crioscopico", "Presion de licuefaccion", "Punto de ebullicion"], 1], ["La Estructura del agua es un tetraedroirregular que tiene:", ["Un oxigeno en cada vertice", "Un oxigeno en el centro", "electrones no compartidos", "Un hidrogeno en el centro"], 1], ["Porque el agua se disocia poco para constituir iones de H+ y OH- se le considera:", ["Solvente universal", "Producto ionico", "Electrolito fuerte", "Electrolito debil"], 3], ["La interaccion electrostatica entre un hidrogeno de un dipolo hidrico y el par de electrones no compartidos de otro dipolo hidrico forman:", ["Puentedehidrogeno", "Enlace covalente", "El tetraedro", "El dipolo"], 0], ["Cuando en el agua el oxigeno desplaza ligeramente los electrones de los atomos de hidrogeno y crea una separacion de cargas se convierte en una molecula:", ["Intracelular", "Cationica", "Polar", "electrolitica."], 2], ["Son moleculas que se disocian en el agua a sus equivalentes cationicos y anionicos", ["Equivalentes", "Puentes de hidrogeno", "Electrolitos", "Polares"], 2], ["La tension superficial elevada, gran capacidad calorica y una constante dielectrica alta del agua son propiedades que le confiere los:", ["Equivalentes", "Puentes de hidrogeno", "Electrolitos", "Polares"], 1], ["Cuando la disolucion contiene un osmol por Kg de solvente hablamos de:", ["Osmolaridad", "Osmolalidad", "Solucion 1 normal", "Bioequivalencia"], 1], ["Cuando la disolucion contiene un osmol por Litro de solvente hablamos de:", ["Osmolaridad", "Osmolailidad", "Solucion 1normal", "Bioequivalencia"], 0], ["Es un mol de una sustancia ionizada dividida entre su valencia", ["Equivalente", "Osmol", "Solucion 1 normal", "Bioequivalencia"], 0], ["A la solucion que tiene una osmolaridad igual que la del plasma se le denomina", ["Solucion Hipertonica", "Solucion Isotonica", "Solucion 1 normal", "Solucion 2 Normal"], 1], ["A la solucion que tiene una osmolaridad mayor que la del plasma se le denomina", ["Solucion Hipertonica", "Solucion Isotonica", "Solucion 1 normal", "Solucion 2 Normal"], 0], ["Cuando la disolucion contiene un osmol por Kg de solvente hablamos de:", ["Osmolaridad", "Osmolalidad", "Solucion 1 normal", "Bioequivalencia"], 1], ["Cuando la disolucion contiene un osmol por Litro de solvente hablamos de:", ["Osmolaridad", "Osmolailidad", "Solucion 1normal", "Bioequivalencia"], 0], ["Es un mol de una sustancia ionizada dividida entre su valencia", ["Equivalente", "Osmol", "Solucion 1 normal", "Bioequivalencia"], 0], ["A la solucion que tiene una osmolaridad igual que la del plasma se le denomina", ["Solucion Hipertonica", "Solucion Isotonica", "Solucion 1 normal", "Solucion 2 Normal"], 1], ["A la solucion que tiene una osmolaridad mayor que la del plasma se le denomina", ["Solucion Hipertonica", "Solucion Isotonica", "Solucion 1 normal", "Solucion 2 Normal"], 0], ["Contiene grandes cantidades de Na, C1, HCO3, O2, Glucosa, acidos grasos, y aminoacidos es el liquido:", ["Intersticial,", "Intracelular", "Extracelular", "Sinovial"], 2], ["Contiene grandes cantidades de K, Mg,Fosfato y menos Na Y Cl, es el liquido:", ["Intersticial,", "Intracelular", "Extracelular", "Sinovial"], 1], ["1 En el adultojoven varon promediolas proteinas constituyen su peso corporal una proporcion de:", ["7%", "15 % O", "18 %", "60%"], 2], ["En el adulto joven varon promedio las grasas constituyen su peso corporal una proporcion de:", ["7%", "10 % O", "15 %", "60%"], 2], ["E1pH normal de la sangre arterial humanaes de: O", ["7", "7.25", "7.35", "7.5"], 2], ["La concentracion en miliequivalentes (mEq/l) de Na en el liquido extracelular es de :", ["142", "103", "28", "4.2"], 0], ["La concentracion en miliequivalentes (mEq/l) de Potasio en el liquido extracelular es de:", ["142", "103", "28", "3.5a8"], 3], ["La concentracion en miliequivalentes (mEq/l) de HCO3Na en el liquido extracelular es de :", ["142", "103", "28", "4"], 2], ["La concentracion en miliequivalentes (mEq/l) de Cloro en el liquido extracelular es de :", ["142", "103", "28", "4"], 1], ["La concentracion en miliequivalentes (mEq/l) de Cat+ en el liquido extracelular es de :", ["1.2", "2.4", "1 (p", "(Sin opción)"], 1], ["La concentracion en mg/dl de glucosa en el liquido extracelular en mg/dl es de :", ["30", "60", "90", "120"], 2], ["La concentracion en mg/dl de urea en el liquido extracelular es de :", ["1.5 a 2", "3 a5", "15 a 40", "150"], 2], ["La concentracion en mg/dl de creatinina en el liquido extracelular es de : Oa)1.5", ["3", "15", "150", "(Sin opción)"], 0], ["La concentracion en mg/dl de Colesterol en el liquido extracelular es de :", ["1.5", "3", "15 Od)150", "(Sin opción)"], 2], ["Al mantenimiento de las condiciones casi constantes del medio interno como resultado del equilibrio funcional de todos los aparatos y sistemas del organismo se le 1lama:", ["Salud", "Hemostasia", "Homeostasis", "Salud US concentracion de los iones de Na y K es la hormona:"], 2], ["Las funciones corporales son reguladas por el sistema nervioso y el sistema hormonal la hormona que aumenta la velocidad de todas las reacciones quimicas de todas las celulas es la hormona: O", ["Tiroidea", "corticosuprarrenales", "Potasio", "Insulina"], 0], ["Las funciones corporales son reguladas por el sistema nervioso y el sistema hormonal la hormona que controla la concentracion Calcio y fosfato en los huesos es la hormona:", ["Tiroidea", "corticosuporarrenales", "Paratiroidea", "Calcio"], 2], ["E1 sistema que emplea a los globulos blancos, el timo, los ganglios linfaticos y los vasos linfaticos para la proteccion del cuerpo de las bacterias,virus y hongos es:", ["El Nervioso", "El inmunitario", "el tegumentario", "(Sin opción)"], 1], ["El mecanismo de control que se basa en las caracteristicas fisicoquimicas de la hemoglobina no reducida regula al:", ["C02", "Gasto cardiaco", "Coagulacion ×", "02"], 3], ["El mecanismo de control que excita el centro respiratorio, haciendo que la persona tenga una respiracion rapida y profunda regula a:", ["Gasto cardiaco", "Hipocapnia", "CO2", "Coagulacion"], 2], ["E1 mecanismo de control que utiliza a los barorreceptores carotideos para activar o inhibir al centro vasomotor regula a:", ["Gasto cardiaco", "02", "C02", "Presion arterial"], 3], ["La formula:Ganancia esigualcorreccionsobre errorcorresponde al sistema deControl:", ["Retroalimentacion negativa bRetroalimentacionPositiva", "Control Adaptativo", "Control anterogrado", "(Sin opción)"], 0], ["Cuando un factor o parametro se vuelve excesivo o deficiente se producen una serie de cambios neuroendocrinos para devolver a ese factor hacia un valor normal a este mecanismo sele llama:", ["Retroalimentacion Positiva", "Retroalimentacion Negativa", "Regulacion", "Ajuste Medio"], 1], ["Constituyendo la membrana celular los fosfolipidos tienen dosporciones,la que se encuentra en contacto con el agua extracelular y la intracelular es:", ["El grupo de acido graso", "el grupo fosfato", "Proteinas perifericas", "Glucidos"], 1], ["Tiene un grosor de de 7.5 a 10 nm. Esta formada en un 55% de proteinas, un 25 % de fosfolipidos, un13 % de colesterol,un 4 %de otroslipidosy3%dehidratosde carbonosellama membrana:", ["Plasmatica", "Nuclear", "Ribosomal", "Mitocondrial"], 0], ["Insertas en la membrana celular pueden funcionar como receptores de sustancias quimicasHidrosolubles como las hormonas peptidicasy estan clasificadas como:", ["Miosinas", "Ligandoproteico", "Proteinasperiféricas", "ProteinasIntegrales"], 3], ["E1 Protoplasma celular esta compuesto de 5 substancias basicas, agua, electrolitos, proteinas, lipidos y carbohidratos, el que se encuentra en una proporcion de 10 a 20 % es:", ["Agua", "Proteinas", "Lipidos", "Carbohidratos"], 0], ["E1 Protoplasma celular esta compuesto de 5 substancias basicas, agua, electrolitos, proteinas , lipidos y carbohidratos,el que se encuentra en una proporcion de2 % es:", ["Agua", "Proteinas", "Lipidos", "Carbohidratos"], 1], ["E1 Protoplasma celular esta compuesto de 5 substancias basicas, agua, electrolitos, proteinas , lipidos y carbohidratos, el que se encuentra en una proporcion de 70 a 85 % es:", ["Agua", "Proteinas", "Lipidos", "Carbohidratos"], 2], ["E1 Protoplasma celular esta compuesto de 5 substancias basicas, agua, electrolitos, proteinas , lipidos y carbohidratos, el que se encuentra en una proporcion de 1 % es:", ["Agua", "Proteinas", "Lipidos", "Carbohidratos"], 3], ["Son organelos que contienen oxidasas y se forman en el reticulo endoplasmico liso", ["Lisosomas", "Peroxisomas", "autosomas", "Vesiculassecretoras"], 1], ["Son organelos que contienen hidrolasas y se forman en el aparato de Golgi", ["Lisosomas", "Peroxisomas", "autosomas", "Vesiculas secretoras"], 0], ["Los organelos celulares que contienen sustancias bactericidas como la lisozima y la lisoferrina son:", ["Lisosomas", "Peroxisomas", "autofagosomas", "Vesiculassecretoras"], 0], ["Los organulos celulares deteriorados son transferidos a lisosomas por estructuras de doble membrana denominados:", ["Lisosomas", "Peroxisomas", "autofagosomas", "Vesiculassecretoras"], 2], ["Tiene una membrana exterma, un espacio intermembranoso, una membrana interna con pliegues y una matriz central y 1leva a cabolafosforilacion oxidativa", ["Nucléolo", "Mitocondria", "Reticulo endoplasmico", "Aparato de Golgi"], 1], ["Tienen un diametro de 0.5 μm se encuentran rodeados de una membrana y contienen enzimas que pueden producir oxidasaso catalasas:", ["Nucléolo", "Lisosomas", "Reticulo endoplasmico", "Peroxisomas"], 3], ["Pueden contener mas de 40 tipos de enzimas hidroliticas con hidrolasas acidas por la actividad de la bomba de protones", ["Nucléolo", "Lisosomas", "Reticulo endoplasmico", "Aparato de Golgi"], 1], ["Es una serie compleja de tubulos cuya extremidad interna tiene continuidad con la membrana nuclear", ["Nucléolo", "Lisosomas", "Reticulo endoplasmico", "Aparato de Golgi"], 2], ["Funciona asociado alreticulo endoplasmicorecibiendosustanciasdeelparaprocesarlasytransformarlasen lisosomas,vesiculassecretorasyotroscomponentes:", ["Ribosomas", "Mitocondria", "Membrana celular AparatodeGolai", "(Sin opción)"], 2], ["No tienen membrana limitante y contienen un cumulo de ARN, es el sitio en donde se producen las sustancias de sintesisdelosribosomas", ["Nucléolo", "Lisosomas", "Reticuloendoplasmico", "Mitocondria"], 0], ["Proporciona las enzimas que controlan la escision del glucogeno cuando se requiere de mas energia y muchas enzimasque detoxifican sustancias comolosfarmacos", ["Mitocondria", "Reticulo liso", "Reticulo Rugoso", "aparato de golgi"], 1], ["Los microtubulos y microfilamentos constituyen el citoesqueleto y permiten el movimiento de otras estructuras y sustancias dentro del citoplasma y estan constituidas por:", ["ADN y ARN", "Fosfolipidos y azucares", "Tubulina", "ATP y Calcio"], 2], ["Estan formados por una mezcla de ARN y proteinasy son sitio de sintesis proteinica", ["Nucléolo", "Ribosomas", "Reticulo endoplasmico", "(Sin opción)"], 1], ["Es una proteina contractil que se encuentra debajo de los receptores de proteinas como hendiduras revestidas formando una red fibrilar en el proceso de pinocitosis", ["Integrina", "Selectina", "adhesina", "Clatrina"], 3], ["En el se lleva a cabo glucosilacion de de proteinas y lipidos , tiene mas de 200 enzimas que afiaden, retiran o modifican carbohidratos delasproteinasy los lipidosse denomina:", ["Nucléolo", "Lisosomas", "Reticulo endoplasmico", "Aparato de Golgi"], 3], ["En el se forman las proteinas y que extruyen moleculas proteicas directamente al citosol y la mayoria hacia los tuibulos endoplasmicos y vesiculas hacia la matriz celular se denomina:", ["Nucléolo", "Reticulo endoplasmico Rugoso", "Reticulo endoplasmico liso", "Aparato de Golgi"], 1], ["En el se sintetizan Fosfolipidos y colesterol y se denomina:", ["Nucléolo", "Reticulo endoplasmico Rugoso", "Reticuloendoplasmico liso", "Aparato de Golgi"], 2], ["En él se elaboran enzimas para la escision del glucogeno y muchas enzimas para detoxificacion celular mediante reacciones deoxidacion,hidrolisisy conjugacion con acido glucuronicoy se llama:", ["Nucleolo", "ReticuloendoplasmicoRugoso", "Reticulo endoplasmico liso", "Aparato de Golgi"], 2], ["En la mitocondria se puede hacer energia (ATP) a partir de las grasas o lipidos, proteinas y carbohidratos, de estos ultimos la glucosa se tiene que convertir en el citoplasma en :", ["Fenilalanina", "Acetil coenzima A", "Acido piruvico", "Acido acetoacetico"], 1], ["A partir del acido pirivico que procede de los hidratos de carbono, lipidos y proteinas, en la matriz de la mitocondria paraentraR alciclo del acido citrico se debeproducir:", ["ATP", "Acetil-CoA", "ADP", "Acidoacetoacetico"], 1], ["Al proceso bioquimico mediante el cual por efecto de las enzimas del citoplasma la glucosa se convierte en acido piruvico sele denomina:", ["Glucogenolisis", "gluconeogenesis", "Glucogenosintesis", "Glucolisis"], 3], ["Compuesto por la base nitrogenada adenina,el azucar ribosa,y tres radicales fosfato se le denomina:", ["ADN", "ATP", "ARN", "IP3"], 1], ["Durante la glucolisis se produce ATP en una proporcion de:", ["95%", "80%", "25%", "5 %"], 3], ["Acido fosforico, el carbohidrato desoxirribosa. y las cuatro bases nitrogenadas Adenina, guanina y las pirimidinas timinay citosina conforman a:", ["ADN", "ATP", "ARN", "IP3"], 0], ["Acido fosforico, el carbohidrato ribosa, y las cuatro bases nitrogenadas Adenina, guanina y las pirimidinas uracilo y citosina conforman a:", ["ADN", "ATP", "ARN", "IP3"], 2], ["Combinar una molecula de acido fosforico, una molecula de desoxirribosa y cualquiera de las bases formadas por los acidos desoxiadenilico,desoxitimidico,desoxiguanilicoy desoxicitidilicoresulta en:", ["ATP", "Nucleotido", "Nucleosidos", "AMP"], 1], ["E1 ensamblaje de la molecula de ARN se efectua bajo la influencia de la enzima ARN polimerasa. en la hebra de ADN inmediatamente por delante del gen inicial existe una secuencia de nucleotidos denominada:", ["promotor", "Codon", "anticodon", "operon"], 0], ["En el codigo especifico en el ADN o ARN cada tres bases o triplete de bases representa una palabra del codigo llamada", ["promotor", "Codon", "anticodon ×", "operon"], 1], ["E1 Codigo especifico del ARNt que le permite reconocer a un codon especificoes, de nuevo un triplete de bases de nucleotidosdenominado:", ["promotor", "Codon", "operon", "anticodon"], 3], ["En las celulas eucariotas a diferencia de las procariotas las porciones de genes que dictan la formacion de las proteinasporlogeneral sefraccionanenvarios segmentos llamados:", ["Promotor", "Intrones", "Codones", "Exones"], 3], ["En las celulas eucariotas las porciones de genes que no se traducen son los 1lamados:", ["Promotor", "Intrones", "Codones", "Exones"], 1], ["La moleculas de ARN mensajero, estan compuestas por varios cientos o miles de nucleotidos en hebras no emparejadas y contienen a los", ["Fosforilasa", "Codones", "anticodones", "operones"], 1], ["1 Entre los compuestos que intervienen en la estructura de los acidos nucleicos,los que estan formados por un carbohidratounidoaunabaseconnitrogenosellaman:", ["nucleoproteina", "Purinas", "Nucleotidos", "Nucleosidos"], 3], ["E1ADN se encuentra en el nucleo de la celula y sin embargo la mayor parte de las funciones celulares se realizan en el citoplasma, el mediador es elARN, el codigo se transfiere delADN al ARN en un proceso que recibe el nombre de", ["Cotransporte", "Transcripcion", "Traduccion", "difusion facilitada"], 1], ["A medida que elARN t entra en contacto con el ribosoma, se une a otro tipo de ARN, formando una molecula de proteinaenunprocesodenominado", ["Cotransporte", "Transcripcion", "Traduccion", "difusionfacilitada"], 2], ["Son moleculas de ARN monocatenario de 21 a 23 nucleotidos capaces de regular la transcripcion y traduccion genica.", ["ARNsi", "ARNt", "ARNRibosomico", "ARNmi"], 3], ["Son moleculas cortas de ARN de cadena unica inmaduro que se procesa en el nucleo para formar ARN Mensajero maduro", ["pre ARNm", "ARNt", "ARNRibosomico", "ARNmi"], 0], ["Transporta los aminoacidos activados a los ribosomas para usarlos en el montaje de la molecula proteica", ["ARNm", "ARNt", "ARN Ribosomico", "ARNmi"], 1], ["En los mamiferos consta de una secuencia de siete bases denominada caja TATA sitio de union de la proteina de union TATAy otrosvarios factores de transcripcion conocidos como complejoIID:", ["Codon", "anticodon", "Promotor", "ARNpolimerasa"], 2], ["En la sintesis proteica se forman los enlaces peptidicos entre los aminoacidos sucesivos que se van afiadiendo progresivamente a la cadena proteica por efecto de la enzima", ["Peptidilo Transferasa", "ADN Polimerasa", "ARN Polimerasa", "Transcriptasa de ARN"], 0], ["Las estructuras de 3 a 10 ribosomas denominadas polirribosomas durante la sintesis de moleculas proteicas se une a.", ["ARNm", "ARNt", "ARNsi", "ARNmi"], 0], ["Al proceso desde la transcripcion del codigo genetico en el nucleo hasta la formacion de las proteinas en los ribosomasdel citoplasma sele denomina:", ["Traduccion", "Regulacionenzimatica", "Expresion Genica", "Interferencia"], 2], ["En la organizacion del cromosoma, es importante separar los genes activos que estan siendo transcritos de los genesreprimidos esto se consigue mediante:", ["Reforzadores", "Aisladores cromosomicos", "ARN polimerasa", "Factor de transcripcion IID"], 1], ["Tipo de ARN que regula la expresion genica por union a la region complementaria del ARN:", ["ARNm", "ARNt", "ARNsi", "ARNmi"], 2], ["Porser solubles en los lipidos pueden penetrar a traves de las membranas celulares", ["C02 y 02", "Agua", "Sodio, cloruro, glucosa", "albumina"], 0], ["La concentracionenmiliequivalentes (mEq/l) de Naenel liquidoextracelular es de:", ["142", "103", "28", "4.2"], 0], ["La concentracion en miliequivalentes (mEq/l) de Potasio en el liquido extracelular es de:", ["142", "103", "28", "4"], 3], ["La concentracion en miliequivalentes (mEq/l) de Na en el liquido intracelular es de:", ["4.2", "2.4", "10", "142"], 2], ["La concentracion en miliequivalentes (mEq/l) de Potasio en el liquido intracelular es de:", ["4", "10", "140", "142"], 2], ["La concentracion en miliequivalentes (mEq/l) de Cloro en el liquido extracelular es de:", ["142 Ob)103", "28", "4 7 En el transporte de sustancias a traves de la membrana cuando la velocidad de la difusion no puede aumentar por encima delnivel deVmax*sele denomina:", "Difusion simple"], 0], ["La osmosis se refiere al movimiento neto a traves dela membranacelular de:", ["Agua", "iones", "Moleculas", "Proteinas."], 0], ["En el transporte de sustancias a traves de la membrana el gradiente de concentracion de iones proporciona la energia para que un ion asociado a otra molecula pueda atravesar la membrana celular, a este mecanismo de transporteactivosecundarioseledenomina:", ["Pasivo", "Contratansporte", "Cotransporte", "difusion"], 2], ["En el transporte de sustancias a traves de la membrana el gradiente de concentracion de iones proporciona la energia para que un ion sea introducido a la celula mientras una sustancia es llevada al exterior por una proteina transportadora,aestoseledenomina:", ["Pasivo", "Contratansporte", "Cotransporte", "osmosis"], 1], ["Cuando las proteinas transportadoras mueven sustancias en la direccion de los gradientes quimico o electrico correspondientes,noserequiere elaporte de energiay el proceso sellama", ["Cotransporte b Difusion simple", "Transporte activo", "difusion facilitada", "(Sin opción)"], 2], ["Cuando proteinas transportadoras trasladan sustancias en contra de sus respectivos gradientes electricos y quimicos;esta modalidad de transporte requiere de energiay se denomina", ["Cotransporte b Difusion simple", "Transporte activo", "difusion facilitada", "(Sin opción)"], 1], ["El mecanismo de transporte en el cual la energia procede de la energia almacenada en forma de diferencia de concentracion ionica a amboslados dela membranageneradoporotromecanismodetransporte seledenomina transporte:", ["activo secundario", "activo primario", "pasivo", "Difusion debidoaquebombeaiones:"], 0], ["Ya que potencial de membrana significa: Energia potencial almacenada en la membrana. Su valor o cantidad 1o expresamosen unidadesconocidas como:", ["miliamperios", "miliohmnios", "milivoltios", "electronvoltios"], 2], ["Describe la relacion entre el potencial de difusion y la diferencia de concentracion de los iones", ["Transporte activo", "diferencia ionica", "Ecuacion de Nernst", "Potencial de membrana."], 2], ["La ecuacion que describe la capacidad de difusion de un ion especifico a traves de la membrana se denomina ecuacion de:", ["Nernst", "Goldman", "Starling", "Poiseuille determinan:"], 1], ["El potencial medido dentro de las fibras nerviosas grandes en reposo con un electrodo es de", ["61 mV", "- 70 mV", "- 90 mV", "90 mV"], 2], ["La bomba de Na-K contribuye al potencial de membrana con.", ["-110 mV", "-90 mV", "+35mV", "-4mV US"], 3], ["Elpotencial deaccionsedebealaumentobruscodelpotencialdemembranadesde", ["-95 a - 45", "-90 a -35", "-90 a +65", "-90 a +35"], 3], ["El actor imprescindible para la despolarizacion y la repolarizacion de la membrana del nervio durante el potencial de accion es:", ["CanaldeKcon apertura devoltaje", "CanaldeCa con aperturadevoltaje", "E1 Canal deNa con apertura devoltaje", "Canal de acuaporina para NA"], 2], ["Los microtibulos y microfilamentos constituyen el citoesqueleto y permiten el movimiento de otras estructuras y sustanciasdentrodelcitoplasmayéstosestan constituidospor", ["ADN y ARN", "Fosfolipidos y azucares", "actina y miosina", "ATP y Calcio"], 2], ["Unidad constituida por filamentos de miosina y actina delimitado por las bandas zetas, se denomina", ["Fasciculo muscular", "Miofibrilla", "sarcomero", "Sarcolema"], 2], ["E1 liquido intracelular que se encuentra en las miofibrillas se llama:", ["Fasciculomuscular", "Sarcoplasma", "sarcomero", "Sarcolema"], 1], ["Filamentos del musculoesqueletico compuestos por tropomiosina y troponina", ["Actina", "Miosina", "Calmodulina", "Meromiosina"], 0], ["En las fibras musculares una proteina grande conecta las lineas Z con las lineas M y proporciona la proteccion paralasarcomera", ["Actina", "Miosina", "Calmodulina", "Titina"], 3], ["Durante el proceso de contraccion en el musculo estriado la miosina se une a la:", ["Actina", "Tropomiosina", "Calmodulina", "Titina"], 0], ["De las proteinas en las miofibrillas, la proteina contractil que tiene cadenas largas y cortas es:", ["Actina", "Miosina", "Calmodulina", "Titina"], 1], ["Las fibras musculares lentas son tambien llamadas musculo rojo, porque tiene un aspecto rojizo determinado por la", ["Mioglobina", "Hemoglobina", "Ferritina", "Transferrina"], 0], ["E1 Ion mas importante para el proceso de contraccion tanto de musculo liso como el estriado es:", ["Sodio", "Potasio", "Cloruro", "Calcio"], 3], ["Enelmusculoesqueleticoel potencial demembrana enreposoesde:", ["-110 mV", "-90 mV", "-70 mV", "-50 mV"], 1], ["Es una enzima que se activa por la union de la calmodulina con el calcio", ["Miosina fosfatasa", "Tirosin cinasa", "Miosina Cinasa", "Miosina creatinasa"], 2], ["Es una enzima importante para la finalizacion de la contraccion", ["Miosina fosfatasa", "Tirosin cinasa", "Miosina Cinasa", "Miosina creatinasa"], 0], ["Elpotencial demembrana delasfibrasdemusculolisoenmilivoltiosesde", ["-30 a -40", "-40 a-50", "-50a -60", "-90 a -135"], 2], ["Se presentan en el citoplasma del musculoliso en lugar de lineas Z", ["Acetilcolina", "Tono Muscular", "Cuerpos densos", "Discos Q"], 2], ["Tiene una terminalnerviosacadafibra muscular enuna placa neuromuscular", ["Musculo esqueletico", "Musculo Liso Unitario", "Musculo liso multiunitario", "Musculo Cardiaco"], 0], ["Tiene una estructura sincitial, se contrae de manera autonoma y tiene discos intercalares", ["Musculo Cardiaco", "Musculo Liso multiunitario", "Musculo esqueletico", "Musculo vesical"], 0], ["Las fibras de éste se asocian en capas o haces que tienen calmodulina en lugar de troponina", ["Musculo Cardiaco", "Musculo Liso unitario", "Musculo esqueletico", "Musculo liso multiunitario"], 3], ["En este tipo de musculo la contraccion se realiza porque una neurona motora descarga acetilcolina en receptores nicotinicosenlaplacaneuromuscular.", ["Musculo Cardiaco", "Musculo liso multiunitario", "Musculo esqueletico", "Musculolisounitario"], 2], ["Es un tipo de musculo liso y forma parte de visceras huecas y conductos", ["Musculo Cardiaco", "Musculo Liso unitario", "Musculo esqueletico", "Musculo liso multiunitario"], 1], ["Es un tipo de musculo que su reticulo sarcoplasmico esta constituido por caveolas", ["Musculo Cardiaco", "Musculo esqueletico", "Musculo liso", "Musculo ciliar"], 2], ["Es un tipo de musculo que se contrae predominantemente por el calcio del liquido extracelular", ["Musculo Cardiaco", "Musculo Liso unitario", "Musculo esqueletico", "Musculo liso multiunitario"], 0], ["En este tipo de musculo su reticulo sarcoplasmico tiene cisternas y tubulos T", ["Musculo Cardiaco", "Musculo liso unitario", "Musculo esqueletico", "Musculo liso multiunitario"], 2], ["En este tipo de musculo los puntos de apoyo para la contraccion son las lineas Z", ["Musculo Cardiaco", "liso", "Musculoesqueletico", "intracelular"], 2], ["La conduccion 《saltatoria> a traves de los nodulos de Ranvier, es caracteristica de las fibras nerviosas:", ["Mielinizadas", "Amielinicas", "Musculares lisas", "Demusculoestriado"], 0], ["Enzima que destruye la acetilcolina en el espacio sinaptico lo que impide la reexcitacion muscular continuada despues de que la fibra muscular se ha recuperado de su potencial de accion inicial", ["Acetilcolinesterasa", "Acetiltransferasa", "Acetilcolinatransferasa", "Miosina cinasa"], 0], ["Ion que fluye en mayor proporcion al activarse el receptor proteico de acetilcolina y que permite la generacion del potencial de accion", ["Sodio", "Cloro", "Potasio", "Miosina cinasa"], 0], ["Es el potencial de membrana 《en reposo》 de las fibras cardiacas del nodo sinusal, lo que permite su ritmicidad espontanea", ["-60 a -70 mV", "-90 a -94 mV", "0 mV", "+35 mV"], 0], ["Elpotencial demembranaenreposopromediodelasfibrasmiocardicas es de", ["-30 a -40", "-40 a-50", "-50a -80", "-90"], 3], ["E1 potencial de accion en el musculo ventricular es por termino medio de:", ["-85mv", "+20 mv", "-95 mv", "105 mv"], 3], ["E1 periodo de meseta en el musculo cardiaco dura de 0.2 a 0.3 s y permite que :", ["Se prolongue el tiempo de despolarizacion", "Se acorte la despolarizacion", "Se acelere la repolarizacion", "_Cese la despolarizacion"], 0], ["La causa de la meseta en el potencial de accion en el musculo cardiaco es", ["Activacion de los canales lentos de calcio-sodio", "Activacion de los canales rapidos de sodio", "Bloqueo de los canales lentos de calcio", "Activacion rapida de la bomba de sodio-potasio"], 0], ["En el musculo Cardiaco algunas estructuras ofrecen una resistencia electrica muy baja. por lo que los pot de accionviajan libremente entre los miocitos estas estructuras son:", ["Caveolas", "Tubulos transversos", "Discos intercalares", "Bandas Zeta"], 2], ["En el sistema de conduccion del corazon las vias internodales estan entre:", ["Nodosinusaly auriculoventricular", "Nodo auriculoventricularyhazdeHis", "Haz de His y fibras de purkinje", "El nodo sinusal y las fibras de purkinje"], 0], ["Tipo de musculo que al inicio de su contraccion durante el ejercicio es anaerobico:", ["Musculo Cardiaco", "Musculo liso unitario", "Musculo esqueletico", "Musculo liso multiunitario"], 2], ["En este tipo de musculo la produccion de energia es a partir de acidos grasos predominantemente:", ["Musculo Cardiaco", "Musculo liso unitario", "Musculo esqueletico", "Musculo liso multiunitario"], 0], ["Enzima que interrumpe la contracciondel musculolisoal desfosforilar la miosina", ["Miosina cinasa", "Miosina fosfatasa", "Fosfoquinasa", "ATPasa"], 1], ["Son el equivalente de los discos Z en el musculo estriado en cuanto a funcion y estructura pero en el musculo liso. dondeseunenlosfilamentosdeactina", ["Cuerpos densos", "Uniones hendidas", "Disco intercalar", "Banda I"], 0], ["Es el potencial de membrana en el musculo liso", ["0 a +30 mV", "-90 a -94 mV", "-30 a-0mV", "-50 a -60 mV"], 3], ["Enzima que fosforila la cabeza de miosina en el musculo liso, y que provoca la union miosina-actina", ["Miosina cinasa", "Miosina fosfatasa", "Fosfoquinasa", "ATPasa"], 0], ["Su estructura es sincitial y presenta discos intercalados y uniones 《<comunicantes.", ["Musculo liso", "Musculo cardiaco", "Musculo estriado", "Musculo multiunitario"], 1], ["La enzima que cataliza la union del acetato con la colina y forma acetilcolina en los botones terminales de los axones en las neuronas motoras del musculo esqueletico es:", ["Acetilcolinesterasa", "acetilcoliniltransferasa", "miosina fosfatasa", "ATPasa de NaK"], 1], ["Los receptores sobre los que actuia la acetilcolina en la placa neuromuscular son:", ["Muscarinicos", "β2 adrenergicos", "a 1 adrenergicos", "Nicotinicos"], 3], ["Receptores a los que se une la acetilcolina en el musculo liso para iniciar el potencial de accion", ["Muscarinicos", "β2adrenergicos", "a1 adrenergicos", "Nicotinicos"], 0], ["Sucede al final de la meseta del potencial de accion del musculo cardiaco (pag 104)", ["Se abren canaleslentos de Ca+", "Se abren canales lentos de Na+", "se interrumpe la entrada de Ca+al interior celular", "se abren canales rapidos de Na+"], 2], ["Cada miofibrilla se encuentra formada por esta cantidad de filamentos:", ["3000demiosinay3000deactina", "1500 de miosina y 2000 de actina", "1500 de miosina y 3000 de actina", "5000 de actina y 2000 de miosina"], 2], ["Molecula conformada por 6 cadenas polipeptidicas: dos cadenas pesadas que se enrollan y denominan cola, y 4 cadenas ligeras", ["Miosina", "Actina", "Titina", "Troponina"], 0], ["Subunidad delas fibras musculares que tiene una gran afinidad por los iones de Ca+ 1 eunuoo (q", ["Troponina A", "Troponina C", "(Sin opción)", "Troponina C"], 3], ["E1 sistema nervioso tiene tres niveles funcionales, de estos el encargado de las funciones inconscientes es el nivel:", ["Cortical", "subcortical", "Medular", "Periferico"], 1], ["La estructura con la que las neuronas levan a cabo el proceso de transmision es:", ["Soma neuronal", "Cono Axonico", "Nucleo", "Boton terminal"], 3], ["Forman las vainas de mielina de los axones en las neuronas del sistema nervioso central", ["Microglia", "Astrocitos", "Celulas de Schwan", "Oligodendrocitos"], 3], ["Migran por el sistema nervioso central y fagocitan materiales extrafios y/o degenerados.", ["Microglia", "Astrocitos", "Celulas de Schwan", "Oligodendrocitos"], 0], ["Ayudan a regular el medio ambiente que rodea a las neuronas y forma la barrera hematoencefalica", ["Celulasependimarias", "Astrocitos", "CelulasdeSchwan", "Microglia"], 1], ["A1 hecho de que impulsos nerviosos puedan ser 1. Bloqueados, 2. Cambiar y en vez de ser unico, convertirse en impulsosrepetidos3.Integrarse con impulsos de otras neuronas seles considera:", ["Funciones sinapticas", "Circuitos neuronales", "Funciones demicroglia", "Unidades deproceso"], 0], ["Forma parte de la sinapsis y mide de 200 a 300 angstroms", ["Botonesterminales", "soma neuronal", "botones sinapticos", "Hendidura sinaptica"], 3], ["De los neuro-transmisores de accionrapida el GABA, Glicina, Glutamato y aspartato son:", ["Aminas", "neuropeptidos", "Aminoacidos", "Lipidicos"], 2], ["Los receptores de neurotransmisores que actuan a traves de sistemas de segundos mensajeros reciben el nombre de:", ["lonotropicos", "Glucosidicos", "Citoplasmicos", "Metabotropicos"], 3], ["En los receptores dependientes de proteina G cuando el GTP unido a la subunidad a se hidrolizaparaformar GDP se:", ["Hiperfosforila", "Inactiva", "transamina", "convierteen canal decalcio"], 1], ["Apertura de canales ionicos especificos a traves de la membrana postsinaptica, activacion del AMPc y del GMPc, activacion de la transcripcion genica son accionesla porcion de la proteina G:", ["alfa", "Beta", "Gama", "delta"], 0], ["Segregada en Neuronas piramidales en ganglios basales, motoneuronas, preganglionares autonomas.", ["Dopamina", "Noradrenalina", "GABA", "Acetilcolina"], 3], ["Segregada por neuronas que se encuentran en el Locus ceruleus de la protuberancia y en tronco encefalico e hipotalamo.", ["Dopamina", "Noradrenalina", "GABA", "Acetilcolina"], 1], ["Segregadas en las neuronas de la sustancia Nigra en la region estriatal de los ganglios basales.", ["Glicina", "Noradrenalina", "GABA", "Dopamina"], 3], ["Segregada por neuronas que hacen sinapsis en la medula espinal.", ["Dopamina", "Noradrenalina", "Glicina", "Acetilcolina"], 2], ["Segregada en neuronas de medula espinal, el cerebelo, ganglios basales y otras areas de la corteza.", ["Dopamina", "Noradrenalina", "GABA", "Acetilcolina"], 2], ["Se segrega en las terminales de neuronas pre-sinapticos de muchas vias sensitivas que van a la corteza cerebral y en ella misma.", ["Oxido Nitrico", "serotonina", "GABA", "Glutamato"], 3], ["Se segrega por neuronas del rafe medio del tronco del encefalo que van a las astas dorsales de la medula y al hipotalamo, se forma a partir del triptofano", ["Oxido Nitrico", "Serotonina", "GABA", "Acetilcolina"], 1], ["Se segrega en las terminales de neuronas de las regiones encefalicas responsables de la conducta a largo plazo y de la memoria", ["Oxido Nitrico", "serotonina", "GABA", "Glutamato"], 0], ["E1 potencial de membrana en reposo del soma de una motoneurona es de:", ["-90 milivoltios", "-70 milivoltios", "-65milivoltios", "-45 milivoltios"], 2], ["El Ascenso positivo en el voltaje por encima del potencial de reposo normal en la neurona hacia un valor menos negativo se le denomina:", ["Sumacion temporal", "Sumacion espacial", "potencial postsinaptico inhibidor", "Potencialpostsinapticoexcitador"], 3], ["Un aumento de la negatividad intracelular por encima del potencial de membrana en reposo normal, debida a entrada de cloro mas salida de potasio hiperpolarizando a la celula se le 1lama:", ["Sumacion temporal", "Sumacion espacial", "potencial postsinaptico inhibidor", "Potencial postsinaptico excitador"], 2], ["Las descargas sucesivas de un solo terminal pre-sinaptico, si suceden con rapidez suficiente pueden afiadirse unas aotrasdenominandoseaestefenomeno:", ["Sumacion temporal", "Sumacion espacial", "Potencial postsinapticosexcitador", "potencial postsinaptico inhibidor"], 0], ["Significa que las sefiales procedentes de muchas aferencias se unen para excitar una sola neurona", ["Aferencia", "Divergencia", "Convergencia", "Reverberacion"], 2], ["Los sentidos de posicion abarcan:", ["Presion y tacto", "Tacto y vibracion.", "Estatica y presion.", "Estatica y cinetica."], 3], ["Son receptores sensitivos situados en la profundidad de la piel, estan en tejido subcutaneo, membrana interosea e intestinosy se adaptan en unas centesimas de segundo:", ["Corpusculos de Pacini", "Organo terminal de Ruffini", "Discos de Merkel", "Corpusculos de Meissner."], 0], ["Son dendritas encapsuladas en tejido conjuntivo y responden a los cambios en la textura y las vibraciones lentas, presionligera,estan en la piellampiniay yemas delos dedos, adaptacion rapida", ["Corpusculos de Pacini", "Corpusculos de Meissner", "Terminaciones de Rufini", "Celulas de Merkel"], 1], ["Consisten en terminaciones dendriticas no mielinizadas, encapsulada con laminas concentricas y reaccionan a la presionprofundaylavibracionrapida Oa) Corpusculos de Pacini", ["Corpusculos deMeissner", "Terminaciones de Rufini", "Celulas de Merkel", "(Sin opción)"], 0], ["Son terminaciones dendriticas expandidas y reaccionan a la presion sostenida y al contacto, son de adaptacion lenta y se encuentran en dedos y labios.", ["Corpusculos dePacini b) Corpusculos deMeissner c)Terminaciones deRufini d) Celulas de Merkel", "Corpusculos de Pacini", "Corpusculos de Meissner", "Terminaciones de Rufini"], 0], ["Son terminaciones dendriticas aumentadas con capsulas alargadas en la profundidad de la piel, ligamentos y tendonesrespondena la presionsostenidaconadaptacionlenta.", ["Corpusculos de Pacini", "Corpusculos de Meissner", "Terminaciones deRufini", "Celulas de Merkel"], 2], ["E1 sistema nerviosotiene tres niveles funcionales,de estos el encargado de las funciones inconscientes es el nivel:", ["Periferico", "Cortical", "subcortical", "Medular"], 2], ["La estructura con la que las neuronasllevan a cabo el proceso de transmision es:", ["Soma neuronal", "Cono Axonico", "Boton terminal", "Nucleo"], 2], ["Formanlasvainas de mielina de los axones enlas neuronas del sistema nervioso central", ["Microglia", "Astrocitos", "Celulas de Schwan", "Oligodendrocitos 4 Migran por el sistema nervioso central y fagocitan materiales extrafios y/o degenerados."], 3], ["A1 hecho de que los impulsos nerviosos puedan ser 1. Bloqueados, 2. Cambiar y en vez de ser unico,convertirse en impulsos repetidos 3. Integrarse con los impulsos de otras neuronas se les considera:", ["Funciones sinapticas", "Circuitos neuronales", "Funcionesdemicroglia", "Unidadesdeproceso"], 0], ["Forma parte de la sinapsisy mide de 200 a 300 angstroms", ["Botones terminales", "soma neuronal", "botones sinapticos", "Hendidura sinaptica"], 3], ["De losneuro transmisores de accion rapida el GABA,Glicina, Glutamato y aspartato son:", ["Aminas", "neuropeptidos", "Aminoacidos", "Lipidicos"], 0], ["Los receptores de neurotransmisores que actuian a traves de sistemas de segundosmensajeros reciben el nombre de:", ["lonotropicos", "Glucosidicos", "Citoplasmicos", "Metabotropicos"], 0], ["En los receptores dependientes de proteina G cuando el GTP unido a la subunidad α se hidroliza para formar GDP se:", ["Hiperfosforila", "Inactiva", "transamina", "convierteencanaldecalcio X"], 0], ["Apertura de canales ionicos especificos a traves de la membrana postsinaptica, activacion del AMPc y del GMPc, activacion de la transcripciongenica son acciones dela porcion de la proteina G:", ["alfa", "Beta", "Gama", "delta"], 0], ["Segregada por Neuronas piramidales, de los ganglios basales,motoneuronas, preganglionares autonomas.", ["Dopamina", "Noradrenalina", "GABA", "Acetilcolina"], 3], ["Segregada por neuronas que se encuentran en el Locus ceruleus de la protuberancia y en tronco encefalico e hipotalamo.", ["Dopamina", "Noradrenalina", "GABA", "Acetilcolina"], 1], ["Segregadas en las neuronas de la sustancia Nigra en la region estriatal de los ganglios basales.", ["Glicina", "Noradrenalina", "GABA", "Dopamina"], 0], ["Segregada por neuronas quehacen sinapsis en la medula espinal.", ["Dopamina", "Noradrenalina", "Glicina", "Acetilcolina"], 2], ["Segregada en neuronas de la medula espinal, el cerebelo, ganglios basales y otras areas de la corteza.", ["Dopamina", "Noradrenalina", "GABA", "Acetilcolina"], 0], ["Se segrega en las terminales de neuronas presinapticos de muchas vias sensitivas que van a La corteza cerebral y en ella misma.", ["Oxido Nitrico", "serotonina", "GABA", "Glutamato"], 3], ["Se segrega por neuronas del rafe medio del tronco del encefalo que van a las astas dorsales de la medula y al hipotalamo,seformaapartirdeltriptofano", ["Oxido Nitrico", "Serotonina", "GABA", "Acetilcolina"], 1], ["Se segrega en las terminales de neuronas de las regiones encefalicas responsables de la conducta a largo plazo y de la memoria", ["Oxido Nitrico", "serotonina", "GABA", "Glutamato"], 0], ["El potencial de membrana en reposo del soma de una motoneurona es de :", ["-90 milivoltios", "-70milivoltios", "-65 milivoltios", "-45 milivoltios"], 2], ["El Ascenso positivo en el voltaje por encima del potencial de reposo normal en la neurona hacia un valor menos negativo se le denomina:", ["Sumacion temporal", "Sumacion espacial", "potencialpostsinaptico inhibidor", "Potencialpostsinaptico excitador"], 3], ["Un aumento de la negatividad intracelular por encima del potencial de membrana en reposo normal, debida a entrada de cloro mas salida de potasio hiperpolarizando a la celula se le llama:", ["Sumacion temporal", "Sumacion espacial", "potencial postsinaptico inhibidor", "Potencialpostsinapticoexcitador"], 2], ["Las descargas sucesivas de de un solo terminal presinaptico, si suceden con rapidez suficiente pueden afiadirse unas a otras denominandoseaestefenomeno:", ["Sumacion temporal", "Sumacion espacial", "Potencial postsinapticos excitador", "potencial postsinaptico inhibidor"], 0], ["El efecto aditivo de los potenciales postsinapticos simultaneos mediante la activacion de multiplesterminales situados en una membrana neuronal se denomina:", ["Sumacion temporal", "Sumacion espacial", "Potencial postsinapticos excitador", "potencial postsinaptico inhibidor"], 0], ["Significa que las sefiales procedentes de muchas aferencias se unen para excitar una sola neurona", ["Aferencia", "Divergencia", "Convergencia", "reverberacione) Inhibicion"], 0], ["Los sentidos de posicion abarcan:", ["Presion y tacto.", "Tacto y vibracion.", "Estatica y presion.", "Estatica y cinetica."], 0], ["Son receptores sensitivos situados en la profundidad de la piel, estan en tejido subcutaneo, membrana interosea e intestinosy seadaptanenunascentesimasdesegundo:", ["Corpusculos de Pacini.", "Organo terminal de Ruffini", "Discos de Merkel", "Corpusculos de Meissner."], 0], ["Son dendritas encapsuladas en tejido conjuntivo y responden a los cambios enla textura y las vibraciones lentas, presionligera,estan enla piellampifiayyemas de 1os dedos, adaqptacionrapida", ["Corpusculos de Pacini", "Corpusculos de Meissner", "Terminaciones de Rufini", "Celulas de Merkel"], 1], ["Consisten en terminaciones dendriticas no mielinizadas,encapsulada con laminas concentricas y reaccionan a la presionprofundaylavibracionrapida.", ["Corpusculos de Pacini", "Corpusculos de Meissner", "Terminaciones de Rufini", "Celulas de Merkel"], 0], ["Son terminaciones dendriticas expandidas y reaccionan a la presion sostenida y al contacto, son de adaptacion lenta y se encuentran en dedos y labios.", ["Corpusculos de Pacini", "Corpusculos de Meissner", "Terminaciones de Rufini", "Celulas de Merkel"], 0], ["Son terminaciones dendriticas aumentadas con capsulas alargadas en la profundidad de la piel, ligamentos y tendones responden a la presionsostenida con adaptacion lenta.", ["Corpusculos dePacini", "Corpusculos deMeissner", "Terminaciones de Rufini", "Celulas de Merkel"], 0], ["En la clasificacion de los nervios sensitivos la transmision de la informacion de las terminaciones primarias de los husosmuscularesyel organo tendinosode Golgiviajapor fibrastipo:", ["I", "II III", "IV", "(Sin opción)"], 0], ["En la clasificacion general las fibras que transmiten sensaciones de dolor punzante, presion profunda y tacto son las :", ["αa", "", "y (P", "(Sin opción)"], 0], ["Son las fibras que transmiten dolor de tipo cronico", ["las de tipo A", "las de tipo B", "las de tipo C", "las de tipo D"], 0], ["Son las grandes fibras mielinicas habituales en los nervios espinales", ["las de tipo A", "las de tipo B", "las de tipo C", "las de tipo D"], 0], ["Constituyen mas de la mitad de las fibras sensitivas y son amielinicas", ["las de tipo A", "las de tipo B", "las de tipo C", "las de tipo D"], 0], ["Las fibras de neuronas aferentes primarias que llegan a las astas postriores de la medula por fibras Aβ procedentes de mecanorreceptores 1legan a las laminas :", ["Vll y VI", "II, IV, V, VI.", "II y IV", "Iy V"], 0], ["Las fibras de neuronas aferentes primarias que llegan a las astas posteriores de la medula por fibras A8 procedentes de mecanorreceptores llegan a las laminas :", ["Vll y VI", "IlI, IV, V, VI.", "IlyIV", "Iy V"], 0], ["Las fibras de neuronas aferentes primarias que llegan a las astas posteriores de la medula por fibras A8 procedentes de nociceptores y receptores al frio 1legan a las laminas :", ["lyll", "IlI, IV, V, VI.", "II y IV", "1yV"], 0], ["Las fibras de neuronas aferentes primarias que llegan a las astas postriores de la medula por fibras C procedentes de nociceptores y termorreceptores y mecanorreceptores llegan a las laminas:", ["ly ll", "IlI, IV, V, VI.", "Il y IV", "1y V"], 0], ["Laminas que conforman a la sustancia gelatinosa en la parte superior del asta dorsal", ["Vll y VI", "IlI , IV, V, VI.", "IlI y IV", "IlyIl"], 0], ["Las fibras anterolaterales de la medula espinal se originan sobre todo en el asta dorsal en las laminas", ["Vll y VI", "I, IV, V, VI.", "II y IV", "1y V"], 0], ["Sus fibras se decusan inmediantamente a su entrada en la medula espinal por las astas posteriores y ascienden hasta losnucleosventrobasaleseintralaminares del talamo", ["Sistema dela columna dorsal lemnisco medial", "Sistema anterolateral", "Haz piramidal", "sistema ventromedial"], 0], ["Contienen a los haces neoespinotalamicos y paleoespinotalamicos y conducen las sensaciones de dolor lento y rapido", ["Sistemadelacolumnadorsallemniscomedial", "Sistema ventromedial", "Sistema anterolateral", "Haz piramidal"], 0], [". Sus fibras se decusan a nivel de la parte inferior de1 bulbo raquideo y llegan al complejo ventrobasal del talamo", ["Sistema dela columna dorsallemniscomedial", "Sistema anterolatera", "Haz piramidal", "sistemaventromedial"], 0], ["Despues de entrar por el asta posterior las fibras que proceden de los receptores sensitivos de tacto en los miembros pelvicos ascienden por los cordones posteriores de la medula haciendo sinapsis en la columna dorsal, en el nucleo", ["Reticulo espinales", "Gracilis", "Cuneiforme", "espino caudales"], 0], ["Despues de entrar por el asta posterior las fibras que proceden de los receptores sensitivos de tacto en los miembros Toracicos ascienden por los cordones posteriores de la medula haciendo sinapsis en la columna dorsal. en el nucleo", ["Reticulo espinales", "Gracilis", "Cuneiforme", "espino caudales"], 0], ["Los axones de neuronas de segundo orden se encuentran por arriba del bulbo raquideo", ["Sistemadelacolumna dorsallemniscomedial", "Sistema anterolateral", "Haz piramidal", "sistema ventromedial"], 1], ["Los axones de neuronas de segundo orden se encuentran por abajo del bulbo raquideo", ["Sistemadelacolumna dorsallemniscomedial", "Sistema anterolateral", "Haz piramidal", "sistema ventromedial"], 1], ["Las sensaciones: Dolor, termicas, presion, tacto grosero, cosquilleo, picor, sexuales son transmitidas por :", ["Sistema dela columna dorsallemniscomedial", "Haz piramidal", "SistemaVentromedial", "Sistemaanterolateral"], 0], ["Las sensaciones de: Tacto fino, vibratorias, Posicionales, Presion Fina son transmitidas por :", ["Sistema dela columna dorsallemniscomedial", "Haz piramidal", "Sistema anterolateral(ventrolateral)", "Sistemaventromedial"], 2], ["La corteza ccerebral tiene 6capas,la capa numeroIyllrecibesenialesdifusasdecentros inferiores delencefaloy se denomina:", ["Granular interna", "de celulas piramidales grandes", "Molecular", "de celulas fusiformes"], 0], ["La capa numero IV recibe seniales sensitivas entrantes que se propagan a la corteza y se denomina:", ["Granular interna", "Granularexterna", "de celulas piramidales grandes", "de celulas fusiformes"], 0], ["La capa numero V son mayores proyectan a los ganglios basales y medula espinal, se denomina:", ["Granular interna", "Granularexterna", "decelulaspiramidalesgrandes", "de celulas fusiformes"], 0], ["En la corteza cerebral las neuronas de la capa VI proyectan axones hacia el talamo y sirven para regular niveles de excitacion", ["Granular interna", "Granularexterna", "decelulaspiramidalesgrandes", "de celulas fusiformes"], 3], ["La capa numero II recibe sefiales difusas de los centros inferiores del encefalo y envia axones hacia las porciones emparentadas entre si de la corteza en el lado opuesto del cerebro y se denomina:", ["Granular interna", "Granular externa", "De celulaspiramidalesgrandes", "De celulasfusiformes"], 0], ["La corteza somatosensitiva esta constituida por las areas de Brodmann:", ["1,2,3,", "8 y9", "17, 18, 19", "41,42"], 0], ["Las areas de de Brodmann denominadas de asociacion somatosensitiva son :", ["4y6", "5 y 7", "1,2,3,", "17, 18, 19"], 0], ["E1 Haz paleoespinotalamico transmite dolor:", ["Lento", "Rapido", "Intermitente", "referido"], 0], ["E1 Haz Neoespinotalamico transmite dolor:", ["Rapido", "referido", "Intermitente", "Lento"], 0], ["La sustancia gris de la medula tiene astas anteriores y posteriores en las anteriores estan las laminas:", ["L,1,1", "IV,V", "VI y VII", "VIlI y IX"], 0], ["El transmisor sinaptico glutamato es secretado por fibras aferentes que transmiten dolor:", ["Lento", "Rapido", "Intermitente", "referido"], 0], ["Son aquellas cuyos axones terminan en los musculos esqueleticos", ["Motoneuronas a", "Motoneuronas y", "Neurona motora superior", "Neurona motora inferior"], 0], ["Son las neuronas del haz corticoespinal que se conectan con las neuronas motoras espinales", ["Neurona motorasuperior", "Motoneuronas Y", "d) Neuronamotora inferior", "Celulas de Renshaw"], 0], ["Presentes en todas las zonas de la sustancia gris medular pueden emitir 1500 disparos por seg.", ["Motoneuronas a", "Motoneuronas", "interneuronas", "Celulas deRenshaw"], 2], ["Mucho mas pequefias, localizadas en las astas anteriores dirigidas hacia las fibras intrafusales", ["Motoneuronas a", "Motoneuronas↑", "interneuronas", "Celulas deRenshaw"], 0], ["Las fibras musculares esqueleticas extrafusales son inervadas por :", ["Motoneuronasa", "Motoneuronas Y", "interneuronas", "Celulas de Renshaw"], 0], ["Dan origen a unas fibras motoras grandes de tipo Aa con un promedio de 14 μm de diametro", ["Motoneuronas a", "Motoneuronas ↑", "interneuronas", "Celulas de Renshaw"], 0], ["Transmiten seniales inhibitorias a las motoneuronas adyacentes produciendo inhibicion lateral", ["Motoneuronasa", "Motoneuronas Y", "interneuronas", "Celulas de Renshaw"], 0], ["Se encuentran dispuestos en serie con las fibras musculares y son estimulados porel estiramiento pasivo y la contraccionactiva.", ["Fibras de laCadena Nuclear", "Organo tendinosodeGolgi", "Fibras intrafusales", "Huso Muscular"], 3], ["Tiene un grupo de fibras musculares con un centro no contractil , nervios aferentes de gran diametroyeferentesdepequefiodiametro", ["Fibras de laCadenaNuclear", "Organo tendinoso de Golgi", "Fibras intrafusales", "Huso Muscular"], 3], ["Puede ofrecer una respuesta dinamica o estatica pero solo identifica la tension muscular y es un receptor sensitivo encapsulado", ["Fibras de la Cadena Nuclear", "Organo tendinoso de Golgi", "Fibras intrafusales", "Huso Muscular"], 0], ["En el huso muscular la terminacion anuloespiral es de tipo Ia con un diametro de 17 micrometros y envia sefiales sensitivas a:", ["Corteza cerebral", "Medula espinal", "Cerebelo", "Nucleos basales"], 0], ["A la contraccion refleja de un musculo como consecuencia de estiramiento muscular se le denomina reflejo: O", ["Miotatico", "Tendinoso de Golgi", "Flexor", "extensor cruzado"], 0], ["Explorar el reflejo rotuliano se hace golpeando con un martillito de reflejos en el tendon rotuliano y es un tipo de reflejo", ["Flexor", "Tendinoso de Golgi", "Miotatico", "extensor cruzado"], 2], ["Estabilizar la posicion corporal mediante la excitacion por sefiales procedentes de la region bulborreticular del troncodelencefalosedebeaexcitacionde:", ["Fibras de Cadena Nuclear", "Huso Muscular", "Corteza sensitiva", "Organo tendinoso de Golgi"], 0], ["Cambios en el tono vascular, Sudoracion, Reflejos de evacuacion de la vejiga son reflejos medulares:", ["Autonomos", "De Rascado", "Miotaticos", "De enderezamiento"], 0], ["Coincide con el area 4 de Brodman y mas de la mitad de ella se encarga de controlar los musculos de las manos y delhabla en la corteza cerebral", ["Area Somatosensitiva", "Area premotora", "Area motora suplementaria", "Area motora primaria neuronas espejo:"], 0], ["Las contracciones suscitadas al estimular esta zona de la corteza suelen ser bilaterales y controlan los movimientos posturales de cabeza y ojos: aria", ["Area Somatosensitiva", "Area premotora", "Area motora suplementaria", "Area motora prim"], 2], ["E1 30 % de sus fibras nacen en el area motora primaria, otro 30 % de las areas premotora y motora suplementaria y el 40 % delas areas somatosensitivas por detras del surco central.", ["Via anterolateral", "Via Piramidal", "Via columna dorsal lemniscomedial", "Paleoespinotalamica"], 0], ["Esta formada por Fasciculos Corticoespinales laterales, Corticoespinales ventrales y sus fibras nacen en las celulas deBetz", ["Via extrapiramidal", "Via Piramidal", "Via anterolateral", "neoespinotalamica"], 0], ["Esta constituido por las vias que atraviesan los ganglios basales, la formacion reticular del tronco del encefalo y muchasveceselnuicleorojo:", ["Via extrapiramidal", "Via Piramidal", "Via anterolateral", "Via Espinocerebelosa"], 0], ["Los nucleos reticulares pontinos, nucleos vestibulares y los reticulares bulbares corresponden a:", ["Ganglios Basales", "Cerebelo", "Corteza Motora", "Troncodel encefalo"], 0], ["El nucleo caudado, el putamen, el globo palido, la sustancia negra y el nucleo subtalamico corresponden a :", ["Ganglios Basales", "Cerebelo", "Corteza Motora", "Troncodel encefalo"], 0], ["E1 nucleo dentado, el interpuesto y el fastigio son estructuras correspondientes a:", ["Ganglios Basales", "Cerebelo", "Corteza Motora", "Tronco del encefalo"], 0], ["E1 1obulo anterior, 1obulo posterior, 1obulo floculonodular y el vermis son estructuras de:", ["Corteza cerebral", "Cerebelo", "Ganglios Basales", "Tronco del encefalo"], 0], ["La capa molecular, la capa de celulas de Purkinje y la capa granulosa corresponden a:", ["Corteza motora", "CortezaSensisitiva", "Cortezadeprotuberancia", "Cortezacerebelosa"], 0], ["Constituido por la mayor parte del vermis del cerebeloposterior y anterior,ademas de las zonasintermedias adyacentesasuslados.", ["Vestibulocerebelo", "Espinocerebelo", "Cerebrocerebelo", "Corticocerebelo"], 1], ["Consta basicamente de los pequefios 16bulos cerebolosos floculonodulares y las porciones adyacentes del vermis:", ["Vestibulocerebelo", "Espinocerebelo", "Cerebrocerebelo", "Corticocerebelo"], 0], ["Esta compuesto por las grandes zonas laterales de los hemisferios cerebelosos que quedan a los lados de las zonas intemedias.", ["Vestibulocerebelo", "Espinocerebelo", "Cerebrocerebelo", "Corticocerebelo"], 0], ["Recibe practicamente todas sus conexiones desde la corteza cerebral motora y las cortezas somatosensitiva y premotora adyacentes alenelcerebro", ["Vestibulocerebelo", "Espinocerebelo", "Cerebrocerebelo", "Corticocerebelo"], 0], ["La capa molecular, la capa de las celulas de purkinje y la capa granulosa son las capas principales de la corteza:", ["Premotora", "Cerebelosa", "Somatosensitiva", "del cerebro medio"], 0], ["Elnucleodentado,el interpuestoyeldelfastigiopertenecen a:", ["Nucleos basales", "Tronco delencefalo", "Corteza Motora", "Cerebelo"], 0], ["Es un tipo de celuladel cerebelo conectadas con fibras inhibitorias y excitatorias y con fibras aferentes procedentesdelencefalo:", ["Celulas de Best", "Celulasfusiformes", "Celulas piramidales", "Celulas nucleares profundas"], 0], ["Una de estas celulas no es del cerebelo:", ["Celulas de Purkinje", "Celulas de Best", "celulas estrelladas", "celulas en cesta"], 0], ["Los nucleos reticulares bulbares transmiten sefiales inhibidoras hacia las mismas motoneuronas anteriores antigravitatoriasatravesdelfasciculo:", ["Coticospinal bulbar", "vestibuloespinales", "reticulo espinal bulbar", "Reticulo rubro espinal"], 0], ["Situada en el plano horizontaly cumple una funcionimportante para determinar la orientacion de la cabeza cuando se encuentra en posicion vertical. Oa) Macula del utriculo", ["Macula del Saculo", "Laberinto oseo", "la coclea", "(Sin opción)"], 0], ["Parte del cerebelo que se ocupa especialmente de las sefiales referidas al equilibrio dinamico procedente de los conductos semicirculares:", ["Lobulo floculonodular", "Lobulo posterior", "Vermis", "Zona Intermedia del hemisferio."], 0], ["E1 nucleo caudado, el putamen, el golobo palido, la substancia negra y el nucleo subtalamico constituyen:", ["Al talamo,", "Hipotalamo", "nucleos pontinos", "Ganglios basales"], 0], ["Secretado en el cuerpo ciliar de los procesos ciliares el humor acuoso se produce en una cantidadde.", ["0.5 a 1 ml/min", "1 a 2 ml/min", "2 a 3 ml/min", "3 a 5 ml/min."], 2], ["E1 humor acuoso es drenado por el conducto de Schlemm que se encuentra en el angulo de :", ["La camara posterior", "La camara anterior", "El proceso ciliar", "Ligamentossuspensorios"], 0], ["La retina tiene 9 capas la que contiene los somas de los conos y bastones es la capa:", ["Nuclear externa", "Pigmentaria", "Plexiforme interna", "Ganglionar"], 0], ["La rodopsina es un pigmento fotosensible que se encuentra en los bastones en:", ["Cuerpo sinaptico", "El Nucleo", "Segmento Interno", "segmento externo"], 3], ["Transmiten sefiales por la capa plexiforme externa desde los conos y los bastones hasta las celulas bipolares:", ["Celulas Horizontales", "Celulas Bipolares", "Celulas amacrinas", "CelulasGanglionares"], 0], ["Establecen conexiones laterales con los cuerpos sinapticos de los conos, bastones y dendritas de las celulas bipolares, su funcion de salida siempre es inhibitoria produciendo inhibicion lateral:", ["CelulasHorizontales", "Celulas Bipolares", "Celulas amacrinas", "CelulasGanglionares"], 0], ["En los primates se han encontrado mas de 20 tipos de celulas ganglionares, las que se proyectan hacia la capa de celulas parvocelulares del nucleo geniculado lateral del talamo se denominan con la letra :", ["M", "P", "W", "x"], 0], ["Recibe fibras cortifugas en sentido retrogrado desde la corteza visual primaria y desde las zonas reticulares del mesencefalo,tienen caracterinhibidor:", ["Nucleos pretectales", "Coliculo superior", "NucleoGeniculadolateral dorsal", "Quiasma optico"], 0], ["En las vias visuales el cuerpo geniculado lateral dorsal del talamo esta conectado con la corteza visual primaria por:", ["Quiasma optico", "tractos opticos", "nervios opticos", "Radiacion optica"], 0], ["Las celulas ganglionares M de la retina terminan en la corteza visual primaria en la capa: III", ["IVca", "IV a", "IVcβ", "(Sin opción)"], 0]];
+
+const BLOCKS = [
+  { name: 'Todo el examen (301 preguntas)', slice: QUESTIONS },
+  { name: 'Bloque 1 (1–50)', slice: QUESTIONS.slice(0, 50) },
+  { name: 'Bloque 2 (51–100)', slice: QUESTIONS.slice(50, 100) },
+  { name: 'Bloque 3 (101–150)', slice: QUESTIONS.slice(100, 150) },
+  { name: 'Bloque 4 (151–200)', slice: QUESTIONS.slice(150, 200) },
+  { name: 'Bloque 5 (201–250)', slice: QUESTIONS.slice(200, 250) },
+  { name: 'Bloque 6 (251–301)', slice: QUESTIONS.slice(250, 301) }
+];
+
+let mode = null;
+let currentBlock = [];
+let queue = [];
+let currentQ = null;
+let selected = null;
+let ensayoScore = 0;
+let ensayoTotal = 0;
+let selectedBlockIndex = 0;
+
+function renderBlockButtons(){
+  const c = document.getElementById('blockButtons');
+  c.innerHTML = '';
+  BLOCKS.forEach((b, i) => {
+    const btn = document.createElement('div');
+    btn.className = 'btn';
+    btn.textContent = b.name;
+    btn.onclick = () => { selectedBlockIndex = i; highlightBlock(i); };
+    btn.id = 'blk'+i;
+    c.appendChild(btn);
+  });
+}
+
+function highlightBlock(i){
+  for(let j=0;j<BLOCKS.length;j++){
+    const el = document.getElementById('blk'+j);
+    if(el){
+      el.style.background = (j===i) ? '#eef2ff' : '#fff';
+      el.style.borderColor = (j===i) ? '#4f46e5' : '#d0d0ca';
+      el.style.color = (j===i) ? '#3730a3' : '#1a1a1a';
+    }
+  }
+}
+
+renderBlockButtons();
+highlightBlock(0);
+
+function startMode(m){
+  mode = m;
+  currentBlock = BLOCKS[selectedBlockIndex].slice;
+  queue = currentBlock.map((q, idx) => ({q, box: 0, idx}));
+  ensayoScore = 0;
+  ensayoTotal = 0;
+  document.getElementById('menu').classList.add('hidden');
+  document.getElementById('finalArea').classList.add('hidden');
+  document.getElementById('quizArea').classList.remove('hidden');
+  nextQuestion();
+}
+
+function backToMenu(){
+  document.getElementById('quizArea').classList.add('hidden');
+  document.getElementById('finalArea').classList.add('hidden');
+  document.getElementById('listArea').classList.add('hidden');
+  document.getElementById('menu').classList.remove('hidden');
+  mode = null;
+}
+
+function showList(){
+  const block = BLOCKS[selectedBlockIndex];
+  document.getElementById('menu').classList.add('hidden');
+  document.getElementById('listArea').classList.remove('hidden');
+  const container = document.getElementById('listContent');
+  let out = '<h2 style="font-size:16px;margin-bottom:14px;color:#1e1b4b;">' + block.name + ' — Lista de Respuestas</h2>';
+  block.slice.forEach((q, idx) => {
+    const ansText = q[1][q[2]] || '';
+    out += '<div style="padding:10px 0;border-bottom:1px solid #eee;">'
+         + '<div style="font-size:14px;font-weight:500;margin-bottom:4px;">' + (idx + 1) + '. ' + q[0] + '</div>'
+         + '<div style="font-size:13.5px;color:#15803d;font-weight:600;">✓ ' + ansText + '</div>'
+         + '</div>';
+  });
+  container.innerHTML = out;
+  window.scrollTo(0, 0);
+}
+
+function updateStat(){
+  if(mode === 'ensayo'){
+    document.getElementById('statLine').textContent = ensayoTotal + ' / ' + currentBlock.length + ' · Aciertos: ' + ensayoScore;
+    document.getElementById('progFill').style.width = (ensayoTotal/currentBlock.length*100) + '%';
+  } else {
+    document.getElementById('statLine').textContent = 'Pendientes: ' + queue.length;
+    let done = currentBlock.length - queue.filter(x=>x.box<3).length;
+    document.getElementById('progFill').style.width = Math.max(0, done)/currentBlock.length*100 + '%';
+  }
+}
+
+function nextQuestion(){
+  selected = null;
+  document.getElementById('scaleBox').classList.add('hidden');
+  if(mode === 'ensayo'){
+    if(ensayoTotal >= currentBlock.length){
+      showFinal();
+      return;
+    }
+    currentQ = queue[ensayoTotal];
+  } else {
+    queue = queue.filter(x => x.box < 3);
+    if(queue.length === 0){
+      showFinal(true);
+      return;
+    }
+    currentQ = queue[0];
+  }
+  updateStat();
+  renderQuestion();
+}
+
+function renderQuestion(){
+  const [text, opts] = currentQ.q;
+  document.getElementById('qnum').textContent = (currentQ.idx+1) + ' / ' + currentBlock.length;
+  document.getElementById('qtext').textContent = text;
+  const optDiv = document.getElementById('options');
+  optDiv.innerHTML = '';
+  opts.forEach((opt, i) => {
+    const b = document.createElement('button');
+    b.className = 'opt';
+    b.innerHTML = '<span class="kbd">'+(i+1)+'</span>' + opt;
+    b.onclick = () => answer(i);
+    optDiv.appendChild(b);
+  });
+}
+
+function answer(i){
+  if(selected !== null) return;
+  selected = i;
+  const [, , correctIdx] = currentQ.q;
+  const btns = document.querySelectorAll('#options .opt');
+  btns.forEach((b, idx) => {
+    if(idx === correctIdx) b.classList.add('correct');
+    else if(idx === i && i !== correctIdx) b.classList.add('wrong');
+    else b.classList.add('dim');
+  });
+  if(mode === 'ensayo'){
+    if(i === correctIdx) ensayoScore++;
+    ensayoTotal++;
+    setTimeout(nextQuestion, 1100);
+  } else {
+    document.getElementById('scaleBox').classList.remove('hidden');
+  }
+}
+
+function rate(level){
+  currentQ.box = level;
+  const item = queue.shift();
+  if(level < 3){
+    let insertAt = (level === 0) ? 4 : (level === 1 ? 6 : 8);
+    insertAt = Math.min(insertAt, queue.length);
+    queue.splice(insertAt, 0, item);
+  }
+  nextQuestion();
+}
+
+function showFinal(mastered){
+  document.getElementById('quizArea').classList.add('hidden');
+  document.getElementById('finalArea').classList.remove('hidden');
+  if(mode === 'ensayo'){
+    const pct = Math.round(ensayoScore/currentBlock.length*100);
+    document.getElementById('finalScore').textContent = ensayoScore + ' / ' + currentBlock.length + ' (' + pct + '%)';
+  } else {
+    document.getElementById('finalScore').textContent = '¡Dominado!';
+  }
+}
+
+document.addEventListener('keydown', (e) => {
+  if(document.getElementById('quizArea').classList.contains('hidden')) return;
+  if(['1','2','3','4'].includes(e.key)){
+    const i = parseInt(e.key) - 1;
+    const btns = document.querySelectorAll('#options .opt');
+    if(btns[i] && selected === null) answer(i);
+  }
+  if(mode === 'estudio' && ['0','1','2','3'].includes(e.key) && selected !== null){
+    rate(parseInt(e.key));
+  }
+});
+
+function exportProgress(){
+  const data = JSON.stringify(localStorage);
+  navigator.clipboard?.writeText(data).then(()=>alert('Avance copiado al portapapeles. Pégalo en tu teléfono con "Importar avance".')).catch(()=>prompt('Copia este código de avance:', data));
+}
+function importProgress(){
+  const raw = prompt('Pega aquí el código de avance exportado:');
+  if(!raw) return;
+  try{
+    const obj = JSON.parse(raw);
+    Object.keys(obj).forEach(k => localStorage.setItem(k, obj[k]));
+    alert('Avance importado correctamente.');
+    location.reload();
+  }catch(e){ alert('Código inválido.'); }
+}
+</script>
+</body>
+</html>
