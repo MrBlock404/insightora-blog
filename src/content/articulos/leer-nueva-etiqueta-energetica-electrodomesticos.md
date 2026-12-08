@@ -85,5 +85,5 @@ Depende de la diferencia de kWh al año y de tu tarifa eléctrica. Multiplica lo
 - Información oficial sobre etiquetado energético en España (MITECO): [miteco.gob.es/es/energia/eficiencia/etiquetado-y-vigilancia/etiquetado-energetico.html](https://www.miteco.gob.es/es/energia/eficiencia/etiquetado-y-vigilancia/etiquetado-energetico.html)
 - Guía de CONUEE sobre la etiqueta amarilla de eficiencia energética NOM: [gob.mx/conuee](https://www.gob.mx/conuee)
 
-### Créditos de imágenes (Wikimedia Commons)
+### Créditos de imágenes
 - **Portada (`EU washing machines label`):** Autor: Comisión Europea · [Ver archivo en Wikimedia Commons](https://commons.wikimedia.org/wiki/File:EU_washing_machines_label.jpg) · Licencia: **Attribution**.

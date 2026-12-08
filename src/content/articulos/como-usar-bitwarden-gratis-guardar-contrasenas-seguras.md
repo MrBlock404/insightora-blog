@@ -86,7 +86,7 @@ El plan gratuito cubre el 95% de las necesidades personales. El plan Personal Pr
 - Guía oficial para importar datos a Bitwarden: [bitwarden.com/help/import-data/](https://bitwarden.com/help/import-data/)
 - Guía oficial de verificación en dos pasos (2FA): [bitwarden.com/help/setup-two-step-login/](https://bitwarden.com/help/setup-two-step-login/)
 
-### Créditos de imágenes (Wikimedia Commons)
+### Créditos de imágenes
 - **Portada (`Bitwarden Desktop 2024.12.1 screenshot`):** Autor: VulcanSphere / Bitwarden Inc. · [Ver archivo en Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bitwarden_Desktop_2024.12.1_screenshot.webp) · Licencia: **GPLv3**.
 - **Logotipo Bitwarden (`Bitwarden Logo Horizontal Blue`):** Autor: Bitwarden Inc. · [Ver archivo en Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bitwarden_Logo_Horizontal_Blue.svg) · Licencia: **GPLv3**.
 - **Seguridad en laptop (`Locked Laptop Screen Cartoon`):** Autor: Free Clip Art · [Ver archivo en Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Locked_Laptop_Screen_Cartoon.svg) · Licencia: **CC BY-SA 4.0**.

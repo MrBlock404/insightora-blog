@@ -90,6 +90,6 @@ Según el rango documentado por CFE (4% a 6% por cada grado), pasar de 22 °C a 
 * CONUEE — Ahorro de energía en el hogar: [gob.mx/conuee/acciones-y-programas/ahorro-de-energia-en-el-hogar](https://www.gob.mx/conuee/acciones-y-programas/ahorro-de-energia-en-el-hogar)
 * FDA — Almacenamiento y refrigeración segura de alimentos: [fda.gov/consumers/consumer-updates/are-you-storing-food-safely](https://www.fda.gov/consumers/consumer-updates/are-you-storing-food-safely)
 
-### Créditos de imágenes (Wikimedia Commons)
-* **Portada (`Logarex smart household electricity meter`):** Autor: RobbieIanMorrison (Wikimedia Commons) · [Ver archivo](https://commons.wikimedia.org/wiki/File:Logarex_smart_household_electricity_meter_build_year_2023.jpg) · Licencia: **CC BY 4.0**.
-* **Refrigerador doméstico (`US Domestic Refrigerator - Frigidaire`):** Autor: Infrogmation (Wikimedia Commons) · [Ver archivo](https://commons.wikimedia.org/wiki/File:US_Domestic_Refrigerator_-_Frigidaire.jpg) · Licencia: **CC BY-SA 4.0**.
+### Créditos de imágenes
+* **Portada (`Logarex smart household electricity meter`):** Autor: RobbieIanMorrison · [Ver archivo](https://commons.wikimedia.org/wiki/File:Logarex_smart_household_electricity_meter_build_year_2023.jpg) · Licencia: **CC BY 4.0**.
+* **Refrigerador doméstico (`US Domestic Refrigerator - Frigidaire`):** Autor: Infrogmation · [Ver archivo](https://commons.wikimedia.org/wiki/File:US_Domestic_Refrigerator_-_Frigidaire.jpg) · Licencia: **CC BY-SA 4.0**.

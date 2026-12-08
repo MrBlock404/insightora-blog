@@ -121,6 +121,6 @@ Exportar tus flujos en JSON **no** respalda tus credenciales (tokens, llaves de 
 * Licencia de n8n (Sustainable Use License): [docs.n8n.io/sustainable-use-license](https://docs.n8n.io/sustainable-use-license/)
 * Precios oficiales de n8n Cloud y Zapier Free: [n8n.io/pricing](https://n8n.io/pricing/) · [zapier.com/pricing](https://zapier.com/pricing)
 
-### Créditos de imágenes (Wikimedia Commons)
-* **Portada (`Desk-laptop-working-technology`):** Autor: StockSnap (Wikimedia Commons) · [Ver archivo](https://commons.wikimedia.org/wiki/File:Desk-laptop-working-technology_(24299511976).jpg) · Licencia: **CC0 1.0**.
-* **Laptop en escritorio (`Laptop on desk book stacks`):** Autor: StockSnap / Unsplash (Wikimedia Commons) · [Ver archivo](https://commons.wikimedia.org/wiki/File:Laptop_on_desk_book_stacks_(Unsplash).jpg) · Licencia: **CC0 1.0**.
+### Créditos de imágenes
+* **Portada (`Desk-laptop-working-technology`):** Autor: StockSnap · [Ver archivo](https://commons.wikimedia.org/wiki/File:Desk-laptop-working-technology_(24299511976).jpg) · Licencia: **CC0 1.0**.
+* **Laptop en escritorio (`Laptop on desk book stacks`):** Autor: StockSnap / Unsplash · [Ver archivo](https://commons.wikimedia.org/wiki/File:Laptop_on_desk_book_stacks_(Unsplash).jpg) · Licencia: **CC0 1.0**.

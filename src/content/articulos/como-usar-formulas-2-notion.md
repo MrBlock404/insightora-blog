@@ -110,5 +110,5 @@ Porque `now()` evalúa la hora actual exacta y una fecha sin hora en Notion se i
 - Guía oficial de Notion sobre Fórmulas 2.0 y novedades del editor: [notion.so/help/guides/new-formulas-whats-changed](https://www.notion.so/help/guides/new-formulas-whats-changed)
 - Referencia oficial de sintaxis y funciones de fórmulas en Notion: [notion.so/help/formula-syntax](https://www.notion.so/help/formula-syntax)
 
-### Créditos de imágenes (Wikimedia Commons)
+### Créditos de imágenes
 - **Portada (`Excel chart`):** Autor: Brews ohare · [Ver archivo en Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Excel_chart.PNG) · Licencia: **Dominio Público**.

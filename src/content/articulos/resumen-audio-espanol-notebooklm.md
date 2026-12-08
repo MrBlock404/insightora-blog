@@ -95,5 +95,5 @@ El sistema trabaja anclado a las fuentes del cuaderno y no consulta la web al az
 - Sitio oficial de NotebookLM: [notebooklm.google.com](https://notebooklm.google.com)
 - Centro de ayuda oficial de NotebookLM: [support.google.com/notebooklm](https://support.google.com/notebooklm)
 
-### Créditos de imágenes (Wikimedia Commons)
+### Créditos de imágenes
 - **Portada (`Artificial Neural Network with Chip`):** Autor: mikemacmarketing / Liam Huang · [Ver archivo en Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Artificial_Neural_Network_with_Chip.png) · Licencia: **CC BY 2.0**.

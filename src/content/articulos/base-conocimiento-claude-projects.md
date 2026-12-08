@@ -102,5 +102,5 @@ Usa nombres descriptivos en los archivos y menciona el nombre exacto del documen
 - Guía oficial de Anthropic para crear y gestionar proyectos: [support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects](https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects)
 - Sitio oficial de Claude: [claude.ai](https://claude.ai)
 
-### Créditos de imágenes (Wikimedia Commons)
+### Créditos de imágenes
 - **Portada (`Artificial Neural Network with Chip`):** Autor: mikemacmarketing / Liam Huang · [Ver archivo en Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Artificial_Neural_Network_with_Chip.png) · Licencia: **CC BY 2.0**.

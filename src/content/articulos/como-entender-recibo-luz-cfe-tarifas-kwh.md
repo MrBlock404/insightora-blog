@@ -75,6 +75,6 @@ En el portal oficial de la CFE o en la aplicación móvil **CFE Contigo**, ingre
 - Portal oficial de tarifas domésticas de la CFE: [app.cfe.mx/Aplicaciones/CCFE/Tarifas/TarifasCRECasa/Casa.aspx](https://app.cfe.mx/Aplicaciones/CCFE/Tarifas/TarifasCRECasa/Casa.aspx)
 - Guía oficial de CFE para leer tu aviso-recibo: [cfe.gob.mx/hogar/infcliente/AvisoRecibo/Paginas/default.aspx](https://www.cfe.gob.mx/hogar/infcliente/AvisoRecibo/Paginas/default.aspx)
 
-### Créditos de imágenes (Wikimedia Commons)
-- **Portada y medidor eléctrico (`Logarex smart household electricity meter`):** Autor: RobbieIanMorrison (Wikimedia Commons) · [Ver archivo en Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Logarex_smart_household_electricity_meter_build_year_2023.jpg) · Licencia: **CC BY 4.0**.
-- **Hoja de cálculo (`SUM formula in LibreOffice Calc`):** Autor: Arlo Barnes (Wikimedia Commons) · [Ver archivo en Wikimedia Commons](https://commons.wikimedia.org/wiki/File:SUM_formula_in_LibreOffice_Calc.png) · Licencia: **CC0 (Dominio Público)**.
+### Créditos de imágenes
+- **Portada y medidor eléctrico (`Logarex smart household electricity meter`):** Autor: RobbieIanMorrison · [Ver archivo en Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Logarex_smart_household_electricity_meter_build_year_2023.jpg) · Licencia: **CC BY 4.0**.
+- **Hoja de cálculo (`SUM formula in LibreOffice Calc`):** Autor: Arlo Barnes · [Ver archivo en Wikimedia Commons](https://commons.wikimedia.org/wiki/File:SUM_formula_in_LibreOffice_Calc.png) · Licencia: **CC0 (Dominio Público)**.

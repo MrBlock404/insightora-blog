@@ -31,7 +31,14 @@ const SITE = 'https://insightora.blog';
 const articleUrl = `${SITE}/articulos/${entry.id}/`;
 const ogImage = entry.data.image ?? `${SITE}/og-default.png`;
 
-const tocHeadings = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
+const tocHeadings = headings.filter(
+  (h) =>
+    h.depth >= 2 &&
+    h.depth <= 3 &&
+    !h.text.toLowerCase().includes('fuentes e im') &&
+    !h.text.toLowerCase().includes('fuentes de informaci') &&
+    !h.text.toLowerCase().includes('créditos de im')
+);
 
 // Rank recommended articles: same category first, then newest
 const others = allEntries.filter((item) => item.id !== entry.id);

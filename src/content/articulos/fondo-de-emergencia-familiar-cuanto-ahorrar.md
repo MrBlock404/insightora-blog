@@ -93,5 +93,5 @@ Al menos una vez al año por efecto de la inflación, o de inmediato cuando camb
 - Educación financiera y ahorro para imprevistos (CONDUSEF): [gob.mx/condusef](https://www.gob.mx/condusef)
 - Programa de educación financiera Finanzas para Todos: [finanzasparatodos.es](https://www.finanzasparatodos.es)
 
-### Créditos de imágenes (Wikimedia Commons)
+### Créditos de imágenes
 - **Portada (`-finance -wealth -savings -security -coin`):** Autor: Free For Commercial Use (FFC) · [Ver archivo en Wikimedia Commons](https://commons.wikimedia.org/wiki/File:-finance_-wealth_-savings_-security_-coin.jpg) · Licencia: **CC BY 2.0**.

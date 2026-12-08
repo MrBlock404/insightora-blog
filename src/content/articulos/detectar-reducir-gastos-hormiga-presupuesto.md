@@ -84,5 +84,5 @@ Catorce días bastan para capturar tus gastos hormiga diarios (transporte, comid
 - Educación financiera y presupuesto familiar (CONDUSEF): [gob.mx/condusef](https://www.gob.mx/condusef)
 - Portal de educación financiera Finanzas para Todos: [finanzasparatodos.es](https://www.finanzasparatodos.es)
 
-### Créditos de imágenes (Wikimedia Commons)
+### Créditos de imágenes
 - **Portada (`Colorful-plastic-chicken-piggy-bank-indonesia`):** Autor: Undeka 11 · [Ver archivo en Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Colorful-plastic-chicken-piggy-bank-indonesia.jpg) · Licencia: **CC BY-SA 4.0**.

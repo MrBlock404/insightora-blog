@@ -96,5 +96,5 @@ Sí. En Android 14+ e iOS 17+ puedes definir Bitwarden como proveedor de claves 
 - Guía oficial para iniciar sesión con passkeys y PRF: [bitwarden.com/help/login-and-unlock-with-passkeys/](https://bitwarden.com/help/login-and-unlock-with-passkeys/)
 - Documentación oficial sobre exportación cifrada: [bitwarden.com/help/encrypted-export/](https://bitwarden.com/help/encrypted-export/)
 
-### Créditos de imágenes (Wikimedia Commons)
+### Créditos de imágenes
 - **Portada (`Two-factor authentication on Wikimedia as of 2025`):** Autor: VulcanSphere (captura) / Wikimedia Foundation (interfaz) · [Ver archivo en Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Two-factor_authentication_on_Wikimedia_as_of_2025_screenshot.webp) · Licencia: **CC BY-SA 4.0**.

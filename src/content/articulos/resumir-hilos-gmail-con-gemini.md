@@ -101,5 +101,5 @@ Dejan de funcionar los resúmenes de Gemini, la ayuda para redactar, la categori
 - Funciones inteligentes y personalización en Gmail: [support.google.com/mail/answer/10079371](https://support.google.com/mail/answer/10079371)
 - Ayuda oficial de Gemini en Google Docs: [support.google.com/docs/answer/13447609](https://support.google.com/docs/answer/13447609)
 
-### Créditos de imágenes (Wikimedia Commons)
+### Créditos de imágenes
 - **Portada (`Laptop on desk book stacks`):** Autor: Freddie Marriage (Unsplash) · [Ver archivo en Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Laptop_on_desk_book_stacks_(Unsplash).jpg) · Licencia: **CC0 (Dominio Público)**.

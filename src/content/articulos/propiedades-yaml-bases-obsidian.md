@@ -161,5 +161,5 @@ Sí. La sección `formulas` permite calcular diferencias entre fechas o division
 - Documentación oficial de Obsidian Bases: [help.obsidian.md/bases](https://help.obsidian.md/bases)
 - Sintaxis oficial de Bases: [help.obsidian.md/bases/syntax](https://help.obsidian.md/bases/syntax)
 
-### Créditos de imágenes (Wikimedia Commons)
+### Créditos de imágenes
 - **Portada (`2023 Obsidian logo`):** Autor: Obsidian · [Ver archivo en Wikimedia Commons](https://commons.wikimedia.org/wiki/File:2023_Obsidian_logo.svg) · Licencia: **CC BY 4.0**.
